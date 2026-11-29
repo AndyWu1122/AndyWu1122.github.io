@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GPS 鬼抓人 · Andy</title>
-<meta name="description" content="在校園裡實地玩的多人手機網頁遊戲：GPS 定位、Socket.IO 即時同步、雷達、QR 抓人，伺服器端防作弊。">
+<meta name="description" content="在校園實地遊玩的多人手機網頁遊戲：GPS 定位、Socket.IO 即時同步、雷達與 QR code 抓人，並在伺服器端防止作弊。">
 <meta name="theme-color" content="#0a101a">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261129c">
+<link rel="stylesheet" href="../assets/style.css?v=20261129d">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">跳到內容</a>
@@ -28,8 +28,8 @@
   <div class="wrap">
     <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / gps-tag</p>
     <h1>GPS 鬼抓人<small>$ cd ~/projects/gps-tag</small></h1>
-    <p class="one">在校園裡實地玩的多人手機網頁遊戲。</p>
-    <dl class="stats"><div><dt>GPS 回報</dt><dd>每 3 秒</dd></div><div><dt>雷達</dt><dd>每 2 分鐘</dd></div><div><dt>測試</dt><dd>140+ 個</dd></div><div><dt>狀態</dt><dd>開發中</dd></div></dl>
+    <p class="one">在校園實地遊玩的多人手機網頁遊戲。</p>
+    <dl class="stats"><div><dt>GPS 回報</dt><dd>每 3 秒</dd></div><div><dt>雷達</dt><dd>每 2 分鐘</dd></div><div><dt>自動化測試</dt><dd>140+ 個</dd></div><div><dt>狀態</dt><dd>開發中</dd></div></dl>
     <ul class="tags"><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">Leaflet</li><li class="tag">PWA</li><li class="tag">Docker</li><li class="tag">nginx</li></ul>
   </div>
 </header>
@@ -38,10 +38,10 @@
   <div class="wrap">
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat background.md</span><span class="t">背景與動機</span></h2>
       <div class="prose">
-        <p>想跟朋友在校園裡玩真人版的鬼抓人，而且要比單純用跑的更有策略：鬼看不到人在哪裡，只能靠雷達每隔一段時間掃到的模糊範圍去猜；人要邊躲邊解任務、找撤離點。</p>
-        <p>做成網頁，大家打開網址就能加入，不用裝 App。抓人的方式是用手機掃對方螢幕上的 QR code，一定要真的追到面前才算。</p>
+        <p>我想和朋友在校園裡玩一場更有策略性的鬼抓人：鬼無法直接看到玩家的位置，只能依靠定時雷達掃描出的模糊範圍推測；玩家則要一邊躲避、一邊完成任務，並前往撤離點。</p>
+        <p>遊戲以網頁形式提供，開啟網址即可加入，不需要安裝 App。抓人時必須用手機掃描對方螢幕上的 QR code，確保雙方真的碰面。</p>
       </div>
     </section>
 
@@ -50,17 +50,17 @@
       <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
         <div class="arch">
           <div class="row">
-            <div class="node">玩家的手機<small>GPS 每 3 秒回報</small></div>
-            <div class="node">鬼的手機<small>掃 QR 抓人</small></div>
-            <div class="node">主持人<small>看全場、可以暫停</small></div>
+            <div class="node">玩家的手機<small>每 3 秒回報 GPS</small></div>
+            <div class="node">鬼的手機<small>掃描 QR code 抓人</small></div>
+            <div class="node">主持人<small>掌握全場、可暫停</small></div>
           </div>
           <div class="arr">↕ Socket.IO（WebSocket）</div>
-          <div class="node">nginx 容器<small>對外只開這一個</small></div>
+          <div class="node">nginx 容器<small>唯一對外的入口</small></div>
           <div class="arr">↕ 封閉的 Docker 網路</div>
           <div class="box">
             <div class="lbl">遊戲伺服器（Node.js）</div>
             <div class="row">
-              <div class="node">遊戲規則<small>純函式，好測試</small></div>
+              <div class="node">遊戲規則<small>純函式，易於測試</small></div>
               <div class="node hot">可見性過濾<small>依角色決定每個人能看到什麼</small></div>
             </div>
           </div>
@@ -69,62 +69,60 @@
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">有哪些玩法</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">遊戲機制</span></h2>
       <ul class="feat">
-        <li><b>雷達</b><span>每 2 分鐘給鬼看 10 秒模糊圓，鬼越多掃得越慢</span></li>
-        <li><b>接近警告</b><span>鬼在 50 公尺內，人的手機會震動、畫面變紅</span></li>
-        <li><b>QR 抓人</b><span>鬼掃人的 QR code，還會檢查兩個人的距離</span></li>
-        <li><b>縮圈</b><span>遊戲範圍會隨時間變小，出界的人位置會被公開</span></li>
-        <li><b>任務點、撤離點</b><span>人完成任務後撤離點才會出現，撤離成功就贏</span></li>
-        <li><b>道具、技能、叛徒</b><span>誘餌、地雷、隱身，還有混在人裡面的叛徒</span></li>
-        <li><b>主持人模式</b><span>房主不下場，可以看全場、暫停遊戲</span></li>
-        <li><b>賽後回放</b><span>遊戲結束才給所有人的軌跡，邊看邊檢討</span></li>
+        <li><b>雷達</b><span>每 2 分鐘讓鬼看見 10 秒的模糊範圍；鬼越多，掃描間隔越長</span></li>
+        <li><b>接近警告</b><span>鬼進入 50 公尺內時，玩家的手機會震動並閃紅</span></li>
+        <li><b>QR code 抓人</b><span>鬼掃描玩家的 QR code，並同時驗證雙方的距離</span></li>
+        <li><b>縮圈</b><span>遊戲範圍隨時間縮小，出界者的位置會被公開</span></li>
+        <li><b>任務與撤離</b><span>玩家完成任務後才會出現撤離點，成功撤離即獲勝</span></li>
+        <li><b>道具、技能與叛徒</b><span>誘餌、地雷、隱身，以及混在玩家之中的叛徒</span></li>
+        <li><b>主持人模式</b><span>房主可選擇不下場，負責掌握全場與暫停遊戲</span></li>
+        <li><b>賽後回放</b><span>遊戲結束後才公開所有人的移動軌跡，方便檢討</span></li>
       </ul>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> grep -i "坑" DEVLOG.md</span><span class="t">遇到的問題</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat challenges.md</span><span class="t">技術挑戰</span></h2>
       <div class="issues">
-
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #1</span></div><div class="win-body">
-          <h3>怎麼防止有人打開開發者工具偷看別人的位置</h3>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #1</span></div><div class="win-body">
+          <h3>防止透過開發者工具取得他人位置</h3>
           <dl>
-            <dt>問題</dt><dd>網頁遊戲的程式碼和網路訊息，玩家都看得到。只要伺服器把別人的座標送到手機上，就算畫面沒顯示，也能被翻出來。</dd>
-            <dt>做法</dt><dd>送給前端的遊戲資料，全部只從一個函式產生，依角色過濾：人收不到任何其他玩家的座標；鬼只收得到雷達的模糊圓和出界的人。新增欄位前先想「誰可以看到、什麼時候」。</dd>
-            <dt>驗證</dt><dd>寫了真的開連線的防作弊測試，檢查每個玩家收到的「所有」訊息裡有沒有不該有的東西。</dd>
+            <dt>問題</dt><dd>網頁遊戲的程式碼與網路訊息，對玩家來說完全可見。伺服器只要送出他人的座標，即使畫面上沒有顯示，也能被讀取。</dd>
+            <dt>解法</dt><dd>所有送往前端的遊戲狀態只由單一函式產生，並依角色過濾：玩家收不到任何其他玩家的座標；鬼只會收到雷達的模糊範圍與出界者的位置。新增欄位前，必須先釐清「誰可以看到、什麼時候看到」。</dd>
+            <dt>驗證</dt><dd>撰寫實際建立連線的防作弊測試，逐一檢查每位玩家收到的所有訊息。</dd>
           </dl>
         </div></article>
 
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #2</span></div><div class="win-body">
-          <h3>模糊圓看久了，可以推回真實位置</h3>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #2</span></div><div class="win-body">
+          <h3>模糊範圍不能被平均還原</h3>
           <dl>
-            <dt>問題</dt><dd>雷達給鬼看的是偏移過的圓，不是精確座標。但如果每秒都重新隨機偏移一次，鬼只要一直盯著，把圓心平均起來就能算出人的真實位置。</dd>
-            <dt>做法</dt><dd>偏移在判定的那一刻算一次就固定，之後不再重抽。圓上也不帶名字、順序打亂，對不上玩家列表。</dd>
+            <dt>問題</dt><dd>雷達提供的是偏移過的範圍。如果每秒重新隨機偏移一次，鬼只要持續觀察並取平均，就能推回真實位置。</dd>
+            <dt>解法</dt><dd>偏移量在判定當下計算一次後就固定不變；範圍不附名字、順序隨機，無法對應到玩家列表。</dd>
           </dl>
         </div></article>
 
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #3</span></div><div class="win-body">
-          <h3>實地玩才發現：開局大家站在一起，警告一直響</h3>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #3</span></div><div class="win-body">
+          <h3>只有實地測試才會發現的問題</h3>
           <dl>
-            <dt>發生什麼</dt><dd>在校園試玩時，開局大家都站在同一個地方，所有人的「鬼在附近」警告響個不停。主持人也沒辦法提早結束遊戲。</dd>
-            <dt>怎麼解決</dt><dd>躲藏期間關掉接近警告，鬼這段時間也拿不到任何人的位置；主持人畫面加上「結束」按鈕。電腦上的模擬測不出這種問題，一定要真的出去玩。</dd>
+            <dt>問題</dt><dd>在校園試玩時，開局所有人聚在同一處，「鬼在附近」的警告持續響個不停；主持人也沒有辦法提前結束遊戲。</dd>
+            <dt>解法</dt><dd>躲藏期間停用接近警告，鬼在這段時間也拿不到任何位置；主持人介面新增「結束」按鈕。這類問題靠電腦模擬發現不了，實地測試不可或缺。</dd>
           </dl>
         </div></article>
-
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat learned.md</span><span class="t">學到的事</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat retro.md</span><span class="t">反思與收穫</span></h2>
       <div class="prose">
-        <p>把遊戲規則寫成純函式（輸入狀態和時間、回傳結果），不直接碰網路連線，測試就很好寫，100 多個測試幾秒鐘就跑完。</p>
-        <p>部署時，遊戲伺服器的容器放在一個封閉的網路裡，連不到我家的其他機器。就算哪天被攻破，影響也只在這個遊戲裡。</p>
+        <p>把遊戲規則寫成純函式（輸入狀態與時間、輸出結果），不直接操作網路連線，讓 140 多個測試能在幾秒內跑完。</p>
+        <p>部署時，我把遊戲伺服器的容器放在封閉的網路中，無法連到其他內部主機。即使遭到入侵，影響範圍也只限於遊戲本身。</p>
       </div>
     </section>
 
     <nav class="next" aria-label="其他專案">
       <a href="task-dashboard.html">← 上一個：每日晨報</a>
-      <a href="pc-control.html">下一個：homelab 控制台 →</a>
+      <a href="pc-control.html">下一個：遠端控制台 →</a>
     </nav>
 
   </div>
@@ -136,10 +134,10 @@
       <button class="cat" id="cat" type="button" aria-label="咪咪（點一下）"><canvas id="cat-cv" width="15" height="9"></canvas></button>
       <div class="bubble" id="bubble" hidden></div>
     </div>
-    <p>© 2026 Andy · 純 HTML／CSS 手刻 · 放在 GitHub Pages</p>
+    <p>© 2026 Andy · 以 HTML、CSS、JavaScript 手工打造 · 部署於 GitHub Pages</p>
   </div>
 </footer>
 
-<script src="../assets/main.js?v=20261129c"></script>
+<script src="../assets/main.js?v=20261129d"></script>
 </body>
 </html>

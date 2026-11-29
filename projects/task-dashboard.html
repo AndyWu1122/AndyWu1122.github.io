@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>每日晨報 · Andy</title>
-<meta name="description" content="每天早上 6:30 推到手機的個人晨報：天氣、行事曆、Moodle 作業，用 FastAPI 和 PWA 做成，Claude Haiku 寫摘要。">
+<meta name="description" content="每天早上 6:30 推送到手機的個人晨報：整合天氣、行事曆與 Moodle 作業，以 FastAPI 與 PWA 實作，由 Claude Haiku 產生摘要。">
 <meta name="theme-color" content="#0a101a">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261129c">
+<link rel="stylesheet" href="../assets/style.css?v=20261129d">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">跳到內容</a>
@@ -28,8 +28,8 @@
   <div class="wrap">
     <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / task-dashboard</p>
     <h1>每日晨報<small>$ cd ~/projects/task-dashboard</small></h1>
-    <p class="one">每天早上 6:30 推到手機的個人晨報。</p>
-    <dl class="stats"><div><dt>晨報</dt><dd>06:30</dd></div><div><dt>晚間信件</dt><dd>19:00</dd></div><div><dt>測試</dt><dd>200+ 個</dd></div></dl>
+    <p class="one">每天早上 6:30 推送到手機的個人晨報。</p>
+    <dl class="stats"><div><dt>晨報</dt><dd>每日 06:30</dd></div><div><dt>晚間信件摘要</dt><dd>每日 19:00</dd></div><div><dt>自動化測試</dt><dd>200+ 個</dd></div></dl>
     <ul class="tags"><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">Jinja2</li><li class="tag">systemd</li><li class="tag">PWA</li><li class="tag">Web Push</li><li class="tag">Google API</li><li class="tag">LLM</li></ul>
   </div>
 </header>
@@ -38,10 +38,10 @@
   <div class="wrap">
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat background.md</span><span class="t">背景與動機</span></h2>
       <div class="prose">
-        <p>每天早上要開好幾個 App：看天氣、看行事曆、去 Moodle 看哪些作業快到期、翻學校信箱。乾脆讓伺服器每天早上幫我整理好，排成一份報紙送到手機。</p>
-        <p>做到後來變成我每天都會打開的東西，也加了家人模式：每個人用自己的 Google 帳號登入，看到自己的那一份。</p>
+        <p>每天早上，我得分別打開天氣、行事曆、Moodle 與學校信箱，才能掌握當天的安排。我希望由伺服器在固定時間把這些資訊整理好，排成一份報紙式的版面送到手機。</p>
+        <p>這份晨報現在是我每天都會使用的工具，並支援多位使用者：每個人以自己的 Google 帳號登入，查看專屬的晨報。</p>
       </div>
     </section>
 
@@ -54,77 +54,75 @@
             <div class="node">Google API（唯讀）<small>行事曆、Gmail</small></div>
             <div class="node">Moodle iCal<small>作業截止日</small></div>
           </div>
-          <div class="arr">↓ systemd timer 每天 06:30 跑，Python 抓資料、篩選</div>
+          <div class="arr">↓ systemd timer 每日 06:30 執行，以 Python 擷取與篩選資料</div>
           <div class="node hot">Claude Haiku<small>只負責把整理好的資料寫成摘要</small></div>
-          <div class="arr">↓ 結果存成 JSON</div>
-          <div class="node">FastAPI 網站<small>Jinja2 排版、Google 登入、每個人的資料分開</small></div>
-          <div class="arr">↓ Tailscale，只有自己家的裝置連得到</div>
+          <div class="arr">↓ 結果存為 JSON</div>
+          <div class="node">FastAPI 網站<small>Jinja2 版面、Google 登入、使用者資料隔離</small></div>
+          <div class="arr">↓ 透過 Tailscale，僅限授權裝置存取</div>
           <div class="row">
-            <div class="node">手機 PWA<small>裝在手機桌面，像 App 一樣打開</small></div>
-            <div class="node">Web Push<small>考前、作業到期才推播</small></div>
+            <div class="node">手機 PWA<small>安裝於主畫面，使用體驗如同 App</small></div>
+            <div class="node">Web Push<small>僅在考前、作業到期時推播</small></div>
           </div>
         </div>
       </div></div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">有哪些功能</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">主要功能</span></h2>
       <ul class="feat">
-        <li><b>每日晨報</b><span>天氣、今明兩天的行程和課表、要注意的事、信件摘要</span></li>
-        <li><b>作業自動變待辦</b><span>Moodle 和學校信裡的作業自動建成 Google Tasks，不會重複建</span></li>
-        <li><b>推播通知</b><span>考前 1 小時、晚上還有作業沒交才推，一天最多 6 則</span></li>
-        <li><b>日記</b><span>一天一篇 Markdown、心情和標籤、90 天心情折線圖</span></li>
-        <li><b>更新持股</b><span>上傳券商截圖，讀成表格讓我確認後才寫入</span></li>
-        <li><b>桌寵咪咪</b><span>照我家的貓畫的，會依天氣、考試、有沒有寫日記換台詞</span></li>
-        <li><b>系上歷年課程</b><span>電機系每學期開過哪些課、哪位老師，可以搜尋</span></li>
-        <li><b>主機健康提醒</b><span>硬碟快滿、檢查沒跑，晨報最上面會提醒我</span></li>
+        <li><b>每日晨報</b><span>天氣、今明兩天的行程與課表、待注意事項與信件摘要</span></li>
+        <li><b>作業自動建立待辦</b><span>從 Moodle 與學校信件辨識作業，自動建立 Google Tasks，並避免重複</span></li>
+        <li><b>推播通知</b><span>只在考前 1 小時、或當晚仍有未完成作業時推送，每日上限 6 則</span></li>
+        <li><b>日記</b><span>每天一篇 Markdown，記錄心情與標籤，並提供 90 天心情趨勢圖</span></li>
+        <li><b>投資組合更新</b><span>上傳截圖後自動辨識成表格，經人工確認才寫入</span></li>
+        <li><b>互動桌寵</b><span>依天氣、考試與日記狀態切換台詞，不額外呼叫任何 API</span></li>
+        <li><b>系上開課查詢</b><span>整理系上歷年開設的課程與授課教師，支援搜尋</span></li>
+        <li><b>主機健康提醒</b><span>磁碟用量過高或排程沒有執行時，在晨報最上方提醒</span></li>
       </ul>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> grep -i "坑" DEVLOG.md</span><span class="t">遇到的問題</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat challenges.md</span><span class="t">技術挑戰</span></h2>
       <div class="issues">
-
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #1</span></div><div class="win-body">
-          <h3>推播一則都送不出去，可是測試全部通過</h3>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #1</span></div><div class="win-body">
+          <h3>推播全部失敗，測試卻全數通過</h3>
           <dl>
-            <dt>發生什麼</dt><dd>在設定頁按「送一則測試」，手機什麼都沒收到。</dd>
-            <dt>原因</dt><dd>Web Push 要附一個聯絡網址（VAPID 的 <code>sub</code>），我給的網址帶了 port，套件不接受，在簽章前就失敗了。測試會過，是因為我把整個送出的函式都換成假的，真正會出錯的那段根本沒跑到。</dd>
-            <dt>怎麼解決</dt><dd>改成不帶 port 的網址。另外加了一個測試：真的跑加密和簽章，只把最後送出去的那一步換成假的，並確認舊的程式碼會讓這個測試失敗。</dd>
+            <dt>問題</dt><dd>在設定頁送出測試推播，手機沒有收到任何通知。</dd>
+            <dt>原因</dt><dd>Web Push 的 VAPID <code>sub</code> 欄位需要一個聯絡網址，而我提供的網址含有 port，函式庫因此拒絕，在簽章前就失敗了。測試之所以通過，是因為整個送出函式都被換成了假物件，真正出錯的程式碼從未被執行。</dd>
+            <dt>解法</dt><dd>改用不含 port 的網址；並新增一個實際執行加密與簽章、只替換最後網路傳輸的測試，同時確認舊程式碼會讓這個測試失敗。</dd>
           </dl>
         </div></article>
 
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #2</span></div><div class="win-body">
-          <h3>要不要建待辦，不能交給 AI 決定</h3>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #2</span></div><div class="win-body">
+          <h3>由規則、而不是模型，決定是否建立待辦</h3>
           <dl>
-            <dt>問題</dt><dd>想讓語言模型讀學校的信、找出作業，自動建成待辦。但模型每次的判斷不一定一樣，考試、自行練習也可能被當成作業，建錯一筆就很煩。</dd>
-            <dt>想法</dt><dd>模型擅長整理文字，但「要不要建一筆待辦」是規則，規則應該寫在程式裡。</dd>
-            <dt>怎麼解決</dt><dd>分工：Claude 只回傳它讀到的作業名稱和期限，最後要不要建由 Python 決定：要是學校寄的、期限在半年內、名稱裡沒有「考」「quiz」。再用紀錄檔防止同一封信建兩次。</dd>
+            <dt>問題</dt><dd>以語言模型讀取學校信件來辨識作業，但模型的判斷不一定每次一致，考試或自主練習可能被誤判為作業。</dd>
+            <dt>設計</dt><dd>模型擅長整理文字，但「要不要建立待辦」是商業規則，應該由程式決定。</dd>
+            <dt>解法</dt><dd>模型只回傳讀到的作業名稱與期限，再由 Python 依規則判斷：必須是學校寄出、期限在半年內、名稱不含「考」或「quiz」；並以紀錄檔避免同一封信重複建立。</dd>
           </dl>
         </div></article>
 
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #3</span></div><div class="win-body">
-          <h3>學校的課程查詢不能直接爬</h3>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #3</span></div><div class="win-body">
+          <h3>尊重學校系統，不撰寫爬蟲</h3>
           <dl>
-            <dt>發生什麼</dt><dd>想把系上歷年開過的課整理起來，但學校的查詢 API 有加密參數、token 和流量限制。</dd>
-            <dt>原因</dt><dd>硬爬等於繞過學校的保護，也可能害自己的帳號被擋。</dd>
-            <dt>怎麼解決</dt><dd>不寫爬蟲。改寫一段貼在瀏覽器 Console 的小程式，只「旁聽」我自己正常查詢時頁面本來就收到的資料，存成 JSON 再匯入。不多送任何請求。</dd>
+            <dt>問題</dt><dd>想整理系上歷年開設的課程，但學校的查詢 API 帶有加密參數、token 與流量限制。</dd>
+            <dt>考量</dt><dd>強行爬取等於繞過校方的保護機制，也可能導致帳號被封鎖。</dd>
+            <dt>解法</dt><dd>改寫一段在瀏覽器 Console 執行的小工具，只擷取我正常查詢時頁面本來就會收到的回應，存成 JSON 後再匯入，不額外送出任何請求。</dd>
           </dl>
         </div></article>
-
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat learned.md</span><span class="t">學到的事</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat retro.md</span><span class="t">反思與收穫</span></h2>
       <div class="prose">
-        <p>假的東西放太多，測試就等於沒測。現在寫測試會先問：如果這段壞掉，這個測試會不會失敗？</p>
-        <p>多人共用的程式，最怕資料混到別人那裡。所以每個處理請求的地方都要明確指定「現在是幫誰做事」，沒指定就直接報錯，不去猜。</p>
+        <p>假物件用得太多，測試就失去意義。現在撰寫測試時，我會先確認一件事：這段程式壞掉時，測試真的會失敗嗎？</p>
+        <p>多使用者系統最怕資料錯置。每個處理請求的地方都必須明確指定目前服務的是哪一位使用者，沒有指定就直接報錯，而不是去猜。</p>
       </div>
     </section>
 
     <nav class="next" aria-label="其他專案">
-      <a href="homelab.html">← 上一個：家裡的伺服器</a>
+      <a href="homelab.html">← 上一個：自架 Homelab</a>
       <a href="gps-tag.html">下一個：GPS 鬼抓人 →</a>
     </nav>
 
@@ -137,10 +135,10 @@
       <button class="cat" id="cat" type="button" aria-label="咪咪（點一下）"><canvas id="cat-cv" width="15" height="9"></canvas></button>
       <div class="bubble" id="bubble" hidden></div>
     </div>
-    <p>© 2026 Andy · 純 HTML／CSS 手刻 · 放在 GitHub Pages</p>
+    <p>© 2026 Andy · 以 HTML、CSS、JavaScript 手工打造 · 部署於 GitHub Pages</p>
   </div>
 </footer>
 
-<script src="../assets/main.js?v=20261129c"></script>
+<script src="../assets/main.js?v=20261129d"></script>
 </body>
 </html>

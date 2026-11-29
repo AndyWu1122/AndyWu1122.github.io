@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>homelab · Andy</title>
-<meta name="description" content="把一台沒電池的舊電競筆電裝 Proxmox，變成全家的伺服器：Docker 服務、監控、全家擋廣告 DNS、每日備份和異地備份。">
+<title>自架 Homelab · Andy</title>
+<meta name="description" content="以 Proxmox 虛擬化建置的家用伺服器：容器化服務、監控、DNS 過濾、每日備份與異地加密備份。">
 <meta name="theme-color" content="#0a101a">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261129c">
+<link rel="stylesheet" href="../assets/style.css?v=20261129d">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">跳到內容</a>
@@ -27,9 +27,9 @@
 <header class="d-hero">
   <div class="wrap">
     <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / homelab</p>
-    <h1>家裡的伺服器<small>$ cd ~/projects/homelab</small></h1>
-    <p class="one">一台舊電競筆電，裝 Proxmox 變成全家的伺服器。</p>
-    <dl class="stats"><div><dt>服務</dt><dd>10+ 個</dd></div><div><dt>備份</dt><dd>每天 03:00</dd></div><div><dt>心跳</dt><dd>每 5 分鐘</dd></div><div><dt>閒置 CPU</dt><dd>≈1.9 W</dd></div></dl>
+    <h1>自架 Homelab<small>$ cd ~/projects/homelab</small></h1>
+    <p class="one">以退役筆電搭配 Proxmox 建置的家用伺服器，承載我所有的個人服務。</p>
+    <dl class="stats"><div><dt>服務</dt><dd>10+ 個</dd></div><div><dt>備份</dt><dd>每日 03:00</dd></div><div><dt>健康檢查</dt><dd>每 5 分鐘</dd></div><div><dt>閒置 CPU 功耗</dt><dd>≈1.9 W</dd></div></dl>
     <ul class="tags"><li class="tag">Proxmox</li><li class="tag">Docker</li><li class="tag">Linux</li><li class="tag">systemd</li><li class="tag">Prometheus</li><li class="tag">Grafana</li><li class="tag">restic</li><li class="tag">Tailscale</li></ul>
   </div>
 </header>
@@ -38,10 +38,10 @@
   <div class="wrap">
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat background.md</span><span class="t">背景與動機</span></h2>
       <div class="prose">
-        <p>一開始只是想要一個地方放自己的程式和 Git，後來越加越多：監控、全家擋廣告的 DNS、晨報、遊戲伺服器。</p>
-        <p>用的是一台 MSI 電競筆電，電池已經拆掉，只有一顆 128GB SSD 和 8G 不到的記憶體。資源很緊，斷電就直接關機，所以監控、備份、出事會通知我，比功能本身更重要。</p>
+        <p>起初只是想要一個能自行管理的 Git 伺服器，之後逐步擴充，成為監控、DNS 過濾、個人晨報與遊戲伺服器的共同平台。</p>
+        <p>硬體是一台退役的電競筆電，運算與儲存資源都相當有限。因此我把重心放在可觀測性與可復原性：監控、自動備份與異常通知，優先於新增功能。</p>
       </div>
     </section>
 
@@ -49,76 +49,74 @@
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">架構</span></h2>
       <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
         <div class="arch">
-          <div class="node">手機、筆電<small>在外面用 Tailscale 連回家</small></div>
+          <div class="node">手機、筆電<small>透過 Tailscale 加密連線</small></div>
           <div class="arr">↓</div>
           <div class="box">
-            <div class="lbl">MSI 筆電 · Proxmox VE</div>
+            <div class="lbl">Proxmox VE 主機</div>
             <div class="row">
-              <div class="node hot">VM：Ubuntu Server<small>Docker 10+ 個服務、Nginx Proxy Manager</small></div>
-              <div class="node">LXC：AdGuard Home<small>全家的 DNS、擋廣告</small></div>
+              <div class="node hot">VM：Ubuntu Server<small>Docker 10+ 個服務、反向代理</small></div>
+              <div class="node">LXC：AdGuard Home<small>DNS 過濾</small></div>
             </div>
           </div>
           <div class="row">
-            <div class="col"><div class="arr">↓ 每天 03:00 打包，restic 加密</div><div class="node">另一台筆電<small>異地備份</small></div></div>
-            <div class="col"><div class="arr">↓ 每 5 分鐘</div><div class="node">healthchecks.io<small>沒收到心跳就寄信</small></div></div>
+            <div class="col"><div class="arr">↓ 每日 03:00 封存，restic 加密</div><div class="node">另一台裝置<small>異地備份</small></div></div>
+            <div class="col"><div class="arr">↓ 每 5 分鐘</div><div class="node">healthchecks.io<small>未收到心跳即寄信通知</small></div></div>
           </div>
         </div>
       </div></div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls services/</span><span class="t">上面跑了什麼</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls services/</span><span class="t">服務組成</span></h2>
       <ul class="feat">
-        <li><b>Gitea</b><span>自己的 Git 伺服器，所有專案都放這裡</span></li>
-        <li><b>Prometheus＋Grafana</b><span>收集 CPU、記憶體、硬碟用量，畫成儀表板</span></li>
-        <li><b>Uptime Kuma</b><span>每個服務有沒有活著</span></li>
-        <li><b>Nginx Proxy Manager</b><span>反向代理，每個服務一個好記的內網網址</span></li>
-        <li><b>AdGuard Home</b><span>全家的 DNS，順便擋廣告和追蹤</span></li>
-        <li><b>Homepage、Portainer</b><span>首頁入口、管理 Docker 容器</span></li>
-        <li><b>每日備份</b><span>systemd timer 每天 03:00 停容器、打包資料，留 3–4 份</span></li>
-        <li><b>異地備份</b><span>restic 加密後推到另一台筆電，對方只能寫進一個被鎖住的資料夾</span></li>
+        <li><b>Gitea</b><span>自架 Git 服務，管理所有專案的原始碼</span></li>
+        <li><b>Prometheus＋Grafana</b><span>蒐集 CPU、記憶體與磁碟指標，並以儀表板呈現</span></li>
+        <li><b>Uptime Kuma</b><span>持續監測各服務的可用性</span></li>
+        <li><b>Nginx Proxy Manager</b><span>反向代理，統一管理各服務的內部網域</span></li>
+        <li><b>AdGuard Home</b><span>DNS 過濾，阻擋廣告與追蹤</span></li>
+        <li><b>Homepage、Portainer</b><span>服務入口頁與容器管理介面</span></li>
+        <li><b>每日備份</b><span>systemd timer 每日 03:00 停止容器並封存資料，保留最近 3–4 份</span></li>
+        <li><b>異地備份</b><span>restic 加密後傳送至另一台裝置；對方的帳號只能寫入受限的目錄</span></li>
       </ul>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> grep -i "坑" DEVLOG.md</span><span class="t">遇到的問題</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat challenges.md</span><span class="t">技術挑戰</span></h2>
       <div class="issues">
-
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #1</span></div><div class="win-body">
-          <h3>硬碟被舊快照塞滿，VM 被自動暫停</h3>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #1</span></div><div class="win-body">
+          <h3>快照耗盡儲存空間，導致 VM 被暫停</h3>
           <dl>
-            <dt>發生什麼</dt><dd>某天所有服務突然都連不上。Proxmox 顯示 VM 被暫停了。</dd>
-            <dt>原因</dt><dd>改設定前拍的快照一直沒刪。快照跟 VM 放在同一個 thin pool，只有 128GB 的 SSD 被塞滿，Proxmox 為了保護資料把 VM 暫停。</dd>
-            <dt>怎麼解決</dt><dd>刪掉舊快照，把 thin pool 的使用率接進 Prometheus，超過 85% 晨報會提醒我。也定了規則：快照確認沒問題當天就刪。</dd>
+            <dt>問題</dt><dd>某天所有服務同時中斷，Proxmox 顯示 VM 已被自動暫停。</dd>
+            <dt>原因</dt><dd>變更設定前建立的快照沒有即時刪除。快照與 VM 共用同一個 thin pool，空間耗盡後，Proxmox 為了保護資料而暫停 VM。</dd>
+            <dt>解法</dt><dd>清除過期快照，並將 thin pool 使用率納入 Prometheus 監控，超過 85% 即在晨報中提醒；同時建立「驗證完成當天即刪除快照」的作業規範。</dd>
           </dl>
         </div></article>
 
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #2</span></div><div class="win-body">
-          <h3>DNS 切到備用之後就不會切回來</h3>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #2</span></div><div class="win-body">
+          <h3>DNS 切換到備援後，不會自動切回</h3>
           <dl>
-            <dt>發生什麼</dt><dd>AdGuard 短暫沒回應過一次之後，伺服器自己就查不到內網網址了，可是其他電腦都正常。</dd>
-            <dt>原因</dt><dd><code>systemd-resolved</code> 發現主 DNS 沒回應，會改用備用的 1.1.1.1，但之後主 DNS 恢復了也不會自動切回去。</dd>
-            <dt>怎麼解決</dt><dd>記下手動切回的指令，另外寫了一個每 5 分鐘跑的檢查，用三種方式測 AdGuard，失敗就馬上寄信。AdGuard 掛掉全家都會斷網，所以這個檢查最重要。</dd>
+            <dt>問題</dt><dd>DNS 服務短暫中斷後，伺服器本身無法解析內部網域，其他裝置則一切正常。</dd>
+            <dt>原因</dt><dd><code>systemd-resolved</code> 在主要 DNS 沒有回應時會改用備援的 1.1.1.1，但主要 DNS 恢復後並不會自動切回。</dd>
+            <dt>解法</dt><dd>整理手動切回的處理程序，並新增每 5 分鐘執行一次的 DNS 健康檢查：以三種方式驗證，任一失敗即寄信通知。</dd>
           </dl>
         </div></article>
 
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #3</span></div><div class="win-body">
-          <h3>備份到 Windows 筆電：一個工具不能寫，另一個不能讀</h3>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #3</span></div><div class="win-body">
+          <h3>異地備份到 Windows：寫入與讀取需要不同的工具</h3>
           <dl>
-            <dt>發生什麼</dt><dd>restic 透過 SFTP 備份到 Windows 筆電，一直卡在重試。</dd>
-            <dt>原因</dt><dd>restic 內建的 SFTP 寫檔後會改權限，Windows 的 SSH 伺服器不支援，回 <code>SSH_FX_BAD_MESSAGE</code>。改用 rclone 寫入正常，但用它讀檔案內容會卡住。</dd>
-            <dt>怎麼解決</dt><dd>兩個一起用：寫入走 rclone，讀取和還原走 restic 內建的 SFTP，加上 <code>--no-lock</code> 避開寫入。寫成一支腳本，以後還原不用再想一次。</dd>
+            <dt>問題</dt><dd>restic 透過 SFTP 備份到 Windows 裝置時，持續重試失敗。</dd>
+            <dt>原因</dt><dd>restic 內建的 SFTP 在寫入後會修改檔案權限，Windows 的 OpenSSH 不支援，回傳 <code>SSH_FX_BAD_MESSAGE</code>；改用 rclone 雖然能寫入，讀取檔案內容時卻會停滯。</dd>
+            <dt>解法</dt><dd>依用途分流：寫入使用 rclone，讀取與還原使用 restic 內建的 SFTP 並加上 <code>--no-lock</code>，再封裝成單一腳本，讓還原流程可以穩定重現。</dd>
           </dl>
         </div></article>
-
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat learned.md</span><span class="t">學到的事</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat retro.md</span><span class="t">反思與收穫</span></h2>
       <div class="prose">
-        <p>監控要監控到「監控本身」：寫給 Prometheus 的檔案如果是空的不會報錯，會一直沒人發現。所以每個檢查都要想一下它壞掉的時候長什麼樣子。</p>
-        <p>每次出事我都會寫進開發日誌：起因、怎麼查、怎麼修、還有什麼沒驗證。下一次遇到類似的問題，幾分鐘就能找到答案。</p>
+        <p>監控本身也需要被監控。例如提供給 Prometheus 的指標檔若是空白，並不會產生錯誤，問題可能長期無人察覺。設計每一項檢查時，我都會先想清楚它失效時會是什麼樣子。</p>
+        <p>每次事故我都會寫進開發日誌：起因、排查過程、修正方式，以及仍待驗證的項目。遇到類似問題時，通常幾分鐘內就能找到答案。</p>
       </div>
     </section>
 
@@ -136,10 +134,10 @@
       <button class="cat" id="cat" type="button" aria-label="咪咪（點一下）"><canvas id="cat-cv" width="15" height="9"></canvas></button>
       <div class="bubble" id="bubble" hidden></div>
     </div>
-    <p>© 2026 Andy · 純 HTML／CSS 手刻 · 放在 GitHub Pages</p>
+    <p>© 2026 Andy · 以 HTML、CSS、JavaScript 手工打造 · 部署於 GitHub Pages</p>
   </div>
 </footer>
 
-<script src="../assets/main.js?v=20261129c"></script>
+<script src="../assets/main.js?v=20261129d"></script>
 </body>
 </html>

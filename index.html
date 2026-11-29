@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Andy · 成大電機</title>
-<meta name="description" content="Andy，成大電機系學生。在家裡的舊筆電上架 homelab，做了每日晨報、GPS 鬼抓人等自己和家人會用的工具。">
+<meta name="description" content="Andy，成大電機系學生，專注於後端開發與系統維運。作品包含自架 Homelab、個人晨報服務、多人即時定位遊戲與咖啡紀錄 PWA。">
 <meta property="og:title" content="Andy · 成大電機">
-<meta property="og:description" content="在家裡的舊筆電上架伺服器，寫給自己和家人用的工具。">
+<meta property="og:description" content="後端開發與系統維運作品集。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a101a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261129c">
+<link rel="stylesheet" href="assets/style.css?v=20261129d">
 </head>
 <body data-root="">
 <a class="skip" href="#main">跳到內容</a>
@@ -33,17 +33,17 @@
   <div class="wrap">
     <p class="prompt">andy@ncku:~$ <span id="typed">whoami</span></p>
     <h1 class="hero-name">Andy<span class="blk" aria-hidden="true"></span></h1>
-    <p class="hero-lead">成大電機系學生。在家裡一台沒電池的舊筆電上架伺服器，寫給自己和家人用的工具。</p>
-    <ul class="chips"><li>成大電機</li><li>Linux</li><li>後端</li><li>homelab</li></ul>
-    <div class="cta"><a class="pri" href="#projects">看作品 ↓</a><button class="sec" type="button" data-open-term>› 打開終端機</button></div>
+    <p class="hero-lead">成大電機系學生，專注於後端開發與系統維運。在自己建置的 Homelab 上，開發並長期維運每天實際使用的服務。</p>
+    <ul class="chips"><li>成大電機</li><li>後端開發</li><li>Linux</li><li>Homelab</li></ul>
+    <div class="cta"><a class="pri" href="#projects">瀏覽專案 ↓</a><button class="sec" type="button" data-open-term>› 打開終端機</button></div>
     <p class="hint" id="hint">↖ 滑鼠移過去，CPU 會飆高</p>
   </div>
 </header>
 
 <div class="tick" aria-label="homelab 狀態">
   <div class="tick-track">
-    <span>Proxmox VE 9.2<b>●</b></span><span>10+ 個 Docker 服務<b>●</b></span><span>每天 03:00 自動備份<b>●</b></span><span>restic 異地備份<b>●</b></span><span>每 5 分鐘心跳<b>●</b></span><span>晨報 06:30 準時送達<b>●</b></span><span>閒置 CPU ≈1.9 W<b>●</b></span><span>全家共用 AdGuard DNS<b>●</b></span><span>GPS 鬼抓人 ready<b>●</b></span>
-    <span aria-hidden="true">Proxmox VE 9.2<b>●</b></span><span aria-hidden="true">10+ 個 Docker 服務<b>●</b></span><span aria-hidden="true">每天 03:00 自動備份<b>●</b></span><span aria-hidden="true">restic 異地備份<b>●</b></span><span aria-hidden="true">每 5 分鐘心跳<b>●</b></span><span aria-hidden="true">晨報 06:30 準時送達<b>●</b></span><span aria-hidden="true">閒置 CPU ≈1.9 W<b>●</b></span><span aria-hidden="true">全家共用 AdGuard DNS<b>●</b></span><span aria-hidden="true">GPS 鬼抓人 ready<b>●</b></span>
+    <span>Proxmox VE 9.2<b>●</b></span><span>10+ 個容器化服務<b>●</b></span><span>每日 03:00 自動備份<b>●</b></span><span>異地加密備份<b>●</b></span><span>每 5 分鐘健康檢查<b>●</b></span><span>晨報每日 06:30 送達<b>●</b></span><span>閒置 CPU 功耗 ≈1.9 W<b>●</b></span><span>自架 DNS 過濾<b>●</b></span><span>5 個個人專案<b>●</b></span>
+    <span aria-hidden="true">Proxmox VE 9.2<b>●</b></span><span aria-hidden="true">10+ 個容器化服務<b>●</b></span><span aria-hidden="true">每日 03:00 自動備份<b>●</b></span><span aria-hidden="true">異地加密備份<b>●</b></span><span aria-hidden="true">每 5 分鐘健康檢查<b>●</b></span><span aria-hidden="true">晨報每日 06:30 送達<b>●</b></span><span aria-hidden="true">閒置 CPU 功耗 ≈1.9 W<b>●</b></span><span aria-hidden="true">自架 DNS 過濾<b>●</b></span><span aria-hidden="true">5 個個人專案<b>●</b></span>
   </div>
 </div>
 
@@ -54,28 +54,28 @@
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat about.md</span><span class="t">關於我</span></h2>
       <div class="about">
         <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/about.md</span></div><div class="win-body">
-          <p class="big">我喜歡把每天會用到的東西自己做出來：早上的晨報、持股提醒、跟同學在校園玩的鬼抓人。這些都跑在我自己架的 homelab 上，從裝 Proxmox、設定 Docker 到異地備份，都是一邊踩坑一邊學起來的。現在在補 Linux 和後端的基本功。</p>
+          <p class="big">我是 Andy，成大電機系學生。我習慣從日常需求出發，把想法做成真正會被使用的服務：每日晨報、遠端控制台、校園實境遊戲與咖啡紀錄 App。這些服務都部署在我自己建置的 Homelab 上，從虛擬化、容器、監控到異地備份，皆由我親手建置與維運。目前持續深化 Linux、後端與網路的基礎。</p>
         </div></div>
         <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/now.txt</span></div><div class="win-body">
           <ul class="now">
-            <li><span>正在學</span>Linux、後端、網路</li>
-            <li><span>正在做</span>這個網頁、GPS 鬼抓人第三批功能</li>
-            <li><span>想試試</span>用 Whisper 把上課錄音轉成文字</li>
+            <li><span>學習中</span>Linux 系統管理、後端架構、電腦網路</li>
+            <li><span>開發中</span>個人作品集網站、GPS 鬼抓人的新玩法</li>
+            <li><span>探索中</span>以 Whisper 將課堂錄音轉為逐字稿</li>
           </ul>
         </div></div>
       </div>
     </section>
 
     <section class="sec" id="projects">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls projects/</span><span class="t">做過的東西</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls projects/</span><span class="t">精選專案</span></h2>
       <div class="grid">
 
         <article class="win proj wide"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/homelab</span></div><div class="win-body">
           <div class="viz viz-rack" aria-hidden="true">
             <div class="cab">
-              <div class="cab-top"><span>RACK-01 · 家裡</span><b>● 10 running</b></div>
+              <div class="cab-top"><span>RACK-01 · homelab</span><b>● 10 running</b></div>
               <div class="unit"><i class="scr"></i><span class="nm">AdGuard Home<small>DNS</small></span><span class="ports"><i class="on"></i><i class="on" style="animation-delay:-.5s"></i><i></i><i class="on" style="animation-delay:-.9s"></i><i class="on" style="animation-delay:-.2s"></i><i></i><i class="on" style="animation-delay:-.7s"></i><i></i></span><span class="vent"></span><span class="leds"><i class="g"></i><i class="a"></i></span></div>
-              <div class="unit"><i class="scr"></i><span class="nm">nginx-proxy-mgr<small>:443</small></span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-.6s"></i><i class="a" style="animation-delay:-.3s"></i></span></div>
+              <div class="unit"><i class="scr"></i><span class="nm">nginx-proxy-mgr<small>proxy</small></span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-.6s"></i><i class="a" style="animation-delay:-.3s"></i></span></div>
               <div class="unit"><i class="scr"></i><span class="nm">gitea<small>git</small></span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-1.2s"></i><i class="a" style="animation-delay:-.1s"></i></span></div>
               <div class="unit"><i class="scr"></i><span class="nm">grafana＋prometheus</span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-1.8s"></i><i class="a" style="animation-delay:-.5s"></i></span></div>
               <div class="unit"><i class="scr"></i><span class="nm">uptime-kuma</span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-.9s"></i><i class="a" style="animation-delay:-.2s"></i></span></div>
@@ -84,10 +84,10 @@
             </div>
           </div>
           <div class="txt">
-            <h3>家裡的伺服器<small>homelab/</small></h3>
-            <p class="one">一台舊電競筆電，裝 Proxmox 變成全家的伺服器。</p>
-            <p class="desc">上面跑 Gitea、Grafana＋Prometheus 監控、Uptime Kuma、Nginx 反向代理，還有全家共用、擋廣告的 AdGuard DNS。每天 03:00 自動備份，再用 restic 加密推到另一台筆電做異地備份；每 5 分鐘送一次心跳，主機掛掉會寄信通知。</p>
-            <dl class="stats"><div><dt>服務</dt><dd>10+ 個</dd></div><div><dt>備份</dt><dd>每天 03:00</dd></div><div><dt>閒置 CPU</dt><dd>≈1.9 W</dd></div></dl>
+            <h3>自架 Homelab<small>homelab/</small></h3>
+            <p class="one">以退役筆電搭配 Proxmox 建置的家用伺服器，承載我所有的個人服務。</p>
+            <p class="desc">以 Proxmox 虛擬化，在 VM 中用 Docker 部署 Git 服務、Prometheus＋Grafana 監控、Uptime Kuma 與反向代理，並以 LXC 提供 DNS 過濾。每日自動備份，經 restic 加密後異地保存；每 5 分鐘回報一次心跳，異常時即時通知。</p>
+            <dl class="stats"><div><dt>服務</dt><dd>10+ 個</dd></div><div><dt>備份</dt><dd>每日 03:00</dd></div><div><dt>閒置 CPU 功耗</dt><dd>≈1.9 W</dd></div></dl>
             <ul class="tags"><li class="tag">Proxmox</li><li class="tag">Docker</li><li class="tag">Linux</li><li class="tag">systemd</li><li class="tag">restic</li><li class="tag">Tailscale</li></ul>
             <a class="go" href="projects/homelab.html">cd homelab →</a>
           </div>
@@ -97,15 +97,15 @@
           <div class="viz viz-phone" aria-hidden="true">
             <div class="phone">
               <div class="ph-time">06:30</div>
-              <div class="notif"><header><b>晨報</b><span>現在</span></header>今天 18–24°C，下午可能下雨。電子學作業週五截止。</div>
+              <div class="notif"><header><b>晨報</b><span>現在</span></header>今天 18–24°C，午後可能下雨。有 1 份作業週五截止。</div>
               <div class="notif n2"><header><b>咪咪</b><span>現在</span></header>記得帶傘。</div>
             </div>
             <span class="viz-cap">畫面示意</span>
           </div>
           <div class="txt">
             <h3>每日晨報<small>task-dashboard/</small></h3>
-            <p class="one">每天早上 6:30 推到手機的個人晨報。</p>
-            <p class="desc">用 Python 抓氣象署天氣、Google 行事曆和 Moodle 作業，交給 Claude Haiku 寫成摘要；作業自動建成 Google Tasks。做成可以裝在手機桌面的 PWA，有推播、日記、持股，還有一隻會講話的桌寵咪咪。</p>
+            <p class="one">每天早上 6:30 推送到手機的個人晨報。</p>
+            <p class="desc">以 Python 整合氣象署、Google 行事曆與 Moodle 作業資料，交由 Claude Haiku 產生摘要，並自動將作業建立為 Google Tasks。以 PWA 形式安裝於手機，支援推播通知、日記與互動式桌寵。</p>
             <dl class="stats"><div><dt>晨報</dt><dd>06:30</dd></div><div><dt>晚間信件</dt><dd>19:00</dd></div><div><dt>資料來源</dt><dd>氣象署・Google・Moodle</dd></div></dl>
             <ul class="tags"><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">PWA</li><li class="tag">Web Push</li><li class="tag">Google API</li><li class="tag">LLM</li></ul>
             <a class="go" href="projects/task-dashboard.html">cd task-dashboard →</a>
@@ -121,8 +121,8 @@
           </div>
           <div class="txt">
             <h3>GPS 鬼抓人<small>gps-tag/</small></h3>
-            <p class="one">在校園裡實地玩的多人手機網頁遊戲。</p>
-            <p class="desc">每支手機用 GPS 回報位置，伺服器用 Socket.IO 即時同步，Leaflet 把地圖畫出來。鬼只看得到雷達掃到的模糊範圍，人要邊躲邊解任務。不用裝 App，打開網址就能加入。</p>
+            <p class="one">在校園實地遊玩的多人手機網頁遊戲。</p>
+            <p class="desc">手機每 3 秒回報 GPS 位置，伺服器以 Socket.IO 即時同步，Leaflet 繪製地圖。鬼只能看到雷達掃描出的模糊範圍，所有可見資訊都由伺服器依角色過濾，杜絕作弊。免安裝，開啟網址即可加入。</p>
             <dl class="stats"><div><dt>同步</dt><dd>Socket.IO 即時</dd></div><div><dt>地圖</dt><dd>Leaflet＋OSM</dd></div><div><dt>部署</dt><dd>Docker＋nginx</dd></div></dl>
             <ul class="tags"><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">Leaflet</li><li class="tag">Docker</li></ul>
             <a class="go" href="projects/gps-tag.html">cd gps-tag →</a>
@@ -154,9 +154,9 @@
             <span class="viz-cap">桌機收到 magic packet 開機；筆電只收得到兩個指令</span>
           </div>
           <div class="txt">
-            <h3>homelab 控制台<small>pc-control/</small></h3>
-            <p class="one">用手機遠端開關家裡的電腦。</p>
-            <p class="desc">一個 Flask 網頁：看每台裝置在不在線、用 Wake-on-LAN 叫醒桌機、遠端關掉筆電（倒數 60 秒，期間可以取消），還能看攝影機畫面。關機指令全部寫死在程式裡，筆電那邊的 SSH 金鑰也被綁住，只能執行關機和取消。</p>
+            <h3>遠端控制台<small>pc-control/</small></h3>
+            <p class="one">從手機遠端管理家中電腦的控制台。</p>
+            <p class="desc">以 Flask 開發：即時顯示裝置在線狀態、透過 Wake-on-LAN 喚醒桌機、遠端關閉筆電（60 秒倒數，可取消）。關機指令全部寫死在程式中，筆電端的 SSH 金鑰也只能執行關機與取消。</p>
             <dl class="stats"><div><dt>在線檢查</dt><dd>每 30 秒</dd></div><div><dt>關機倒數</dt><dd>60 秒</dd></div><div><dt>操作紀錄</dt><dd>最近 20 筆</dd></div></dl>
             <ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">Wake-on-LAN</li><li class="tag">SSH</li><li class="tag">PowerShell</li><li class="tag">FFmpeg</li></ul>
             <a class="go" href="projects/pc-control.html">cd pc-control →</a>
@@ -195,8 +195,8 @@
           </div>
           <div class="txt">
             <h3>咖啡紀錄<small>coffee-log/</small></h3>
-            <p class="one">記錄手沖參數和風味的手機 App。</p>
-            <p class="desc">粉水比自動算、SCA 風味輪、豆子管理、統計、喝過的產地地圖，還能分享給好友按讚留言。資料預設只存在手機；社群後端用 Supabase，所有權限都在資料庫強制。程式碼公開在 GitHub。</p>
+            <p class="one">記錄手沖參數與風味的手機 App。</p>
+            <p class="desc">自動計算粉水比，支援 SCA 風味輪、豆子管理、統計分析與產地地圖，並可與好友分享、按讚與留言。資料預設只存在裝置上；社群後端採用 Supabase，所有權限皆在資料庫層強制。原始碼公開於 GitHub。</p>
             <dl class="stats"><div><dt>版本</dt><dd>1.26</dd></div><div><dt>自動化測試</dt><dd>35 支</dd></div><div><dt>權限測試</dt><dd>15 個檔案</dd></div></dl>
             <ul class="tags"><li class="tag">JavaScript</li><li class="tag">PWA</li><li class="tag">IndexedDB</li><li class="tag">Supabase</li><li class="tag">PostgreSQL</li></ul>
             <a class="go" href="projects/coffee-log.html">cd coffee-log →</a>
@@ -204,11 +204,11 @@
         </div></article>
 
       </div>
-      <p class="more">還有：stock-checkup（持股檢查、Email 提醒）、price-tracker（PChome 價格追蹤）</p>
+      <p class="more">其他專案：stock-checkup（投資組合規則檢查與 Email 提醒）、price-tracker（電商商品價格追蹤）</p>
     </section>
 
     <section class="sec" id="skills">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat skills.txt</span><span class="t">會用的工具</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat skills.txt</span><span class="t">技術能力</span></h2>
       <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/skills.txt</span></div><div class="win-body">
         <div class="skills">
           <div><h3>後端</h3><ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">FastAPI</li><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">SQLite</li><li class="tag">PostgreSQL</li><li class="tag">Supabase</li></ul></div>
@@ -220,10 +220,10 @@
     </section>
 
     <section class="sec" id="contact">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat contact.txt</span><span class="t">聯絡我</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat contact.txt</span><span class="t">聯絡方式</span></h2>
       <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/contact.txt</span></div><div class="win-body">
         <div class="contact">
-          <p class="say">想一起做點東西嗎？</p>
+          <p class="say">歡迎交流實習、專案合作或技術討論。</p>
           <dl class="kv"><dt>GitHub</dt><dd><a href="https://github.com/AndyWu1122" rel="me">github.com/AndyWu1122</a></dd></dl>
         </div>
       </div></div>
@@ -238,10 +238,10 @@
       <button class="cat" id="cat" type="button" aria-label="咪咪（點一下）"><canvas id="cat-cv" width="15" height="9"></canvas></button>
       <div class="bubble" id="bubble" hidden></div>
     </div>
-    <p>© 2026 Andy · 純 HTML／CSS 手刻 · 放在 GitHub Pages</p>
+    <p>© 2026 Andy · 以 HTML、CSS、JavaScript 手工打造 · 部署於 GitHub Pages</p>
   </div>
 </footer>
 
-<script src="assets/main.js?v=20261129c"></script>
+<script src="assets/main.js?v=20261129d"></script>
 </body>
 </html>

@@ -150,9 +150,9 @@
   }
 
   /* ---------- 5. 彩蛋終端機 ---------- */
-  const PROJECTS = { "homelab": "家裡的伺服器", "task-dashboard": "每日晨報", "gps-tag": "GPS 鬼抓人", "pc-control": "homelab 控制台", "coffee-log": "咖啡紀錄" };
+  const PROJECTS = { "homelab": "自架 Homelab", "task-dashboard": "每日晨報", "gps-tag": "GPS 鬼抓人", "pc-control": "遠端控制台", "coffee-log": "咖啡紀錄" };
   const FILES = {
-    about: ["我是 Andy，成大電機系的學生。喜歡把每天會用到的東西自己做出來，", "這些都跑在我自己架的 homelab 上。"],
+    about: ["我是 Andy，成大電機系學生，專注於後端開發與系統維運。", "我習慣把日常需求做成真正會被使用的服務，並部署在自己建置的 Homelab 上。"],
     skills: ["後端：Python（Flask、FastAPI）、Node.js（Express、Socket.IO）、SQLite、PostgreSQL、Supabase",
              "系統與網路：Linux、Docker、Proxmox、systemd、Nginx、Tailscale、DNS",
              "前端：HTML、CSS、JavaScript、PWA、IndexedDB、Service Worker、Leaflet", "硬體：C、Arduino、OpenCV"],
@@ -181,7 +181,7 @@
     help: () => ["可以用的指令：", "  whoami          我是誰", "  ls [projects]   列出檔案或專案",
                  "  cat <檔名>      about.md、skills.txt、contact.txt", "  open <專案>     打開專案頁（也可以用 cd）",
                  "  cd ~            回首頁", "  clear           清畫面", "  exit            關掉終端機"],
-    whoami: () => ["Andy — 成大電機系學生，在家裡的舊筆電上架伺服器。"],
+    whoami: () => ["Andy — 成大電機系學生，專注於後端開發與系統維運。"],
     ls: (a) => a[0] && projName(a[0] + "/") === "" ? [Object.keys(PROJECTS).map((p) => p + "/").join("  ")]
                                                : ["about.md  contact.txt  skills.txt  projects/"],
     cat: (a) => {
