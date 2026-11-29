@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>咖啡紀錄 · Andy</title>
+<meta name="description" content="記錄手沖咖啡參數和風味的 PWA：資料預設只存在手機、可以離線用；社群功能用 Supabase，所有權限在資料庫強制。">
+<meta name="theme-color" content="#0a101a">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">跳到內容</a>
+
+<nav class="nav" aria-label="頁面導覽">
+  <div class="wrap">
+    <a class="nav-brand" href="../index.html">andy@ncku:~$</a>
+    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#skills">~/skills</a><a href="../index.html#contact">~/contact</a></div>
+    <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
+  </div>
+  <span class="nav-bar" id="nav-bar"></span>
+</nav>
+
+<header class="d-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / coffee-log</p>
+    <h1>咖啡紀錄<small>$ cd ~/projects/coffee-log</small></h1>
+    <p class="one">記錄手沖參數和風味的手機 App。</p>
+    <dl class="stats"><div><dt>版本</dt><dd>1.26</dd></div><div><dt>自動化測試</dt><dd>35 支</dd></div><div><dt>資料庫權限測試</dt><dd>15 個檔案</dd></div><div><dt>產地介紹</dt><dd>32 國・84 個產區</dd></div></dl>
+    <ul class="tags"><li class="tag">JavaScript</li><li class="tag">ES Modules</li><li class="tag">PWA</li><li class="tag">IndexedDB</li><li class="tag">Service Worker</li><li class="tag">Supabase</li><li class="tag">PostgreSQL</li><li class="tag">Web Push</li></ul>
+    <div class="cta"><a class="pri" href="https://andywu1122.github.io/coffee-log/">打開 App ↗</a><a class="sec" href="https://github.com/AndyWu1122/coffee-log">看程式碼 ↗</a></div>
+  </div>
+</header>
+
+<main class="d-main" id="main">
+  <div class="wrap">
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
+      <div class="prose">
+        <p>我自己在沖手沖咖啡。同一包豆子，粉量、水溫、研磨度差一點，味道就差很多，不記下來就不知道上次為什麼好喝。所以做了一個沖咖啡時單手就能操作的紀錄 App。</p>
+        <p>它是一個 PWA：打開網址就能用，可以加到手機主畫面、離線使用，資料預設只存在自己的手機裡。後來加了社群功能，可以把紀錄分享給好友、按讚留言。</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">架構</span></h2>
+      <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
+        <div class="arch">
+          <div class="node hot">手機上的 PWA<small>純 HTML／CSS／JS，不用框架、不用打包</small></div>
+          <div class="arr">↓ 分層：畫面 → 邏輯 → 資料，畫面不直接碰資料庫</div>
+          <div class="row">
+            <div class="col"><div class="node">IndexedDB<small>紀錄、豆子、照片都存在手機</small></div><div class="arr">Service Worker 快取全部檔案，離線也能用</div></div>
+            <div class="col"><div class="node">Supabase（選用，要 Google 登入）<small>Postgres＋RLS、Storage、Edge Functions</small></div><div class="arr">只有選「好友」的紀錄才上傳</div></div>
+          </div>
+          <div class="arr">↓ 好友發文、留言時</div>
+          <div class="node">Web Push 推播<small>自己實作 VAPID 簽章和加密</small></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">有哪些功能</span></h2>
+      <ul class="feat">
+        <li><b>沖煮紀錄</b><span>豆子、濾杯、研磨度、粉量水量（自動算粉水比）、水溫、時間、酸甜苦醇；可以「用這次參數再沖一杯」</span></li>
+        <li><b>SCA 風味輪</b><span>三層、可以放大的風味輪，點選喝到的味道</span></li>
+        <li><b>豆子管理</b><span>產地、處理法、焙度、烘焙日（自動算養豆天數），還剩多少、約還能沖幾杯</span></li>
+        <li><b>統計</b><span>評分變化、豆子和器材比較、粉水比和水溫分布、沖煮熱度圖</span></li>
+        <li><b>產地地圖</b><span>世界地圖上看自己喝過哪些產區；32 國、84 個產區的海拔、處理法、常見風味介紹</span></li>
+        <li><b>拉花紀錄</b><span>參考世界拉花大賽的視覺評分，自評對比、奶泡、對稱、完成度四項</span></li>
+        <li><b>分享卡片</b><span>產生 IG 貼文和限時動態尺寸的圖片</span></li>
+        <li><b>咖啡社群</b><span>加好友、分享紀錄、按讚、留言回覆、推播通知、檢舉和封鎖</span></li>
+      </ul>
+      <p class="more">刻意不做的：計時器。沖咖啡用的秤本身就會計時，App 再做一個只會讓畫面變複雜。</p>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> grep -i "坑" DEVLOG.md</span><span class="t">遇到的問題</span></h2>
+      <div class="issues">
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #1</span></div><div class="win-body">
+          <h3>前端的金鑰是公開的，任何人都能繞過 App 直接打 API</h3>
+          <dl>
+            <dt>問題</dt><dd>Supabase 的前端金鑰（anon key）一定會出現在網頁裡。在 App 介面上做的限制，例如字數、每天上傳幾筆，有心人直接呼叫 API 就能繞過。</dd>
+            <dt>做法</dt><dd>所有限制都放在資料庫強制：每張表和照片空間都開 Row Level Security，預設全部拒絕；長度、範圍、每天上限（例如 30 筆上傳、100 則留言）都寫在資料庫裡；不該公開的函式放在不對外的 schema。</dd>
+            <dt>驗證</dt><dd>每次改權限，都要一起加「拿 A 的帳號去讀寫 B 的資料必須失敗」的 pgTAP 測試，目前 15 個測試檔。</dd>
+          </dl>
+        </div></article>
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #2</span></div><div class="win-body">
+          <h3>手機拍的照片，藏著拍照地點</h3>
+          <dl>
+            <dt>問題</dt><dd>手機照片的 EXIF 常常帶著 GPS 座標。在家裡沖咖啡拍一張分享出去，等於公開家裡的位置。</dd>
+            <dt>做法</dt><dd>照片在手機上就重新編碼成 JPEG，只留最基本的檔頭，EXIF、XMP 這些中繼資料全部拿掉；上傳前再檢查一次尺寸和格式，不符合就重新處理。豆袋的照片完全不上傳。</dd>
+            <dt>驗證</dt><dd>用 headless Chrome 跑照片處理測試，確認輸出的檔案裡沒有任何中繼資料。</dd>
+          </dl>
+        </div></article>
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #3</span></div><div class="win-body">
+          <h3>使用者回報：在 LINE 裡按匯出，顯示「已匯出」，但其實沒有檔案</h3>
+          <dl>
+            <dt>發生什麼</dt><dd>有人在 LINE 裡打開 App、按了「匯出備份」，畫面說成功了，可是手機裡找不到檔案。更糟的是 App 記成「已備份」，備份提醒就不再出現。</dd>
+            <dt>原因</dt><dd>LINE 的內建瀏覽器會忽略下載連結；而且它的資料跟 Safari 是分開存的。</dd>
+            <dt>怎麼解決</dt><dd>在內建瀏覽器裡改用系統的「分享」把檔案交出去，分享真的完成才記成已備份；不能分享檔案就直接寫「還沒有備份」，請改用 Safari 或 Chrome。每一則回饋都寫成文件：狀況、原因、可能的修法、決定。</dd>
+          </dl>
+        </div></article>
+
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat learned.md</span><span class="t">學到的事</span></h2>
+      <div class="prose">
+        <p>做給別人用的東西，隱私要想得很細。例如被封鎖的人看到的畫面，要跟「我們不是好友」一模一樣，不能讓對方發現自己被封鎖了。</p>
+        <p>瀏覽器的限制比想像中多：iPhone 用 Safari 開的網頁，超過 7 天沒打開資料可能被清掉，從主畫面開的才不會。所以 App 會依照手機和瀏覽器，教使用者把它加到主畫面。</p>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="其他專案">
+      <a href="pc-control.html">← 上一個：homelab 控制台</a>
+      <a href="../index.html#projects">回到所有專案 →</a>
+    </nav>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cat-track" id="cat-track">
+      <button class="cat" id="cat" type="button" aria-label="咪咪（點一下）"><canvas id="cat-cv" width="15" height="9"></canvas></button>
+      <div class="bubble" id="bubble" hidden></div>
+    </div>
+    <p>© 2026 Andy · 純 HTML／CSS 手刻 · 放在 GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

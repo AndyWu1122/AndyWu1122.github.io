@@ -147,12 +147,12 @@
   }
 
   /* ---------- 5. 彩蛋終端機 ---------- */
-  const PROJECTS = { "homelab": "家裡的伺服器", "task-dashboard": "每日晨報", "gps-tag": "GPS 鬼抓人", "pc-control": "homelab 控制台" };
+  const PROJECTS = { "homelab": "家裡的伺服器", "task-dashboard": "每日晨報", "gps-tag": "GPS 鬼抓人", "pc-control": "homelab 控制台", "coffee-log": "咖啡紀錄" };
   const FILES = {
     about: ["我是 Andy，成大電機系的學生。喜歡把每天會用到的東西自己做出來，", "這些都跑在我自己架的 homelab 上。"],
-    skills: ["後端：Python（Flask、FastAPI）、Node.js（Express、Socket.IO）、SQLite",
+    skills: ["後端：Python（Flask、FastAPI）、Node.js（Express、Socket.IO）、SQLite、PostgreSQL、Supabase",
              "系統與網路：Linux、Docker、Proxmox、systemd、Nginx、Tailscale、DNS",
-             "前端：HTML、CSS、JavaScript、PWA、Leaflet", "硬體：C、Arduino、OpenCV"],
+             "前端：HTML、CSS、JavaScript、PWA、IndexedDB、Service Worker、Leaflet", "硬體：C、Arduino、OpenCV"],
     contact: ["GitHub  github.com/AndyWu1122"]
   };
   document.body.insertAdjacentHTML("beforeend",

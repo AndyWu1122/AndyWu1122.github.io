@@ -71,21 +71,17 @@
       <div class="grid">
 
         <article class="win proj wide"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/homelab</span></div><div class="win-body">
-          <div class="viz" aria-hidden="true">
-            <div class="rack-h"><span>$ docker ps</span><b>● 10 running</b></div>
-            <ul class="rack">
-              <li class="ct"><i style="animation-delay:0s"></i><span>gitea</span></li>
-              <li class="ct"><i style="animation-delay:-.73s"></i><span>grafana</span></li>
-              <li class="ct"><i style="animation-delay:-1.46s"></i><span>prometheus</span></li>
-              <li class="ct"><i style="animation-delay:-2.19s"></i><span>node-exporter</span></li>
-              <li class="ct"><i style="animation-delay:-.32s"></i><span>uptime-kuma</span></li>
-              <li class="ct"><i style="animation-delay:-1.05s"></i><span>portainer</span></li>
-              <li class="ct"><i style="animation-delay:-1.78s"></i><span>nginx-proxy-mgr</span></li>
-              <li class="ct"><i style="animation-delay:-2.51s"></i><span>homepage</span></li>
-              <li class="ct"><i style="animation-delay:-.64s"></i><span>gps-tag-app</span></li>
-              <li class="ct"><i style="animation-delay:-1.37s"></i><span>gps-tag-nginx</span></li>
-            </ul>
-            <span class="viz-cap">Proxmox 上的 Ubuntu VM</span>
+          <div class="viz viz-rack" aria-hidden="true">
+            <div class="cab">
+              <div class="cab-top"><span>RACK-01 · 家裡</span><b>● 10 running</b></div>
+              <div class="unit"><i class="scr"></i><span class="nm">AdGuard Home<small>DNS</small></span><span class="ports"><i class="on"></i><i class="on" style="animation-delay:-.5s"></i><i></i><i class="on" style="animation-delay:-.9s"></i><i class="on" style="animation-delay:-.2s"></i><i></i><i class="on" style="animation-delay:-.7s"></i><i></i></span><span class="vent"></span><span class="leds"><i class="g"></i><i class="a"></i></span></div>
+              <div class="unit"><i class="scr"></i><span class="nm">nginx-proxy-mgr<small>:443</small></span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-.6s"></i><i class="a" style="animation-delay:-.3s"></i></span></div>
+              <div class="unit"><i class="scr"></i><span class="nm">gitea<small>git</small></span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-1.2s"></i><i class="a" style="animation-delay:-.1s"></i></span></div>
+              <div class="unit"><i class="scr"></i><span class="nm">grafana＋prometheus</span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-1.8s"></i><i class="a" style="animation-delay:-.5s"></i></span></div>
+              <div class="unit"><i class="scr"></i><span class="nm">uptime-kuma</span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-.9s"></i><i class="a" style="animation-delay:-.2s"></i></span></div>
+              <div class="unit"><i class="scr"></i><span class="nm">gps-tag<small>遊戲</small></span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-2.1s"></i><i class="a" style="animation-delay:-.6s"></i></span></div>
+              <div class="unit host"><i class="scr"></i><span class="nm">MSI GF75<small>Proxmox VE 9.2</small></span><span class="bays"><i></i><i></i><i></i></span><span class="seg">1.9W</span></div>
+            </div>
           </div>
           <div class="txt">
             <h3>家裡的伺服器<small>homelab/</small></h3>
@@ -133,7 +129,7 @@
           </div>
         </div></article>
 
-        <article class="win proj wide flip"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/pc-control</span></div><div class="win-body">
+        <article class="win proj"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/pc-control</span></div><div class="win-body">
           <div class="viz" aria-hidden="true">
             <div class="rack-h"><span>$ pc-control status</span><b>● 3 online</b></div>
             <ul class="devs">
@@ -154,6 +150,46 @@
           </div>
         </div></article>
 
+        <article class="win proj"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/coffee-log</span></div><div class="win-body">
+          <div class="viz viz-coffee" aria-hidden="true">
+            <div class="brew">
+              <div class="brew-h"><b>耶加雪菲</b><span>衣索比亞 · 水洗 · 淺焙 · 養豆 12 天</span></div>
+              <ul class="brew-p"><li>15 g</li><li>240 g</li><li class="k">1:16</li><li>92°C</li><li>2:45</li><li>V60</li></ul>
+              <svg class="radar" viewBox="0 0 96 96">
+                <polygon class="g" points="48,12 84,48 48,84 12,48"/><polygon class="g" points="48,30 66,48 48,66 30,48"/>
+                <line class="g" x1="48" y1="12" x2="48" y2="84"/><line class="g" x1="12" y1="48" x2="84" y2="48"/>
+                <polygon class="v" points="48,19.2 76.8,48 48,62.4 26.4,48"/>
+                <text x="48" y="9">酸</text><text x="90" y="51">甜</text><text x="48" y="95">苦</text><text x="6" y="51">醇</text>
+              </svg>
+              <div class="stars">★★★★<span>★</span></div>
+            </div>
+            <div>
+              <div class="om-h"><span>喝過的產地</span><b>8 個國家</b></div>
+              <div class="om">
+                <svg viewBox="0 0 360 108">
+                  <rect class="belt" x="0" y="38.56" width="360" height="46.88"/>
+                  <line class="tropic" x1="0" y1="38.56" x2="360" y2="38.56"/><line class="tropic" x1="0" y1="85.44" x2="360" y2="85.44"/>
+                  <path class="land" d="M14 2h0M18 2h0M22 2h0M26 2h0M30 2h0M42 2h0M46 2h0M50 2h0M54 2h0M58 2h0M62 2h0M66 2h0M70 2h0M74 2h0M78 2h0M82 2h0M106 2h0M186 2h0M190 2h0M194 2h0M198 2h0M214 2h0M218 2h0M222 2h0M226 2h0M230 2h0M234 2h0M238 2h0M242 2h0M246 2h0M250 2h0M254 2h0M258 2h0M262 2h0M266 2h0M270 2h0M274 2h0M278 2h0M282 2h0M286 2h0M290 2h0M294 2h0M298 2h0M302 2h0M306 2h0M310 2h0M314 2h0M318 2h0M322 2h0M326 2h0M330 2h0M334 2h0M342 2h0M50 6h0M54 6h0M58 6h0M62 6h0M66 6h0M70 6h0M74 6h0M78 6h0M82 6h0M86 6h0M90 6h0M106 6h0M110 6h0M114 6h0M118 6h0M190 6h0M194 6h0M202 6h0M206 6h0M210 6h0M214 6h0M218 6h0M222 6h0M226 6h0M230 6h0M234 6h0M238 6h0M242 6h0M246 6h0M250 6h0M254 6h0M258 6h0M262 6h0M266 6h0M270 6h0M274 6h0M278 6h0M282 6h0M286 6h0M290 6h0M294 6h0M298 6h0M302 6h0M306 6h0M310 6h0M314 6h0M338 6h0M342 6h0M54 10h0M58 10h0M62 10h0M66 10h0M70 10h0M74 10h0M78 10h0M82 10h0M86 10h0M90 10h0M94 10h0M98 10h0M102 10h0M106 10h0M110 10h0M114 10h0M118 10h0M122 10h0M170 10h0M178 10h0M186 10h0M190 10h0M194 10h0M198 10h0M202 10h0M206 10h0M210 10h0M214 10h0M218 10h0M222 10h0M226 10h0M230 10h0M234 10h0M238 10h0M242 10h0M246 10h0M250 10h0M254 10h0M258 10h0M262 10h0M266 10h0M270 10h0M274 10h0M278 10h0M282 10h0M286 10h0M290 10h0M294 10h0M298 10h0M302 10h0M306 10h0M310 10h0M314 10h0M318 10h0M322 10h0M338 10h0M58 14h0M62 14h0M66 14h0M70 14h0M74 14h0M78 14h0M82 14h0M86 14h0M90 14h0M94 14h0M98 14h0M102 14h0M106 14h0M110 14h0M122 14h0M126 14h0M178 14h0M182 14h0M186 14h0M190 14h0M194 14h0M198 14h0M202 14h0M206 14h0M210 14h0M214 14h0M218 14h0M222 14h0M226 14h0M230 14h0M234 14h0M238 14h0M242 14h0M246 14h0M250 14h0M254 14h0M258 14h0M262 14h0M266 14h0M270 14h0M274 14h0M278 14h0M282 14h0M286 14h0M290 14h0M294 14h0M298 14h0M302 14h0M306 14h0M310 14h0M314 14h0M318 14h0M58 18h0M62 18h0M66 18h0M70 18h0M74 18h0M78 18h0M82 18h0M86 18h0M90 18h0M94 18h0M98 18h0M102 18h0M106 18h0M110 18h0M114 18h0M182 18h0M186 18h0M198 18h0M202 18h0M206 18h0M222 18h0M226 18h0M234 18h0M238 18h0M242 18h0M246 18h0M250 18h0M254 18h0M258 18h0M262 18h0M266 18h0M270 18h0M274 18h0M278 18h0M282 18h0M286 18h0M290 18h0M294 18h0M298 18h0M302 18h0M306 18h0M310 18h0M314 18h0M322 18h0M58 22h0M62 22h0M66 22h0M70 22h0M74 22h0M78 22h0M82 22h0M86 22h0M90 22h0M94 22h0M98 22h0M102 22h0M174 22h0M178 22h0M202 22h0M210 22h0M214 22h0M218 22h0M222 22h0M226 22h0M234 22h0M238 22h0M242 22h0M246 22h0M250 22h0M254 22h0M258 22h0M262 22h0M266 22h0M270 22h0M274 22h0M278 22h0M282 22h0M286 22h0M290 22h0M294 22h0M298 22h0M302 22h0M306 22h0M62 26h0M66 26h0M70 26h0M74 26h0M78 26h0M82 26h0M86 26h0M90 26h0M94 26h0M98 26h0M102 26h0M182 26h0M186 26h0M190 26h0M218 26h0M222 26h0M226 26h0M230 26h0M234 26h0M238 26h0M242 26h0M246 26h0M250 26h0M254 26h0M258 26h0M262 26h0M266 26h0M270 26h0M274 26h0M278 26h0M282 26h0M286 26h0M290 26h0M294 26h0M298 26h0M318 26h0M66 30h0M70 30h0M74 30h0M78 30h0M82 30h0M86 30h0M90 30h0M94 30h0M98 30h0M174 30h0M178 30h0M182 30h0M186 30h0M190 30h0M194 30h0M202 30h0M218 30h0M222 30h0M226 30h0M230 30h0M234 30h0M238 30h0M242 30h0M246 30h0M250 30h0M254 30h0M258 30h0M262 30h0M266 30h0M270 30h0M274 30h0M278 30h0M282 30h0M286 30h0M290 30h0M294 30h0M298 30h0M66 34h0M70 34h0M74 34h0M78 34h0M82 34h0M98 34h0M170 34h0M174 34h0M178 34h0M182 34h0M186 34h0M190 34h0M194 34h0M198 34h0M202 34h0M206 34h0M210 34h0M214 34h0M218 34h0M222 34h0M226 34h0M234 34h0M238 34h0M242 34h0M246 34h0M250 34h0M254 34h0M258 34h0M262 34h0M266 34h0M270 34h0M274 34h0M278 34h0M282 34h0M286 34h0M290 34h0M294 34h0M298 34h0M70 38h0M74 38h0M78 38h0M82 38h0M166 38h0M170 38h0M174 38h0M178 38h0M182 38h0M186 38h0M190 38h0M194 38h0M198 38h0M202 38h0M206 38h0M210 38h0M214 38h0M222 38h0M226 38h0M230 38h0M234 38h0M250 38h0M254 38h0M258 38h0M262 38h0M266 38h0M270 38h0M274 38h0M278 38h0M282 38h0M286 38h0M290 38h0M294 38h0M110 86h0M114 86h0M118 86h0M122 86h0M126 86h0M130 86h0M198 86h0M202 86h0M206 86h0M210 86h0M214 86h0M226 86h0M294 86h0M298 86h0M302 86h0M306 86h0M310 86h0M314 86h0M318 86h0M322 86h0M326 86h0M330 86h0M110 90h0M114 90h0M118 90h0M122 90h0M126 90h0M130 90h0M198 90h0M202 90h0M206 90h0M210 90h0M298 90h0M302 90h0M306 90h0M310 90h0M314 90h0M318 90h0M322 90h0M326 90h0M330 90h0M110 94h0M114 94h0M118 94h0M122 94h0M126 94h0M202 94h0M206 94h0M298 94h0M302 94h0M306 94h0M314 94h0M318 94h0M322 94h0M326 94h0M330 94h0M110 98h0M114 98h0M118 98h0M122 98h0M322 98h0M326 98h0M330 98h0M354 98h0M110 102h0M114 102h0M110 106h0M114 106h0M350 106h0"/>
+                  <path class="land b" d="M78 42h0M82 42h0M90 42h0M166 42h0M170 42h0M174 42h0M178 42h0M182 42h0M186 42h0M190 42h0M194 42h0M198 42h0M202 42h0M206 42h0M210 42h0M214 42h0M222 42h0M226 42h0M230 42h0M234 42h0M254 42h0M258 42h0M262 42h0M266 42h0M274 42h0M278 42h0M282 42h0M286 42h0M90 46h0M166 46h0M170 46h0M174 46h0M178 46h0M182 46h0M186 46h0M190 46h0M194 46h0M198 46h0M202 46h0M206 46h0M210 46h0M214 46h0M218 46h0M226 46h0M230 46h0M254 46h0M258 46h0M278 46h0M282 46h0M286 46h0M94 50h0M110 50h0M166 50h0M170 50h0M174 50h0M178 50h0M182 50h0M186 50h0M190 50h0M194 50h0M198 50h0M202 50h0M206 50h0M210 50h0M214 50h0M218 50h0M222 50h0M258 50h0M286 50h0M102 54h0M106 54h0M110 54h0M114 54h0M118 54h0M170 54h0M174 54h0M178 54h0M182 54h0M186 54h0M190 54h0M194 54h0M198 54h0M202 54h0M206 54h0M210 54h0M214 54h0M218 54h0M222 54h0M226 54h0M306 54h0M106 58h0M110 58h0M114 58h0M118 58h0M126 58h0M190 58h0M194 58h0M198 58h0M202 58h0M206 58h0M210 58h0M214 58h0M218 58h0M222 58h0M226 58h0M278 58h0M282 58h0M294 58h0M102 62h0M106 62h0M110 62h0M114 62h0M118 62h0M122 62h0M126 62h0M130 62h0M190 62h0M194 62h0M198 62h0M202 62h0M206 62h0M210 62h0M214 62h0M218 62h0M222 62h0M282 62h0M290 62h0M294 62h0M102 66h0M106 66h0M110 66h0M114 66h0M118 66h0M122 66h0M126 66h0M130 66h0M134 66h0M138 66h0M194 66h0M198 66h0M202 66h0M206 66h0M210 66h0M214 66h0M218 66h0M302 66h0M318 66h0M322 66h0M102 70h0M106 70h0M110 70h0M114 70h0M118 70h0M122 70h0M126 70h0M130 70h0M134 70h0M138 70h0M142 70h0M194 70h0M198 70h0M202 70h0M206 70h0M210 70h0M214 70h0M218 70h0M294 70h0M318 70h0M322 70h0M326 70h0M106 74h0M110 74h0M114 74h0M118 74h0M122 74h0M126 74h0M130 74h0M134 74h0M138 74h0M142 74h0M194 74h0M198 74h0M202 74h0M206 74h0M210 74h0M214 74h0M218 74h0M314 74h0M322 74h0M106 78h0M110 78h0M114 78h0M118 78h0M122 78h0M126 78h0M130 78h0M134 78h0M138 78h0M194 78h0M198 78h0M202 78h0M206 78h0M210 78h0M214 78h0M218 78h0M226 78h0M306 78h0M310 78h0M314 78h0M322 78h0M110 82h0M114 82h0M118 82h0M122 82h0M126 82h0M130 82h0M134 82h0M138 82h0M194 82h0M198 82h0M202 82h0M206 82h0M210 82h0M214 82h0M226 82h0M302 82h0M306 82h0M310 82h0M314 82h0M318 82h0M322 82h0M326 82h0"/>
+                  <circle class="ring" cx="218.2" cy="55.8" r="2.2" style="animation-delay:-0.0s"/><circle class="ring" cx="216.9" cy="62.4" r="2.2" style="animation-delay:-0.3s"/><circle class="ring" cx="104.4" cy="59.5" r="2.2" style="animation-delay:-0.6s"/><circle class="ring" cx="89.3" cy="47.4" r="2.2" style="animation-delay:-0.9s"/><circle class="ring" cx="97.6" cy="53.2" r="2.2" style="animation-delay:-1.2s"/><circle class="ring" cx="133.1" cy="80.9" r="2.2" style="animation-delay:-1.5s"/><circle class="ring" cx="276.8" cy="57.4" r="2.2" style="animation-delay:-1.8s"/><circle class="ring" cx="300.6" cy="38.4" r="2.2" style="animation-delay:-2.1s"/>
+                  <circle class="pin" cx="218.2" cy="55.8" r="2.2"/><circle class="pin" cx="216.9" cy="62.4" r="2.2"/><circle class="pin" cx="104.4" cy="59.5" r="2.2"/><circle class="pin" cx="89.3" cy="47.4" r="2.2"/><circle class="pin" cx="97.6" cy="53.2" r="2.2"/><circle class="pin" cx="133.1" cy="80.9" r="2.2"/><circle class="pin" cx="276.8" cy="57.4" r="2.2"/><circle class="pin" cx="300.6" cy="38.4" r="2.2"/>
+                </svg>
+                <span class="om-lbl" style="left:60.61%;top:51.67%">衣索比亞</span><span class="om-lbl" style="left:29.00%;top:55.09%">哥倫比亞</span><span class="om-lbl" style="left:36.97%;top:74.91%">巴西</span><span class="om-lbl" style="left:76.89%;top:53.15%">印尼</span><span class="om-lbl" style="left:83.50%;top:35.56%">台灣</span>
+                <span class="om-belt">咖啡帶</span>
+              </div>
+            </div>
+            <span class="viz-cap">畫面示意</span>
+          </div>
+          <div class="txt">
+            <h3>咖啡紀錄<small>coffee-log/</small></h3>
+            <p class="one">記錄手沖參數和風味的手機 App。</p>
+            <p class="desc">粉水比自動算、SCA 風味輪、豆子管理、統計、喝過的產地地圖，還能分享給好友按讚留言。資料預設只存在手機；社群後端用 Supabase，所有權限都在資料庫強制。程式碼公開在 GitHub。</p>
+            <dl class="stats"><div><dt>版本</dt><dd>1.26</dd></div><div><dt>自動化測試</dt><dd>35 支</dd></div><div><dt>權限測試</dt><dd>15 個檔案</dd></div></dl>
+            <ul class="tags"><li class="tag">JavaScript</li><li class="tag">PWA</li><li class="tag">IndexedDB</li><li class="tag">Supabase</li><li class="tag">PostgreSQL</li></ul>
+            <a class="go" href="projects/coffee-log.html">cd coffee-log →</a>
+          </div>
+        </div></article>
+
       </div>
       <p class="more">還有：stock-checkup（持股檢查、Email 提醒）、price-tracker（PChome 價格追蹤）</p>
     </section>
@@ -162,9 +198,9 @@
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat skills.txt</span><span class="t">會用的工具</span></h2>
       <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/skills.txt</span></div><div class="win-body">
         <div class="skills">
-          <div><h3>後端</h3><ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">FastAPI</li><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">SQLite</li></ul></div>
+          <div><h3>後端</h3><ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">FastAPI</li><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">SQLite</li><li class="tag">PostgreSQL</li><li class="tag">Supabase</li></ul></div>
           <div><h3>系統與網路</h3><ul class="tags"><li class="tag">Linux</li><li class="tag">Docker</li><li class="tag">Proxmox</li><li class="tag">systemd</li><li class="tag">Nginx</li><li class="tag">Tailscale</li><li class="tag">DNS</li></ul></div>
-          <div><h3>前端</h3><ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li><li class="tag">PWA</li><li class="tag">Leaflet</li></ul></div>
+          <div><h3>前端</h3><ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li><li class="tag">PWA</li><li class="tag">IndexedDB</li><li class="tag">Service Worker</li><li class="tag">Leaflet</li></ul></div>
           <div><h3>硬體</h3><ul class="tags"><li class="tag">C</li><li class="tag">Arduino</li><li class="tag">OpenCV</li></ul></div>
         </div>
       </div></div>
