@@ -13,12 +13,14 @@
   --display:"Space Grotesk", "Noto Sans TC", system-ui, sans-serif;
   --mono:"JetBrains Mono", "Noto Sans TC", ui-monospace, Menlo, Consolas, monospace;
   --maxw:1120px;
+  --t-school:#b7791f; --t-sys:var(--ok); --t-app:var(--acc);
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root{
     --page:#0f1319; --win:#161b23; --bar:#1c232d; --fg:#dfe5ee; --dim:#93a0b3; --acc:#7aa7ff; --ok:#55c792; --line:#2a3442;
     --cat-dk:#3a2412;
+    --t-school:#e3bb4f;
     color-scheme:dark;
   }
 }
@@ -286,6 +288,37 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:.9rem}
 .next a{text-decoration:none}
 .next a:hover{text-decoration:underline}
+
+/* ---------- 經歷時間軸（Andy 2026-11-29 選草稿 A：git log --graph，三條分支，最新的在上面） ---------- */
+.gl-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:.8rem;color:var(--dim)}
+.gl-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.gl{list-style:none;margin:0;padding:0;--l0:color-mix(in srgb, var(--t-school) 35%, transparent);--l1:color-mix(in srgb, var(--t-sys) 35%, transparent);--l2:color-mix(in srgb, var(--t-app) 35%, transparent)}
+.gl li{display:grid;grid-template-columns:62px 92px minmax(0,1fr);gap:0 14px;position:relative}
+.gl .g{position:relative;align-self:stretch;background:linear-gradient(var(--l0),var(--l0)) 10px 0/2px 100% no-repeat,linear-gradient(var(--l1),var(--l1)) 30px 0/2px 100% no-repeat,linear-gradient(var(--l2),var(--l2)) 50px 0/2px 100% no-repeat}
+.gl li:first-child .g{background-position:10px 22px,30px 22px,50px 22px}
+.gl li:last-child .g{background-size:2px 22px,2px 22px,2px 22px}
+.gl .g::after{content:"";position:absolute;top:15px;width:12px;height:12px;border-radius:50%;background:var(--page);border:3px solid var(--c)}
+.gl .lane0{--c:var(--t-school)}
+.gl .lane1{--c:var(--t-sys)}
+.gl .lane2{--c:var(--t-app)}
+.gl .lane0 .g::after{left:5px}
+.gl .lane1 .g::after{left:25px}
+.gl .lane2 .g::after{left:45px}
+.gl .head .g::after{background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent)}
+.gl time{font-family:var(--mono);font-size:.82rem;color:var(--dim);padding-top:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gl .body{padding:8px 0 22px;display:grid;gap:4px;min-width:0;justify-items:start}
+.gl .msg{font-family:var(--mono);font-size:.78rem;color:var(--c)}
+.gl .msg b{font-weight:500;color:var(--acc);border:1px solid var(--acc);border-radius:4px;padding:0 6px;margin-left:8px;font-size:.72rem}
+.gl h3{margin:0;font-size:1.05rem;line-height:1.5}
+.gl p{color:var(--dim);font-size:.94rem}
+.gl a{font-family:var(--mono);font-size:.82rem;text-decoration:none}
+.gl a:hover{text-decoration:underline}
+@media (max-width:560px){
+  .gl li{grid-template-columns:62px minmax(0,1fr)}
+  .gl .g{grid-row:1/3}
+  .gl time,.gl .body{grid-column:2}
+  .gl .body{padding-top:0}
+}
 
 /* ---------- 頁尾、咪咪 ---------- */
 .foot .wrap{padding-block:24px 56px}

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261129d">
+<link rel="stylesheet" href="assets/style.css?v=20261129e">
 </head>
 <body data-root="">
 <a class="skip" href="#main">跳到內容</a>
@@ -21,7 +21,7 @@
 <nav class="nav" aria-label="頁面導覽">
   <div class="wrap">
     <a class="nav-brand" href="#top">andy@ncku:~$</a>
-    <div class="nav-links"><a href="#about">~/about</a><a href="#projects">~/projects</a><a href="#skills">~/skills</a><a href="#contact">~/contact</a></div>
+    <div class="nav-links"><a href="#about">~/about</a><a href="#projects">~/projects</a><a href="#timeline">~/timeline</a><a href="#skills">~/skills</a><a href="#contact">~/contact</a></div>
     <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
   </div>
   <span class="nav-bar" id="nav-bar"></span>
@@ -207,6 +207,26 @@
       <p class="more">其他專案：stock-checkup（投資組合規則檢查與 Email 提醒）、price-tracker（電商商品價格追蹤）</p>
     </section>
 
+    <section class="sec" id="timeline">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> git log --graph --oneline</span><span class="t">經歷時間軸</span></h2>
+      <div class="gl-legend" aria-hidden="true"><span><i style="background:var(--t-school)"></i>學業與硬體</span><span><i style="background:var(--t-sys)"></i>系統與維運</span><span><i style="background:var(--t-app)"></i>應用開發</span></div>
+      <ol class="gl" reversed>
+          <li class="lane2 head"><span class="g"></span><time datetime="2026-11-29">2026-11-29</time><div class="body"><span class="msg">feat: personal-site<b>HEAD</b></span><h3>個人作品集網站上線</h3><p>純 HTML、CSS、JavaScript，部署於 GitHub Pages。</p></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-11-27">2026-11-27</time><div class="body"><span class="msg">feat(homelab): offsite backup</span><h3>異地加密備份上線</h3><p>restic 加密後，每日自動推送至另一台裝置，並納入健康檢查。</p></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-11-24">2026-11-24</time><div class="body"><span class="msg">feat: gps-tag</span><h3>開發校園實境鬼抓人</h3><p>6 天內 31 次 commit、140 多個測試，以 Docker 封閉網路隔離部署。</p><a href="projects/gps-tag.html">cd gps-tag →</a></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-11-23">2026-11-23</time><div class="body"><span class="msg">feat: stock-checkup</span><h3>投資組合規則檢查</h3><p>只用 Python 標準函式庫，依自訂規則檢查，有新提醒才寄信。</p></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-11-17">2026-11-17</time><div class="body"><span class="msg">fix(homelab): storage incident</span><h3>處理儲存空間耗盡事故</h3><p>將 thin pool 使用率納入監控，並建立快照管理規範。</p></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-11-16">2026-11-16</time><div class="body"><span class="msg">feat: task-dashboard</span><h3>開始開發每日晨報</h3><p>兩週內 57 次 commit：推播通知、日記、多使用者登入。</p><a href="projects/task-dashboard.html">cd task-dashboard →</a></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-11-10">2026-11-10</time><div class="body"><span class="msg">feat(pc-control): laptop shutdown</span><h3>遠端控制台加入筆電遠端關機</h3><p>以權限受限的 SSH 金鑰與白名單腳本實作。</p><a href="projects/pc-control.html">cd pc-control →</a></div></li>
+          <li class="lane0"><span class="g"></span><time datetime="2026-11-05">2026-11-05</time><div class="body"><span class="msg">feat: temp-logger</span><h3>Arduino 溫濕度紀錄器</h3><p>透過序列埠讀取感測器，資料存成 CSV 並提供網頁圖表。</p></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-11-03">2026-11-03</time><div class="body"><span class="msg">chore: version control everything</span><h3>所有設定納入 git，開始撰寫開發日誌</h3><p>每次事故都記錄起因、排查過程與修正方式。</p></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-10-24">2026-10-24</time><div class="body"><span class="msg">feat: coffee-log</span><h3>開發咖啡紀錄 PWA</h3><p>18 天 102 次 commit，從本機紀錄一路做到 Supabase 社群功能。</p><a href="projects/coffee-log.html">cd coffee-log →</a></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-08">2026-08</time><div class="body"><span class="msg">feat(homelab): first services</span><h3>第一批容器化服務上線</h3><p>Gitea、Prometheus＋Grafana、Uptime Kuma、反向代理。</p></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-04">2026-04</time><div class="body"><span class="msg">init: homelab</span><h3>以退役筆電架設 Proxmox 與 Ubuntu Server</h3><p>Homelab 的起點。</p><a href="projects/homelab.html">cd homelab →</a></div></li>
+          <li class="lane0"><span class="g"></span><time datetime="2025-09">2025-09</time><div class="body"><span class="msg">init: ncku-ee</span><h3>進入國立成功大學電機工程學系</h3><p>主修電機工程。</p></div></li>
+      </ol>
+    </section>
+
     <section class="sec" id="skills">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat skills.txt</span><span class="t">技術能力</span></h2>
       <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/skills.txt</span></div><div class="win-body">
@@ -242,6 +262,6 @@
   </div>
 </footer>
 
-<script src="assets/main.js?v=20261129d"></script>
+<script src="assets/main.js?v=20261129e"></script>
 </body>
 </html>

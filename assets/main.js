@@ -156,7 +156,8 @@
     skills: ["後端：Python（Flask、FastAPI）、Node.js（Express、Socket.IO）、SQLite、PostgreSQL、Supabase",
              "系統與網路：Linux、Docker、Proxmox、systemd、Nginx、Tailscale、DNS",
              "前端：HTML、CSS、JavaScript、PWA、IndexedDB、Service Worker、Leaflet", "硬體：C、Arduino、OpenCV"],
-    contact: ["GitHub  github.com/AndyWu1122"]
+    contact: ["GitHub  github.com/AndyWu1122"],
+    timeline: ["* 2026-11-29  個人作品集網站上線", "* 2026-11-27  異地加密備份上線", "* 2026-11-24  開發校園實境鬼抓人", "* 2026-11-23  投資組合規則檢查", "* 2026-11-17  處理儲存空間耗盡事故", "* 2026-11-16  開始開發每日晨報", "* 2026-11-10  遠端控制台加入筆電遠端關機", "* 2026-11-05  Arduino 溫濕度紀錄器", "* 2026-11-03  所有設定納入 git，開始撰寫開發日誌", "* 2026-10-24  開發咖啡紀錄 PWA", "* 2026-08  第一批容器化服務上線", "* 2026-04  以退役筆電架設 Proxmox 與 Ubuntu Server", "* 2025-09  進入國立成功大學電機工程學系"]
   };
   document.body.insertAdjacentHTML("beforeend",
     '<button class="fab" id="fab" aria-haspopup="dialog"><b>›_</b> 終端機</button>' +
@@ -179,14 +180,14 @@
   const go = (path) => { location.href = root + path; return ["正在打開 " + path + " …"]; };
   const CMDS = {
     help: () => ["可以用的指令：", "  whoami          我是誰", "  ls [projects]   列出檔案或專案",
-                 "  cat <檔名>      about.md、skills.txt、contact.txt", "  open <專案>     打開專案頁（也可以用 cd）",
+                 "  cat <檔名>      about.md、skills.txt、contact.txt、timeline.log", "  open <專案>     打開專案頁（也可以用 cd）",
                  "  cd ~            回首頁", "  clear           清畫面", "  exit            關掉終端機"],
     whoami: () => ["Andy — 成大電機系學生，專注於後端開發與系統維運。"],
     ls: (a) => a[0] && projName(a[0] + "/") === "" ? [Object.keys(PROJECTS).map((p) => p + "/").join("  ")]
-                                               : ["about.md  contact.txt  skills.txt  projects/"],
+                                               : ["about.md  contact.txt  skills.txt  timeline.log  projects/"],
     cat: (a) => {
       if (!a[0]) return ["cat: 要給檔名，例如 cat about.md"];
-      const f = a[0].replace(/\.(md|txt)$/, "");
+      const f = a[0].replace(/\.(md|txt|log)$/, "");
       if (FILES[f]) return FILES[f];
       return ["cat: " + a[0] + ": 沒有這個檔案"];
     },
