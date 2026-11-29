@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Self-hosted Homelab · Andy</title>
+<meta name="description" content="A home server virtualized with Proxmox: containerized services, monitoring, DNS filtering, daily backups, and encrypted offsite backups.">
+<meta name="theme-color" content="#0a101a">
+<link rel="alternate" hreflang="zh-Hant" href="https://andywu1122.github.io/projects/homelab.html">
+<link rel="alternate" hreflang="en" href="https://andywu1122.github.io/en/projects/homelab.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=20261129f">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Site navigation">
+  <div class="wrap">
+    <a class="nav-brand" href="../index.html">andy@ncku:~$</a>
+    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#skills">~/skills</a><a href="../index.html#contact">~/contact</a></div>
+    <a class="nav-lang" href="../../projects/homelab.html" hreflang="zh-Hant" lang="zh-Hant">中文</a>
+    <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
+  </div>
+  <span class="nav-bar" id="nav-bar"></span>
+</nav>
+
+<header class="d-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / homelab</p>
+    <h1>Self-hosted Homelab<small>$ cd ~/projects/homelab</small></h1>
+    <p class="one">A home server built on a retired laptop with Proxmox, hosting all of my personal services.</p>
+    <dl class="stats"><div><dt>Services</dt><dd>10+</dd></div><div><dt>Backups</dt><dd>Daily 03:00</dd></div><div><dt>Health checks</dt><dd>Every 5 min</dd></div><div><dt>Idle CPU power</dt><dd>≈1.9 W</dd></div></dl>
+    <ul class="tags"><li class="tag">Proxmox</li><li class="tag">Docker</li><li class="tag">Linux</li><li class="tag">systemd</li><li class="tag">Prometheus</li><li class="tag">Grafana</li><li class="tag">restic</li><li class="tag">Tailscale</li></ul>
+  </div>
+</header>
+
+<main class="d-main" id="main">
+  <div class="wrap">
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat background.md</span><span class="t">Background</span></h2>
+      <div class="prose">
+        <p>It started as a simple self-managed Git server, then gradually grew into a shared platform for monitoring, DNS filtering, my morning briefing, and a game server.</p>
+        <p>The hardware is a retired gaming laptop with limited compute and storage, so I prioritized observability and recoverability: monitoring, automated backups, and failure alerts come before new features.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">Architecture</span></h2>
+      <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
+        <div class="arch">
+          <div class="node">Phone, laptop<small>Encrypted connection via Tailscale</small></div>
+          <div class="arr">↓</div>
+          <div class="box">
+            <div class="lbl">Proxmox VE host</div>
+            <div class="row">
+              <div class="node hot">VM: Ubuntu Server<small>10+ Docker services, reverse proxy</small></div>
+              <div class="node">LXC: AdGuard Home<small>DNS filtering</small></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col"><div class="arr">↓ Archived daily at 03:00, encrypted with restic</div><div class="node">Another device<small>Offsite backup</small></div></div>
+            <div class="col"><div class="arr">↓ Every 5 min</div><div class="node">healthchecks.io<small>Emails me when a heartbeat is missed</small></div></div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls services/</span><span class="t">Services</span></h2>
+      <ul class="feat">
+        <li><b>Gitea</b><span>Self-hosted Git service for all my source code</span></li>
+        <li><b>Prometheus + Grafana</b><span>Collects CPU, memory, and disk metrics and visualizes them on dashboards</span></li>
+        <li><b>Uptime Kuma</b><span>Continuously monitors service availability</span></li>
+        <li><b>Nginx Proxy Manager</b><span>Reverse proxy that manages internal domains for every service</span></li>
+        <li><b>AdGuard Home</b><span>DNS filtering that blocks ads and trackers</span></li>
+        <li><b>Homepage, Portainer</b><span>Service dashboard and container management UI</span></li>
+        <li><b>Daily backups</b><span>A systemd timer stops containers and archives data at 03:00 every day, keeping the latest 3–4 copies</span></li>
+        <li><b>Offsite backups</b><span>Encrypted with restic and sent to another device, where the backup account can only write to a restricted directory</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat challenges.md</span><span class="t">Technical challenges</span></h2>
+      <div class="issues">
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #1</span></div><div class="win-body">
+          <h3>Snapshots exhausted storage and paused the VM</h3>
+          <dl>
+            <dt>Problem</dt><dd>One day every service went down at once, and Proxmox showed that the VM had been paused automatically.</dd>
+            <dt>Cause</dt><dd>Snapshots taken before configuration changes were never cleaned up. They shared a thin pool with the VM, and when the pool ran out of space, Proxmox paused the VM to protect the data.</dd>
+            <dt>Fix</dt><dd>Removed stale snapshots, added thin pool usage to Prometheus with an alert in the morning briefing above 85%, and adopted a rule to delete snapshots on the same day a change is verified.</dd>
+          </dl>
+        </div></article>
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #2</span></div><div class="win-body">
+          <h3>DNS failed over to the backup and never came back</h3>
+          <dl>
+            <dt>Problem</dt><dd>After a brief DNS outage, the server itself could no longer resolve internal domains, while every other device worked fine.</dd>
+            <dt>Cause</dt><dd><code>systemd-resolved</code> switches to the fallback 1.1.1.1 when the primary DNS stops responding, but it does not switch back once the primary recovers.</dd>
+            <dt>Fix</dt><dd>Documented the manual recovery procedure and added a DNS health check every 5 minutes that verifies resolution in three different ways and emails me on any failure.</dd>
+          </dl>
+        </div></article>
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #3</span></div><div class="win-body">
+          <h3>Offsite backups to Windows: writing and reading need different tools</h3>
+          <dl>
+            <dt>Problem</dt><dd>restic kept retrying and failing when backing up to a Windows machine over SFTP.</dd>
+            <dt>Cause</dt><dd>restic's built-in SFTP changes file permissions after writing, which Windows OpenSSH does not support (<code>SSH_FX_BAD_MESSAGE</code>). rclone could write, but stalled when reading file contents.</dd>
+            <dt>Fix</dt><dd>Split by purpose: rclone for writes, and restic's built-in SFTP with <code>--no-lock</code> for reads and restores, wrapped in a single script so restores are reliably repeatable.</dd>
+          </dl>
+        </div></article>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat retro.md</span><span class="t">Retrospective</span></h2>
+      <div class="prose">
+        <p>Monitoring needs monitoring too. An empty metrics file for Prometheus raises no error, so a problem can go unnoticed for a long time. For every check I design, I first think about what it looks like when it fails.</p>
+        <p>I record every incident in a dev log: the trigger, the investigation, the fix, and what still needs verification. When something similar happens, I can usually find the answer in minutes.</p>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Other projects">
+      <a href="../index.html#projects">← All projects</a>
+      <a href="task-dashboard.html">Next: Morning Briefing →</a>
+    </nav>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cat-track" id="cat-track">
+      <button class="cat" id="cat" type="button" aria-label="Mimi the cat (click)"><canvas id="cat-cv" width="15" height="9"></canvas></button>
+      <div class="bubble" id="bubble" hidden></div>
+    </div>
+    <p>© 2026 Andy · Handcrafted with HTML, CSS, and JavaScript · Hosted on GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="../../assets/main.js?v=20261129f"></script>
+</body>
+</html>

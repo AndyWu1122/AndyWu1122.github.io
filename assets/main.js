@@ -5,6 +5,70 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.body.dataset.root || "";   // 首頁是 ""，專案頁是 "../"
   const $ = (id) => document.getElementById(id);
+  // 頁面語言：<html lang="en"> 是英文版（/en/），其他都是中文
+  const EN = /^en/i.test(document.documentElement.lang || "");
+  const TIMELINE = [
+    ["2026-11-29", "個人作品集網站上線", "Launched this portfolio site"],
+    ["2026-11-27", "異地加密備份上線", "Encrypted offsite backups go live"],
+    ["2026-11-24", "開發校園實境鬼抓人", "Started building GPS Tag"],
+    ["2026-11-23", "投資組合規則檢查", "Rule-based portfolio checker"],
+    ["2026-11-17", "處理儲存空間耗盡事故", "Resolved a storage exhaustion incident"],
+    ["2026-11-16", "開始開發每日晨報", "Started the Morning Briefing"],
+    ["2026-11-10", "遠端控制台加入筆電遠端關機", "Added remote laptop shutdown to the control panel"],
+    ["2026-11-05", "Arduino 溫濕度紀錄器", "Arduino temperature and humidity logger"],
+    ["2026-11-03", "所有設定納入 git，開始撰寫開發日誌", "Put every config under git and started a dev log"],
+    ["2026-10-24", "開發咖啡紀錄 PWA", "Built the Coffee Log PWA"],
+    ["2026-08", "第一批容器化服務上線", "First containerized services go live"],
+    ["2026-04", "以退役筆電架設 Proxmox 與 Ubuntu Server", "Set up Proxmox and Ubuntu Server on a retired laptop"],
+    ["2025-09", "進入國立成功大學電機工程學系", "Started Electrical Engineering at National Cheng Kung University"]
+  ].map(([d, zh, en]) => "* " + d + "  " + (EN ? en : zh));
+  const T = EN ? {
+    hint: "Tap the screen above to spike the CPU",
+    cat: ["Meow~ did you read today's briefing?", "This site is handcrafted in plain HTML", "Press ~ to open the terminal", "The server idles at just 1.9 W", "Please don't touch my keyboard", "I live in the morning briefing too"],
+    projects: { "homelab": "Self-hosted Homelab", "task-dashboard": "Morning Briefing", "gps-tag": "GPS Tag", "pc-control": "Remote Control Panel", "coffee-log": "Coffee Log" },
+    files: {
+      about: ["I'm Andy, an Electrical Engineering student at NCKU focused on backend development and systems operations.", "I turn everyday needs into services people actually use, and run them on a homelab I built myself."],
+      skills: ["Backend: Python (Flask, FastAPI), Node.js (Express, Socket.IO), SQLite, PostgreSQL, Supabase",
+               "Systems & networking: Linux, Docker, Proxmox, systemd, Nginx, Tailscale, DNS",
+               "Frontend: HTML, CSS, JavaScript, PWA, IndexedDB, Service Worker, Leaflet", "Hardware: C, Arduino, OpenCV"],
+      contact: ["GitHub  github.com/AndyWu1122"],
+      timeline: TIMELINE
+    },
+    fab: "Terminal", dialog: "Interactive terminal", close: "Close Esc",
+    greet: "Welcome! Type help to see available commands.",
+    opening: (p) => "Opening " + p + " …",
+    help: ["Available commands:", "  whoami          who I am", "  ls [projects]   list files or projects",
+           "  cat <file>      about.md, skills.txt, contact.txt, timeline.log", "  open <project>  open a project page (cd works too)",
+           "  cd ~            back to the home page", "  clear           clear the screen", "  exit            close the terminal"],
+    whoami: "Andy — Electrical Engineering student at NCKU, focused on backend development and systems operations.",
+    catNeed: "cat: missing file name, e.g. cat about.md", catMissing: (f) => "cat: " + f + ": No such file",
+    noProject: (a) => "Project not found: " + a + ". Try ls projects",
+    sudo: "andy is not in the sudoers file. This incident will be reported.",
+    notFound: (c) => c + ": command not found (type help to see available commands)"
+  } : {
+    hint: "點一下上面的畫面，CPU 會飆高",
+    cat: ["喵～今天的晨報看了嗎？", "這個網站是純 HTML 手刻的喔", "按 ~ 可以打開終端機", "主人的伺服器閒置只吃 1.9 W", "不要摸我的鍵盤", "我也住在晨報裡"],
+    projects: { "homelab": "自架 Homelab", "task-dashboard": "每日晨報", "gps-tag": "GPS 鬼抓人", "pc-control": "遠端控制台", "coffee-log": "咖啡紀錄" },
+    files: {
+      about: ["我是 Andy，成大電機系學生，專注於後端開發與系統維運。", "我習慣把日常需求做成真正會被使用的服務，並部署在自己建置的 Homelab 上。"],
+      skills: ["後端：Python（Flask、FastAPI）、Node.js（Express、Socket.IO）、SQLite、PostgreSQL、Supabase",
+               "系統與網路：Linux、Docker、Proxmox、systemd、Nginx、Tailscale、DNS",
+               "前端：HTML、CSS、JavaScript、PWA、IndexedDB、Service Worker、Leaflet", "硬體：C、Arduino、OpenCV"],
+      contact: ["GitHub  github.com/AndyWu1122"],
+      timeline: TIMELINE
+    },
+    fab: "終端機", dialog: "可以打字的終端機", close: "關閉 Esc",
+    greet: "歡迎！打 help 看可以用的指令。",
+    opening: (p) => "正在打開 " + p + " …",
+    help: ["可以用的指令：", "  whoami          我是誰", "  ls [projects]   列出檔案或專案",
+           "  cat <檔名>      about.md、skills.txt、contact.txt、timeline.log", "  open <專案>     打開專案頁（也可以用 cd）",
+           "  cd ~            回首頁", "  clear           清畫面", "  exit            關掉終端機"],
+    whoami: "Andy — 成大電機系學生，專注於後端開發與系統維運。",
+    catNeed: "cat: 要給檔名，例如 cat about.md", catMissing: (f) => "cat: " + f + ": 沒有這個檔案",
+    noProject: (a) => "找不到專案 " + a + "，打 ls projects 看有哪些",
+    sudo: "andy 不在 sudoers 名單裡，這件事會被回報。",
+    notFound: (c) => c + ": command not found（打 help 看可以用的指令）"
+  };
 
   /* ---------- 1. 捲動進度 ---------- */
   const prog = $("nav-prog"), bar = $("nav-bar");
@@ -35,7 +99,7 @@
     }, 350);
   }
   const hint = $("hint");
-  if (hint && matchMedia("(hover: none)").matches) hint.textContent = "點一下上面的畫面，CPU 會飆高";
+  if (hint && matchMedia("(hover: none)").matches) hint.textContent = T.hint;
 
   /* ---------- 3. 監控曲線 ---------- */
   const cv = $("monitor");
@@ -116,7 +180,7 @@
       "...........O..O", "...........OOOO", ".O.........OdOd", "O..........OOOO", "O...OOOOOOOOOO.",
       ".OOOOdOOdOOOOO.", "..OOOOOOOOOOO..", "..O...O..O...O.", "..d...d..d...d."
     ]];
-    const LINES = ["喵～今天的晨報看了嗎？", "這個網站是純 HTML 手刻的喔", "按 ~ 可以打開終端機", "主人的伺服器閒置只吃 1.9 W", "不要摸我的鍵盤", "我也住在晨報裡"];
+    const LINES = T.cat;
     let x = 20, dir = 1, f = 0, t = 0, li = 0, raf = 0, hideT;
     function paint() {
       const css = getComputedStyle(document.documentElement);
@@ -150,19 +214,12 @@
   }
 
   /* ---------- 5. 彩蛋終端機 ---------- */
-  const PROJECTS = { "homelab": "自架 Homelab", "task-dashboard": "每日晨報", "gps-tag": "GPS 鬼抓人", "pc-control": "遠端控制台", "coffee-log": "咖啡紀錄" };
-  const FILES = {
-    about: ["我是 Andy，成大電機系學生，專注於後端開發與系統維運。", "我習慣把日常需求做成真正會被使用的服務，並部署在自己建置的 Homelab 上。"],
-    skills: ["後端：Python（Flask、FastAPI）、Node.js（Express、Socket.IO）、SQLite、PostgreSQL、Supabase",
-             "系統與網路：Linux、Docker、Proxmox、systemd、Nginx、Tailscale、DNS",
-             "前端：HTML、CSS、JavaScript、PWA、IndexedDB、Service Worker、Leaflet", "硬體：C、Arduino、OpenCV"],
-    contact: ["GitHub  github.com/AndyWu1122"],
-    timeline: ["* 2026-11-29  個人作品集網站上線", "* 2026-11-27  異地加密備份上線", "* 2026-11-24  開發校園實境鬼抓人", "* 2026-11-23  投資組合規則檢查", "* 2026-11-17  處理儲存空間耗盡事故", "* 2026-11-16  開始開發每日晨報", "* 2026-11-10  遠端控制台加入筆電遠端關機", "* 2026-11-05  Arduino 溫濕度紀錄器", "* 2026-11-03  所有設定納入 git，開始撰寫開發日誌", "* 2026-10-24  開發咖啡紀錄 PWA", "* 2026-08  第一批容器化服務上線", "* 2026-04  以退役筆電架設 Proxmox 與 Ubuntu Server", "* 2025-09  進入國立成功大學電機工程學系"]
-  };
+  const PROJECTS = T.projects;
+  const FILES = T.files;
   document.body.insertAdjacentHTML("beforeend",
-    '<button class="fab" id="fab" aria-haspopup="dialog"><b>›_</b> 終端機</button>' +
-    '<div class="term" id="term" hidden role="dialog" aria-modal="true" aria-label="可以打字的終端機"><div class="term-box">' +
-    '<div class="term-bar"><span>andy@ncku: ~</span><button id="term-close">關閉 Esc</button></div>' +
+    '<button class="fab" id="fab" aria-haspopup="dialog"><b>›_</b> ' + T.fab + '</button>' +
+    '<div class="term" id="term" hidden role="dialog" aria-modal="true" aria-label="' + T.dialog + '"><div class="term-box">' +
+    '<div class="term-bar"><span>andy@ncku: ~</span><button id="term-close">' + T.close + '</button></div>' +
     '<div class="term-out" id="term-out" aria-live="polite"></div>' +
     '<form class="term-form" id="term-form"><label class="pr" for="term-in">andy@ncku:~$</label>' +
     '<input id="term-in" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></form>' +
@@ -172,32 +229,30 @@
   const line = (text, cls) => { const d = document.createElement("div"); if (cls) d.className = cls; d.textContent = text; out.appendChild(d); };
   function openTerm() {
     term.hidden = false;
-    if (!greeted) { line("歡迎！打 help 看可以用的指令。", "dim"); greeted = true; }
+    if (!greeted) { line(T.greet, "dim"); greeted = true; }
     setTimeout(() => input.focus(), 0);
   }
   function closeTerm() { term.hidden = true; fab.focus(); }
   const projName = (a) => (a || "").replace(/^(\.\/)?(~\/)?projects\//, "").replace(/\/$/, "");
-  const go = (path) => { location.href = root + path; return ["正在打開 " + path + " …"]; };
+  const go = (path) => { location.href = root + path; return [T.opening(path)]; };
   const CMDS = {
-    help: () => ["可以用的指令：", "  whoami          我是誰", "  ls [projects]   列出檔案或專案",
-                 "  cat <檔名>      about.md、skills.txt、contact.txt、timeline.log", "  open <專案>     打開專案頁（也可以用 cd）",
-                 "  cd ~            回首頁", "  clear           清畫面", "  exit            關掉終端機"],
-    whoami: () => ["Andy — 成大電機系學生，專注於後端開發與系統維運。"],
+    help: () => T.help,
+    whoami: () => [T.whoami],
     ls: (a) => a[0] && projName(a[0] + "/") === "" ? [Object.keys(PROJECTS).map((p) => p + "/").join("  ")]
                                                : ["about.md  contact.txt  skills.txt  timeline.log  projects/"],
     cat: (a) => {
-      if (!a[0]) return ["cat: 要給檔名，例如 cat about.md"];
+      if (!a[0]) return [T.catNeed];
       const f = a[0].replace(/\.(md|txt|log)$/, "");
       if (FILES[f]) return FILES[f];
-      return ["cat: " + a[0] + ": 沒有這個檔案"];
+      return [T.catMissing(a[0])];
     },
     open: (a) => {
       if (!a[0] || a[0] === "~" || a[0] === ".." || a[0] === "/") return go("index.html");
       const p = projName(a[0]);
       if (PROJECTS[p]) return go("projects/" + p + ".html");
-      return ["找不到專案 " + a[0] + "，打 ls projects 看有哪些"];
+      return [T.noProject(a[0])];
     },
-    sudo: () => ["andy 不在 sudoers 名單裡，這件事會被回報。"]
+    sudo: () => [T.sudo]
   };
   CMDS.cd = CMDS.open;
   $("term-form").addEventListener("submit", (e) => {
@@ -214,7 +269,7 @@
     else if (c === "clear") out.textContent = "";
     else if (c === "exit") { closeTerm(); return; }
     else if (CMDS[c]) CMDS[c](args).forEach((t) => line(t));
-    else line(c + ": command not found（打 help 看可以用的指令）", "dim");
+    else line(T.notFound(c), "dim");
     out.scrollTop = out.scrollHeight;
   });
   input.addEventListener("keydown", (e) => {

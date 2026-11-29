@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morning Briefing · Andy</title>
+<meta name="description" content="A personal briefing pushed to my phone at 6:30 every morning, combining weather, calendar, and Moodle assignments; built with FastAPI and a PWA, summarized by Claude Haiku.">
+<meta name="theme-color" content="#0a101a">
+<link rel="alternate" hreflang="zh-Hant" href="https://andywu1122.github.io/projects/task-dashboard.html">
+<link rel="alternate" hreflang="en" href="https://andywu1122.github.io/en/projects/task-dashboard.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=20261129f">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Site navigation">
+  <div class="wrap">
+    <a class="nav-brand" href="../index.html">andy@ncku:~$</a>
+    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#skills">~/skills</a><a href="../index.html#contact">~/contact</a></div>
+    <a class="nav-lang" href="../../projects/task-dashboard.html" hreflang="zh-Hant" lang="zh-Hant">中文</a>
+    <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
+  </div>
+  <span class="nav-bar" id="nav-bar"></span>
+</nav>
+
+<header class="d-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / task-dashboard</p>
+    <h1>Morning Briefing<small>$ cd ~/projects/task-dashboard</small></h1>
+    <p class="one">A personal briefing pushed to my phone every morning at 6:30.</p>
+    <dl class="stats"><div><dt>Briefing</dt><dd>Daily 06:30</dd></div><div><dt>Evening mail digest</dt><dd>Daily 19:00</dd></div><div><dt>Automated tests</dt><dd>200+</dd></div></dl>
+    <ul class="tags"><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">Jinja2</li><li class="tag">systemd</li><li class="tag">PWA</li><li class="tag">Web Push</li><li class="tag">Google API</li><li class="tag">LLM</li></ul>
+  </div>
+</header>
+
+<main class="d-main" id="main">
+  <div class="wrap">
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat background.md</span><span class="t">Background</span></h2>
+      <div class="prose">
+        <p>Every morning I had to open the weather, my calendar, Moodle, and my school inbox separately to know what the day looked like. I wanted the server to gather all of it at a fixed time and deliver it to my phone as a newspaper-style page.</p>
+        <p>It has become a tool I use every day, and it supports multiple users: each person signs in with their own Google account to see their own briefing.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">Architecture</span></h2>
+      <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
+        <div class="arch">
+          <div class="row">
+            <div class="node">CWA API<small>Weather, UV index</small></div>
+            <div class="node">Google APIs (read-only)<small>Calendar, Gmail</small></div>
+            <div class="node">Moodle iCal<small>Assignment deadlines</small></div>
+          </div>
+          <div class="arr">↓ A systemd timer runs daily at 06:30; Python fetches and filters the data</div>
+          <div class="node hot">Claude Haiku<small>Only writes the summary from prepared data</small></div>
+          <div class="arr">↓ Results saved as JSON</div>
+          <div class="node">FastAPI site<small>Jinja2 templates, Google sign-in, per-user data isolation</small></div>
+          <div class="arr">↓ Through Tailscale, authorized devices only</div>
+          <div class="row">
+            <div class="node">Phone PWA<small>Installed on the home screen like an app</small></div>
+            <div class="node">Web Push<small>Only before exams and deadlines</small></div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">Key features</span></h2>
+      <ul class="feat">
+        <li><b>Daily briefing</b><span>Weather, today's and tomorrow's schedule and classes, items needing attention, and an email digest</span></li>
+        <li><b>Assignments to tasks</b><span>Detects assignments in Moodle and school email and creates Google Tasks without duplicates</span></li>
+        <li><b>Push notifications</b><span>Sent only an hour before exams or when work is still due that evening, at most 6 per day</span></li>
+        <li><b>Journal</b><span>One Markdown entry per day with mood and tags, plus a 90-day mood trend chart</span></li>
+        <li><b>Portfolio updates</b><span>Upload a screenshot, review the extracted table, and only then save it</span></li>
+        <li><b>Interactive desk pet</b><span>Changes its lines based on weather, exams, and journal status, with no extra API calls</span></li>
+        <li><b>Course catalog</b><span>A searchable history of the department's courses and instructors</span></li>
+        <li><b>Server health alerts</b><span>Disk usage warnings or missed jobs appear at the top of the briefing</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat challenges.md</span><span class="t">Technical challenges</span></h2>
+      <div class="issues">
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #1</span></div><div class="win-body">
+          <h3>Every push failed, yet every test passed</h3>
+          <dl>
+            <dt>Problem</dt><dd>A test notification sent from the settings page never reached the phone.</dd>
+            <dt>Cause</dt><dd>Web Push requires a contact URL in the VAPID <code>sub</code> claim. Mine included a port, which the library rejects, so sending failed before signing. The tests passed because the entire send function had been replaced with a mock, so the failing code never ran.</dd>
+            <dt>Fix</dt><dd>Switched to a URL without a port, and added a test that runs the real encryption and signing, mocks only the final network call, and confirms that the old code makes it fail.</dd>
+          </dl>
+        </div></article>
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #2</span></div><div class="win-body">
+          <h3>Let rules, not the model, decide what becomes a task</h3>
+          <dl>
+            <dt>Problem</dt><dd>A language model reads school emails to find assignments, but its judgment is not always consistent; exams or optional practice could be mistaken for homework.</dd>
+            <dt>Design</dt><dd>Models are good at organizing text, but whether to create a task is a business rule, and business rules belong in code.</dd>
+            <dt>Fix</dt><dd>The model only returns the assignment name and deadline. Python then applies the rules: the email must come from the school, the deadline must be within six months, and the name must not contain words like “exam” or “quiz”. A log file prevents the same email from creating a task twice.</dd>
+          </dl>
+        </div></article>
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #3</span></div><div class="win-body">
+          <h3>Respect the school's systems: no scraping</h3>
+          <dl>
+            <dt>Problem</dt><dd>I wanted a history of the department's courses, but the school's search API uses encrypted parameters, tokens, and rate limits.</dd>
+            <dt>Consideration</dt><dd>Forcing a scraper through would bypass the school's protections and could get my account blocked.</dd>
+            <dt>Fix</dt><dd>I wrote a small browser-console tool that only captures the responses the page already receives during my normal searches and saves them as JSON for import. It sends no extra requests.</dd>
+          </dl>
+        </div></article>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat retro.md</span><span class="t">Retrospective</span></h2>
+      <div class="prose">
+        <p>Too many mocks make a test meaningless. Now, before writing a test, I ask: if this code breaks, will the test actually fail?</p>
+        <p>In a multi-user system, the worst bug is data ending up with the wrong person. Every request handler must state explicitly which user it is serving; if it doesn't, it raises an error instead of guessing.</p>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Other projects">
+      <a href="homelab.html">← Previous: Self-hosted Homelab</a>
+      <a href="gps-tag.html">Next: GPS Tag →</a>
+    </nav>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cat-track" id="cat-track">
+      <button class="cat" id="cat" type="button" aria-label="Mimi the cat (click)"><canvas id="cat-cv" width="15" height="9"></canvas></button>
+      <div class="bubble" id="bubble" hidden></div>
+    </div>
+    <p>© 2026 Andy · Handcrafted with HTML, CSS, and JavaScript · Hosted on GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="../../assets/main.js?v=20261129f"></script>
+</body>
+</html>

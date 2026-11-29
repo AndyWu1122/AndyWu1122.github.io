@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remote Control Panel · Andy</title>
+<meta name="description" content="A control panel for managing home computers from a phone: a Flask web app with Wake-on-LAN, restricted-SSH remote shutdown, and device status.">
+<meta name="theme-color" content="#0a101a">
+<link rel="alternate" hreflang="zh-Hant" href="https://andywu1122.github.io/projects/pc-control.html">
+<link rel="alternate" hreflang="en" href="https://andywu1122.github.io/en/projects/pc-control.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=20261129f">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Site navigation">
+  <div class="wrap">
+    <a class="nav-brand" href="../index.html">andy@ncku:~$</a>
+    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#skills">~/skills</a><a href="../index.html#contact">~/contact</a></div>
+    <a class="nav-lang" href="../../projects/pc-control.html" hreflang="zh-Hant" lang="zh-Hant">中文</a>
+    <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
+  </div>
+  <span class="nav-bar" id="nav-bar"></span>
+</nav>
+
+<header class="d-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / pc-control</p>
+    <h1>Remote Control Panel<small>$ cd ~/projects/pc-control</small></h1>
+    <p class="one">A control panel for managing my home computers from my phone.</p>
+    <dl class="stats"><div><dt>Status check</dt><dd>Every 30 s</dd></div><div><dt>Shutdown delay</dt><dd>60 s, cancellable</dd></div><div><dt>Action log</dt><dd>Last 20</dd></div></dl>
+    <ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">Wake-on-LAN</li><li class="tag">SSH</li><li class="tag">PowerShell</li><li class="tag">FFmpeg</li><li class="tag">systemd</li><li class="tag">Tailscale</li></ul>
+  </div>
+</header>
+
+<main class="d-main" id="main">
+  <div class="wrap">
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat background.md</span><span class="t">Background</span></h2>
+      <div class="prose">
+        <p>When I'm away, I sometimes need to wake my desktop or shut down a laptop I forgot to turn off. I wanted to do both directly from my phone.</p>
+        <p>It later grew to include device status and server resource monitoring, becoming a single control panel for the computers at home.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">Architecture</span></h2>
+      <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
+        <div class="arch">
+          <div class="node">Phone<small>Encrypted connection via Tailscale</small></div>
+          <div class="arr">↓</div>
+          <div class="node hot">pc-control (Flask, on the server)<small>Managed by systemd, starts on boot</small></div>
+          <div class="row">
+            <div class="col"><div class="arr">↓ Wake-on-LAN broadcast</div><div class="node">Desktop<small>Boots when the NIC receives a magic packet</small></div></div>
+            <div class="col"><div class="arr">↓ SSH, only two commands allowed</div><div class="node">Laptop (Windows)<small>Allowlist script: shutdown and cancel only</small></div></div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">Key features</span></h2>
+      <ul class="feat">
+        <li><b>Device status</b><span>Checked every 30 seconds, one status card per device</span></li>
+        <li><b>Wake-on-LAN</b><span>Sends a magic packet to wake the desktop</span></li>
+        <li><b>Remote shutdown</b><span>The laptop shuts down after a 60-second countdown that can be cancelled</span></li>
+        <li><b>Action log</b><span>Records time, source, action, and result; the latest 20 entries are shown</span></li>
+        <li><b>Server resources</b><span>CPU, memory, and disk usage, plus uptime</span></li>
+        <li><b>Video streaming</b><span>FFmpeg reads a USB camera and serves a browser-playable stream</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat challenges.md</span><span class="t">Technical challenges</span></h2>
+      <div class="issues">
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #1</span></div><div class="win-body">
+          <h3>Making sure remote shutdown can't become remote control</h3>
+          <dl>
+            <dt>Problem</dt><dd>To shut down the laptop, the server must be able to log in to it. If the key leaked, or the web app were fed injected parameters, it would hand over control of the whole computer.</dd>
+            <dt>Fix</dt><dd>Three layers of restriction: the web app only sends two hard-coded commands (<code>shutdown /s /t 60</code> and <code>shutdown /a</code>) with fixed arguments and no shell; on the laptop, the SSH key is bound to a PowerShell allowlist script with no shell or port forwarding, and it only accepts connections from the server; every action request checks its origin to block cross-site requests.</dd>
+            <dt>Result</dt><dd>Even if the key leaked, the worst an attacker could do is shut the laptop down.</dd>
+          </dl>
+        </div></article>
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #2</span></div><div class="win-body">
+          <h3>The desktop was on, but showed as offline</h3>
+          <dl>
+            <dt>Problem</dt><dd>After waking the desktop with Wake-on-LAN, the page still said Offline.</dd>
+            <dt>Cause</dt><dd>Two issues combined: the router had assigned the desktop a new LAN IP via DHCP, and Windows does not answer ping by default.</dd>
+            <dt>Fix</dt><dd>Online status is now determined by connecting to the shutdown service's port on the desktop over Tailscale, whose address is unaffected by DHCP.</dd>
+          </dl>
+        </div></article>
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #3</span></div><div class="win-body">
+          <h3>Wake failed: a configuration problem or a hardware fault?</h3>
+          <dl>
+            <dt>Problem</dt><dd>One day Wake-on-LAN stopped responding entirely. When powered on by hand, the fans and lights worked, but there was no display.</dd>
+            <dt>Investigation</dt><dd>I cross-checked the control panel's action log with Tailscale's connection history: the last wake had succeeded, the machine dropped offline about 10 minutes after booting, and the control panel had sent no shutdown command in between.</dd>
+            <dt>Conclusion</dt><dd>That ruled out the server and network configuration: the desktop was stuck in POST, a hardware fault. The control panel kept responding normally while the device was offline, so no code change was needed.</dd>
+          </dl>
+        </div></article>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat retro.md</span><span class="t">Retrospective</span></h2>
+      <div class="prose">
+        <p>Integrating with Windows involves many details: on the first SSH connection, a cold PowerShell start takes more than 20 seconds, so timeouts must be longer; the Chinese edition of <code>shutdown.exe</code> prints Big5 text, which must be decoded as cp950.</p>
+        <p>A complete action log is the foundation of troubleshooting. Without it, I could only have guessed what happened to the desktop.</p>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Other projects">
+      <a href="gps-tag.html">← Previous: GPS Tag</a>
+      <a href="coffee-log.html">Next: Coffee Log →</a>
+    </nav>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cat-track" id="cat-track">
+      <button class="cat" id="cat" type="button" aria-label="Mimi the cat (click)"><canvas id="cat-cv" width="15" height="9"></canvas></button>
+      <div class="bubble" id="bubble" hidden></div>
+    </div>
+    <p>© 2026 Andy · Handcrafted with HTML, CSS, and JavaScript · Hosted on GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="../../assets/main.js?v=20261129f"></script>
+</body>
+</html>

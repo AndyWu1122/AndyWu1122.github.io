@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Andy · NCKU EE</title>
+<meta name="description" content="Andy, an Electrical Engineering student at National Cheng Kung University (NCKU) focused on backend development and systems operations. Projects include a self-hosted homelab, a personal morning-briefing service, a real-time multiplayer location game, and a coffee-logging PWA.">
+<meta property="og:title" content="Andy · NCKU EE">
+<meta property="og:description" content="Backend development and systems operations portfolio.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a101a">
+<link rel="alternate" hreflang="zh-Hant" href="https://andywu1122.github.io/">
+<link rel="alternate" hreflang="en" href="https://andywu1122.github.io/en/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261129f">
+</head>
+<body data-root="">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Site navigation">
+  <div class="wrap">
+    <a class="nav-brand" href="#top">andy@ncku:~$</a>
+    <div class="nav-links"><a href="#about">~/about</a><a href="#projects">~/projects</a><a href="#timeline">~/timeline</a><a href="#skills">~/skills</a><a href="#contact">~/contact</a></div>
+    <a class="nav-lang" href="../index.html" hreflang="zh-Hant" lang="zh-Hant">中文</a>
+    <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
+  </div>
+  <span class="nav-bar" id="nav-bar"></span>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="monitor" aria-hidden="true"></canvas>
+  <div class="legend" aria-hidden="true"><span><i style="background:var(--x-g1)"></i>cpu</span><span><i style="background:var(--x-g2)"></i>mem</span><span><i style="background:var(--x-g3)"></i>net</span></div>
+  <div class="wrap">
+    <p class="prompt">andy@ncku:~$ <span id="typed">whoami</span></p>
+    <h1 class="hero-name">Andy<span class="blk" aria-hidden="true"></span></h1>
+    <p class="hero-lead">Electrical Engineering student at NCKU, focused on backend development and systems operations. I build and run the services I use every day on a homelab I set up myself.</p>
+    <ul class="chips"><li>NCKU EE</li><li>Backend</li><li>Linux</li><li>Homelab</li></ul>
+    <div class="cta"><a class="pri" href="#projects">View projects ↓</a><button class="sec" type="button" data-open-term>› Open terminal</button></div>
+    <p class="hint" id="hint">↖ Hover here to spike the CPU</p>
+  </div>
+</header>
+
+<div class="tick" aria-label="Homelab status">
+  <div class="tick-track">
+    <span>Proxmox VE 9.2<b>●</b></span><span>10+ containerized services<b>●</b></span><span>Daily backups at 03:00<b>●</b></span><span>Encrypted offsite backups<b>●</b></span><span>Health checks every 5 min<b>●</b></span><span>Morning briefing at 06:30<b>●</b></span><span>Idle CPU power ≈1.9 W<b>●</b></span><span>Self-hosted DNS filtering<b>●</b></span><span>5 personal projects<b>●</b></span>
+    <span aria-hidden="true">Proxmox VE 9.2<b>●</b></span><span aria-hidden="true">10+ containerized services<b>●</b></span><span aria-hidden="true">Daily backups at 03:00<b>●</b></span><span aria-hidden="true">Encrypted offsite backups<b>●</b></span><span aria-hidden="true">Health checks every 5 min<b>●</b></span><span aria-hidden="true">Morning briefing at 06:30<b>●</b></span><span aria-hidden="true">Idle CPU power ≈1.9 W<b>●</b></span><span aria-hidden="true">Self-hosted DNS filtering<b>●</b></span><span aria-hidden="true">5 personal projects<b>●</b></span>
+  </div>
+</div>
+
+<main class="main" id="main">
+  <div class="wrap">
+
+    <section class="sec" id="about">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat about.md</span><span class="t">About</span></h2>
+      <div class="about">
+        <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/about.md</span></div><div class="win-body">
+          <p class="big">I'm Andy, an Electrical Engineering student at National Cheng Kung University. I like to start from everyday needs and turn ideas into services people actually use: a daily morning briefing, a remote control panel, a campus location game, and a coffee-logging app. They all run on a homelab I built myself, and I set up and maintain everything from virtualization and containers to monitoring and offsite backups. I'm continuing to deepen my foundations in Linux, backend development, and networking.</p>
+        </div></div>
+        <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/now.txt</span></div><div class="win-body">
+          <ul class="now">
+            <li><span>Learning</span>Linux administration, backend architecture, computer networking</li>
+            <li><span>Building</span>This portfolio site and new game modes for GPS Tag</li>
+            <li><span>Exploring</span>Transcribing lecture recordings with Whisper</li>
+          </ul>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="projects">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls projects/</span><span class="t">Selected projects</span></h2>
+      <div class="grid">
+
+        <article class="win proj wide"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/homelab</span></div><div class="win-body">
+          <div class="viz viz-rack" aria-hidden="true">
+            <div class="cab">
+              <div class="cab-top"><span>RACK-01 · homelab</span><b>● 10 running</b></div>
+              <div class="unit"><i class="scr"></i><span class="nm">AdGuard Home<small>DNS</small></span><span class="ports"><i class="on"></i><i class="on" style="animation-delay:-.5s"></i><i></i><i class="on" style="animation-delay:-.9s"></i><i class="on" style="animation-delay:-.2s"></i><i></i><i class="on" style="animation-delay:-.7s"></i><i></i></span><span class="vent"></span><span class="leds"><i class="g"></i><i class="a"></i></span></div>
+              <div class="unit"><i class="scr"></i><span class="nm">nginx-proxy-mgr<small>proxy</small></span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-.6s"></i><i class="a" style="animation-delay:-.3s"></i></span></div>
+              <div class="unit"><i class="scr"></i><span class="nm">gitea<small>git</small></span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-1.2s"></i><i class="a" style="animation-delay:-.1s"></i></span></div>
+              <div class="unit"><i class="scr"></i><span class="nm">grafana + prometheus</span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-1.8s"></i><i class="a" style="animation-delay:-.5s"></i></span></div>
+              <div class="unit"><i class="scr"></i><span class="nm">uptime-kuma</span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-.9s"></i><i class="a" style="animation-delay:-.2s"></i></span></div>
+              <div class="unit"><i class="scr"></i><span class="nm">gps-tag<small>game</small></span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-2.1s"></i><i class="a" style="animation-delay:-.6s"></i></span></div>
+              <div class="unit host"><i class="scr"></i><span class="nm">MSI GF75<small>Proxmox VE 9.2</small></span><span class="bays"><i></i><i></i><i></i></span><span class="seg">1.9W</span></div>
+            </div>
+          </div>
+          <div class="txt">
+            <h3>Self-hosted Homelab<small>homelab/</small></h3>
+            <p class="one">A home server built on a retired laptop with Proxmox, hosting all of my personal services.</p>
+            <p class="desc">Virtualized with Proxmox: a VM runs Docker services for Git hosting, Prometheus + Grafana monitoring, Uptime Kuma, and a reverse proxy, while an LXC container provides DNS filtering. Backups run daily and are stored offsite with restic encryption, and a heartbeat every 5 minutes triggers alerts on failure.</p>
+            <dl class="stats"><div><dt>Services</dt><dd>10+</dd></div><div><dt>Backups</dt><dd>Daily 03:00</dd></div><div><dt>Idle CPU power</dt><dd>≈1.9 W</dd></div></dl>
+            <ul class="tags"><li class="tag">Proxmox</li><li class="tag">Docker</li><li class="tag">Linux</li><li class="tag">systemd</li><li class="tag">restic</li><li class="tag">Tailscale</li></ul>
+            <a class="go" href="projects/homelab.html">cd homelab →</a>
+          </div>
+        </div></article>
+
+        <article class="win proj"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/task-dashboard</span></div><div class="win-body">
+          <div class="viz viz-phone" aria-hidden="true">
+            <div class="phone">
+              <div class="ph-time">06:30</div>
+              <div class="notif"><header><b>Briefing</b><span>now</span></header>18–24°C today, rain likely this afternoon. 1 assignment due Friday.</div>
+              <div class="notif n2"><header><b>Mimi</b><span>now</span></header>Don't forget an umbrella.</div>
+            </div>
+            <span class="viz-cap">Illustrative</span>
+          </div>
+          <div class="txt">
+            <h3>Morning Briefing<small>task-dashboard/</small></h3>
+            <p class="one">A personal briefing pushed to my phone every morning at 6:30.</p>
+            <p class="desc">Python pulls together weather, Google Calendar, and Moodle assignments; Claude Haiku writes the summary, and assignments become Google Tasks automatically. It installs on the phone as a PWA with push notifications, a journal, and an interactive desk pet.</p>
+            <dl class="stats"><div><dt>Briefing</dt><dd>06:30</dd></div><div><dt>Evening mail</dt><dd>19:00</dd></div><div><dt>Sources</dt><dd>CWA · Google · Moodle</dd></div></dl>
+            <ul class="tags"><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">PWA</li><li class="tag">Web Push</li><li class="tag">Google API</li><li class="tag">LLM</li></ul>
+            <a class="go" href="projects/task-dashboard.html">cd task-dashboard →</a>
+          </div>
+        </div></article>
+
+        <article class="win proj"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/gps-tag</span></div><div class="win-body">
+          <div class="viz viz-map" aria-hidden="true">
+            <div class="map"></div>
+            <i class="dot p1"></i><i class="dot p2"></i><i class="dot p3"></i><i class="dot gh"></i>
+            <div class="map-legend"><span><i style="background:var(--x-g2)"></i>Players 3</span><span><i style="background:var(--x-red)"></i>Ghost 1</span></div>
+            <span class="viz-cap">Illustrative</span>
+          </div>
+          <div class="txt">
+            <h3>GPS Tag<small>gps-tag/</small></h3>
+            <p class="one">A multiplayer mobile web game played on campus.</p>
+            <p class="desc">Phones report GPS every 3 seconds, the server syncs state in real time with Socket.IO, and Leaflet draws the map. The ghost only sees fuzzy radar areas, and everything a player can see is filtered on the server by role, leaving nothing to cheat with. No install needed: open the link to join.</p>
+            <dl class="stats"><div><dt>Sync</dt><dd>Real-time Socket.IO</dd></div><div><dt>Map</dt><dd>Leaflet + OSM</dd></div><div><dt>Deploy</dt><dd>Docker + nginx</dd></div></dl>
+            <ul class="tags"><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">Leaflet</li><li class="tag">Docker</li></ul>
+            <a class="go" href="projects/gps-tag.html">cd gps-tag →</a>
+          </div>
+        </div></article>
+
+        <article class="win proj"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/pc-control</span></div><div class="win-body">
+          <div class="viz viz-flow" aria-hidden="true">
+            <svg class="flow" viewBox="0 0 420 230">
+              <path id="pcw-a" class="wire" d="M76 115 L150 115"/>
+              <path id="pcw-b" class="wire" d="M262 100 C290 100 290 52 312 52"/>
+              <path id="pcw-c" class="wire" d="M262 130 C290 130 290 178 312 178"/>
+              <rect class="box" x="8" y="80" width="68" height="70" rx="12"/><text x="42" y="112" text-anchor="middle">Phone</text><text class="dim" x="42" y="133" text-anchor="middle">taps a button</text>
+              <rect class="box hot" x="150" y="78" width="112" height="74" rx="8"/><text x="206" y="108" text-anchor="middle">pc-control</text><text class="dim" x="206" y="129" text-anchor="middle">Flask · server</text>
+              <text class="dim" x="113" y="104" text-anchor="middle">Tailscale</text>
+              <rect class="box" x="312" y="20" width="100" height="64" rx="8"/>
+              <rect class="scr" x="322" y="30" width="34" height="24" rx="2"/><rect class="stand" x="334" y="56" width="10" height="6"/>
+              <text x="364" y="47">Desktop</text><text class="dim" x="322" y="76">Wake-on-LAN</text>
+              <rect class="box" x="312" y="146" width="100" height="64" rx="8"/>
+              <circle class="ring-bg" cx="336" cy="172" r="12"/><circle class="ring-fg" cx="336" cy="172" r="12" pathLength="100"/>
+              <text class="sec" x="336" y="175.5" text-anchor="middle">60s</text>
+              <text x="356" y="177">Laptop</text><text class="dim" x="322" y="202">SSH allowlist</text>
+              <text class="dim" x="298" y="40" text-anchor="end">magic packet</text>
+              <text class="dim" x="298" y="200" text-anchor="end">shutdown /s /t 60</text>
+              <circle class="pkt-p" r="4"><animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.06;.18;1" calcMode="linear"><mpath href="#pcw-a" xlink:href="#pcw-a"/></animateMotion></circle>
+              <circle class="pkt-g" r="4"><animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.2;.5;1" calcMode="linear"><mpath href="#pcw-b" xlink:href="#pcw-b"/></animateMotion></circle>
+              <circle class="pkt-s" r="4"><animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.12;.3;1" calcMode="linear"><mpath href="#pcw-c" xlink:href="#pcw-c"/></animateMotion></circle>
+            </svg>
+            <span class="viz-cap">The desktop boots on a magic packet; the laptop accepts only two commands</span>
+          </div>
+          <div class="txt">
+            <h3>Remote Control Panel<small>pc-control/</small></h3>
+            <p class="one">A control panel for managing my home computers from my phone.</p>
+            <p class="desc">Built with Flask: it shows device status in real time, wakes the desktop with Wake-on-LAN, and shuts down the laptop remotely (60-second countdown, cancellable). Shutdown commands are hard-coded, and the laptop's SSH key can only run shutdown and cancel.</p>
+            <dl class="stats"><div><dt>Status check</dt><dd>Every 30 s</dd></div><div><dt>Shutdown delay</dt><dd>60 s</dd></div><div><dt>Action log</dt><dd>Last 20</dd></div></dl>
+            <ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">Wake-on-LAN</li><li class="tag">SSH</li><li class="tag">PowerShell</li><li class="tag">FFmpeg</li></ul>
+            <a class="go" href="projects/pc-control.html">cd pc-control →</a>
+          </div>
+        </div></article>
+
+        <article class="win proj"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/coffee-log</span></div><div class="win-body">
+          <div class="viz viz-coffee" aria-hidden="true">
+            <div class="brew">
+              <div class="brew-h"><b>Yirgacheffe</b><span>Ethiopia · Washed · Light roast · Rested 12 days</span></div>
+              <ul class="brew-p"><li>15 g</li><li>240 g</li><li class="k">1:16</li><li>92°C</li><li>2:45</li><li>V60</li></ul>
+              <svg class="radar" viewBox="-20 -2 136 100">
+                <polygon class="g" points="48,12 84,48 48,84 12,48"/><polygon class="g" points="48,30 66,48 48,66 30,48"/>
+                <line class="g" x1="48" y1="12" x2="48" y2="84"/><line class="g" x1="12" y1="48" x2="84" y2="48"/>
+                <polygon class="v" points="48,19.2 76.8,48 48,62.4 26.4,48"/>
+                <text x="48" y="8">Acidity</text><text x="88" y="51" style="text-anchor:start">Sweet</text><text x="48" y="96">Bitter</text><text x="8" y="51" style="text-anchor:end">Body</text>
+              </svg>
+              <div class="stars">★★★★<span>★</span></div>
+            </div>
+            <div>
+              <div class="om-h"><span>Origins tasted</span><b>8 countries</b></div>
+              <div class="om">
+                <svg viewBox="0 0 360 108">
+                  <rect class="belt" x="0" y="38.56" width="360" height="46.88"/>
+                  <line class="tropic" x1="0" y1="38.56" x2="360" y2="38.56"/><line class="tropic" x1="0" y1="85.44" x2="360" y2="85.44"/>
+                  <path class="land" d="M14 2h.1M18 2h.1M22 2h.1M26 2h.1M30 2h.1M42 2h.1M46 2h.1M50 2h.1M54 2h.1M58 2h.1M62 2h.1M66 2h.1M70 2h.1M74 2h.1M78 2h.1M82 2h.1M106 2h.1M186 2h.1M190 2h.1M194 2h.1M198 2h.1M214 2h.1M218 2h.1M222 2h.1M226 2h.1M230 2h.1M234 2h.1M238 2h.1M242 2h.1M246 2h.1M250 2h.1M254 2h.1M258 2h.1M262 2h.1M266 2h.1M270 2h.1M274 2h.1M278 2h.1M282 2h.1M286 2h.1M290 2h.1M294 2h.1M298 2h.1M302 2h.1M306 2h.1M310 2h.1M314 2h.1M318 2h.1M322 2h.1M326 2h.1M330 2h.1M334 2h.1M342 2h.1M50 6h.1M54 6h.1M58 6h.1M62 6h.1M66 6h.1M70 6h.1M74 6h.1M78 6h.1M82 6h.1M86 6h.1M90 6h.1M106 6h.1M110 6h.1M114 6h.1M118 6h.1M190 6h.1M194 6h.1M202 6h.1M206 6h.1M210 6h.1M214 6h.1M218 6h.1M222 6h.1M226 6h.1M230 6h.1M234 6h.1M238 6h.1M242 6h.1M246 6h.1M250 6h.1M254 6h.1M258 6h.1M262 6h.1M266 6h.1M270 6h.1M274 6h.1M278 6h.1M282 6h.1M286 6h.1M290 6h.1M294 6h.1M298 6h.1M302 6h.1M306 6h.1M310 6h.1M314 6h.1M338 6h.1M342 6h.1M54 10h.1M58 10h.1M62 10h.1M66 10h.1M70 10h.1M74 10h.1M78 10h.1M82 10h.1M86 10h.1M90 10h.1M94 10h.1M98 10h.1M102 10h.1M106 10h.1M110 10h.1M114 10h.1M118 10h.1M122 10h.1M170 10h.1M178 10h.1M186 10h.1M190 10h.1M194 10h.1M198 10h.1M202 10h.1M206 10h.1M210 10h.1M214 10h.1M218 10h.1M222 10h.1M226 10h.1M230 10h.1M234 10h.1M238 10h.1M242 10h.1M246 10h.1M250 10h.1M254 10h.1M258 10h.1M262 10h.1M266 10h.1M270 10h.1M274 10h.1M278 10h.1M282 10h.1M286 10h.1M290 10h.1M294 10h.1M298 10h.1M302 10h.1M306 10h.1M310 10h.1M314 10h.1M318 10h.1M322 10h.1M338 10h.1M58 14h.1M62 14h.1M66 14h.1M70 14h.1M74 14h.1M78 14h.1M82 14h.1M86 14h.1M90 14h.1M94 14h.1M98 14h.1M102 14h.1M106 14h.1M110 14h.1M122 14h.1M126 14h.1M178 14h.1M182 14h.1M186 14h.1M190 14h.1M194 14h.1M198 14h.1M202 14h.1M206 14h.1M210 14h.1M214 14h.1M218 14h.1M222 14h.1M226 14h.1M230 14h.1M234 14h.1M238 14h.1M242 14h.1M246 14h.1M250 14h.1M254 14h.1M258 14h.1M262 14h.1M266 14h.1M270 14h.1M274 14h.1M278 14h.1M282 14h.1M286 14h.1M290 14h.1M294 14h.1M298 14h.1M302 14h.1M306 14h.1M310 14h.1M314 14h.1M318 14h.1M58 18h.1M62 18h.1M66 18h.1M70 18h.1M74 18h.1M78 18h.1M82 18h.1M86 18h.1M90 18h.1M94 18h.1M98 18h.1M102 18h.1M106 18h.1M110 18h.1M114 18h.1M182 18h.1M186 18h.1M198 18h.1M202 18h.1M206 18h.1M222 18h.1M226 18h.1M234 18h.1M238 18h.1M242 18h.1M246 18h.1M250 18h.1M254 18h.1M258 18h.1M262 18h.1M266 18h.1M270 18h.1M274 18h.1M278 18h.1M282 18h.1M286 18h.1M290 18h.1M294 18h.1M298 18h.1M302 18h.1M306 18h.1M310 18h.1M314 18h.1M322 18h.1M58 22h.1M62 22h.1M66 22h.1M70 22h.1M74 22h.1M78 22h.1M82 22h.1M86 22h.1M90 22h.1M94 22h.1M98 22h.1M102 22h.1M174 22h.1M178 22h.1M202 22h.1M210 22h.1M214 22h.1M218 22h.1M222 22h.1M226 22h.1M234 22h.1M238 22h.1M242 22h.1M246 22h.1M250 22h.1M254 22h.1M258 22h.1M262 22h.1M266 22h.1M270 22h.1M274 22h.1M278 22h.1M282 22h.1M286 22h.1M290 22h.1M294 22h.1M298 22h.1M302 22h.1M306 22h.1M62 26h.1M66 26h.1M70 26h.1M74 26h.1M78 26h.1M82 26h.1M86 26h.1M90 26h.1M94 26h.1M98 26h.1M102 26h.1M182 26h.1M186 26h.1M190 26h.1M218 26h.1M222 26h.1M226 26h.1M230 26h.1M234 26h.1M238 26h.1M242 26h.1M246 26h.1M250 26h.1M254 26h.1M258 26h.1M262 26h.1M266 26h.1M270 26h.1M274 26h.1M278 26h.1M282 26h.1M286 26h.1M290 26h.1M294 26h.1M298 26h.1M318 26h.1M66 30h.1M70 30h.1M74 30h.1M78 30h.1M82 30h.1M86 30h.1M90 30h.1M94 30h.1M98 30h.1M174 30h.1M178 30h.1M182 30h.1M186 30h.1M190 30h.1M194 30h.1M202 30h.1M218 30h.1M222 30h.1M226 30h.1M230 30h.1M234 30h.1M238 30h.1M242 30h.1M246 30h.1M250 30h.1M254 30h.1M258 30h.1M262 30h.1M266 30h.1M270 30h.1M274 30h.1M278 30h.1M282 30h.1M286 30h.1M290 30h.1M294 30h.1M298 30h.1M66 34h.1M70 34h.1M74 34h.1M78 34h.1M82 34h.1M98 34h.1M170 34h.1M174 34h.1M178 34h.1M182 34h.1M186 34h.1M190 34h.1M194 34h.1M198 34h.1M202 34h.1M206 34h.1M210 34h.1M214 34h.1M218 34h.1M222 34h.1M226 34h.1M234 34h.1M238 34h.1M242 34h.1M246 34h.1M250 34h.1M254 34h.1M258 34h.1M262 34h.1M266 34h.1M270 34h.1M274 34h.1M278 34h.1M282 34h.1M286 34h.1M290 34h.1M294 34h.1M298 34h.1M70 38h.1M74 38h.1M78 38h.1M82 38h.1M166 38h.1M170 38h.1M174 38h.1M178 38h.1M182 38h.1M186 38h.1M190 38h.1M194 38h.1M198 38h.1M202 38h.1M206 38h.1M210 38h.1M214 38h.1M222 38h.1M226 38h.1M230 38h.1M234 38h.1M250 38h.1M254 38h.1M258 38h.1M262 38h.1M266 38h.1M270 38h.1M274 38h.1M278 38h.1M282 38h.1M286 38h.1M290 38h.1M294 38h.1M110 86h.1M114 86h.1M118 86h.1M122 86h.1M126 86h.1M130 86h.1M198 86h.1M202 86h.1M206 86h.1M210 86h.1M214 86h.1M226 86h.1M294 86h.1M298 86h.1M302 86h.1M306 86h.1M310 86h.1M314 86h.1M318 86h.1M322 86h.1M326 86h.1M330 86h.1M110 90h.1M114 90h.1M118 90h.1M122 90h.1M126 90h.1M130 90h.1M198 90h.1M202 90h.1M206 90h.1M210 90h.1M298 90h.1M302 90h.1M306 90h.1M310 90h.1M314 90h.1M318 90h.1M322 90h.1M326 90h.1M330 90h.1M110 94h.1M114 94h.1M118 94h.1M122 94h.1M126 94h.1M202 94h.1M206 94h.1M298 94h.1M302 94h.1M306 94h.1M314 94h.1M318 94h.1M322 94h.1M326 94h.1M330 94h.1M110 98h.1M114 98h.1M118 98h.1M122 98h.1M322 98h.1M326 98h.1M330 98h.1M354 98h.1M110 102h.1M114 102h.1M110 106h.1M114 106h.1M350 106h.1"/>
+                  <path class="land b" d="M78 42h.1M82 42h.1M90 42h.1M166 42h.1M170 42h.1M174 42h.1M178 42h.1M182 42h.1M186 42h.1M190 42h.1M194 42h.1M198 42h.1M202 42h.1M206 42h.1M210 42h.1M214 42h.1M222 42h.1M226 42h.1M230 42h.1M234 42h.1M254 42h.1M258 42h.1M262 42h.1M266 42h.1M274 42h.1M278 42h.1M282 42h.1M286 42h.1M90 46h.1M166 46h.1M170 46h.1M174 46h.1M178 46h.1M182 46h.1M186 46h.1M190 46h.1M194 46h.1M198 46h.1M202 46h.1M206 46h.1M210 46h.1M214 46h.1M218 46h.1M226 46h.1M230 46h.1M254 46h.1M258 46h.1M278 46h.1M282 46h.1M286 46h.1M94 50h.1M110 50h.1M166 50h.1M170 50h.1M174 50h.1M178 50h.1M182 50h.1M186 50h.1M190 50h.1M194 50h.1M198 50h.1M202 50h.1M206 50h.1M210 50h.1M214 50h.1M218 50h.1M222 50h.1M258 50h.1M286 50h.1M102 54h.1M106 54h.1M110 54h.1M114 54h.1M118 54h.1M170 54h.1M174 54h.1M178 54h.1M182 54h.1M186 54h.1M190 54h.1M194 54h.1M198 54h.1M202 54h.1M206 54h.1M210 54h.1M214 54h.1M218 54h.1M222 54h.1M226 54h.1M306 54h.1M106 58h.1M110 58h.1M114 58h.1M118 58h.1M126 58h.1M190 58h.1M194 58h.1M198 58h.1M202 58h.1M206 58h.1M210 58h.1M214 58h.1M218 58h.1M222 58h.1M226 58h.1M278 58h.1M282 58h.1M294 58h.1M102 62h.1M106 62h.1M110 62h.1M114 62h.1M118 62h.1M122 62h.1M126 62h.1M130 62h.1M190 62h.1M194 62h.1M198 62h.1M202 62h.1M206 62h.1M210 62h.1M214 62h.1M218 62h.1M222 62h.1M282 62h.1M290 62h.1M294 62h.1M102 66h.1M106 66h.1M110 66h.1M114 66h.1M118 66h.1M122 66h.1M126 66h.1M130 66h.1M134 66h.1M138 66h.1M194 66h.1M198 66h.1M202 66h.1M206 66h.1M210 66h.1M214 66h.1M218 66h.1M302 66h.1M318 66h.1M322 66h.1M102 70h.1M106 70h.1M110 70h.1M114 70h.1M118 70h.1M122 70h.1M126 70h.1M130 70h.1M134 70h.1M138 70h.1M142 70h.1M194 70h.1M198 70h.1M202 70h.1M206 70h.1M210 70h.1M214 70h.1M218 70h.1M294 70h.1M318 70h.1M322 70h.1M326 70h.1M106 74h.1M110 74h.1M114 74h.1M118 74h.1M122 74h.1M126 74h.1M130 74h.1M134 74h.1M138 74h.1M142 74h.1M194 74h.1M198 74h.1M202 74h.1M206 74h.1M210 74h.1M214 74h.1M218 74h.1M314 74h.1M322 74h.1M106 78h.1M110 78h.1M114 78h.1M118 78h.1M122 78h.1M126 78h.1M130 78h.1M134 78h.1M138 78h.1M194 78h.1M198 78h.1M202 78h.1M206 78h.1M210 78h.1M214 78h.1M218 78h.1M226 78h.1M306 78h.1M310 78h.1M314 78h.1M322 78h.1M110 82h.1M114 82h.1M118 82h.1M122 82h.1M126 82h.1M130 82h.1M134 82h.1M138 82h.1M194 82h.1M198 82h.1M202 82h.1M206 82h.1M210 82h.1M214 82h.1M226 82h.1M302 82h.1M306 82h.1M310 82h.1M314 82h.1M318 82h.1M322 82h.1M326 82h.1"/>
+                  <circle class="ring" cx="218.2" cy="55.8" r="2.2" style="animation-delay:-0.0s"/><circle class="ring" cx="216.9" cy="62.4" r="2.2" style="animation-delay:-0.3s"/><circle class="ring" cx="104.4" cy="59.5" r="2.2" style="animation-delay:-0.6s"/><circle class="ring" cx="89.3" cy="47.4" r="2.2" style="animation-delay:-0.9s"/><circle class="ring" cx="97.6" cy="53.2" r="2.2" style="animation-delay:-1.2s"/><circle class="ring" cx="133.1" cy="80.9" r="2.2" style="animation-delay:-1.5s"/><circle class="ring" cx="276.8" cy="57.4" r="2.2" style="animation-delay:-1.8s"/><circle class="ring" cx="300.6" cy="38.4" r="2.2" style="animation-delay:-2.1s"/>
+                  <circle class="pin" cx="218.2" cy="55.8" r="2.2"/><circle class="pin" cx="216.9" cy="62.4" r="2.2"/><circle class="pin" cx="104.4" cy="59.5" r="2.2"/><circle class="pin" cx="89.3" cy="47.4" r="2.2"/><circle class="pin" cx="97.6" cy="53.2" r="2.2"/><circle class="pin" cx="133.1" cy="80.9" r="2.2"/><circle class="pin" cx="276.8" cy="57.4" r="2.2"/><circle class="pin" cx="300.6" cy="38.4" r="2.2"/>
+                </svg>
+                <span class="om-lbl" style="left:60.61%;top:51.67%">Ethiopia</span><span class="om-lbl" style="left:29.00%;top:55.09%">Colombia</span><span class="om-lbl" style="left:36.97%;top:74.91%">Brazil</span><span class="om-lbl" style="left:76.89%;top:53.15%">Indonesia</span><span class="om-lbl" style="left:83.50%;top:35.56%">Taiwan</span>
+                <span class="om-belt">Coffee belt</span>
+              </div>
+            </div>
+            <span class="viz-cap">Illustrative</span>
+          </div>
+          <div class="txt">
+            <h3>Coffee Log<small>coffee-log/</small></h3>
+            <p class="one">A mobile app for logging pour-over recipes and tasting notes.</p>
+            <p class="desc">It calculates brew ratios automatically and offers an SCA flavor wheel, bean inventory, statistics, and an origin map, plus sharing, likes, and comments with friends. Data stays on the device by default; the social backend runs on Supabase with every permission enforced in the database. The source code is public on GitHub.</p>
+            <dl class="stats"><div><dt>Version</dt><dd>1.26</dd></div><div><dt>Automated tests</dt><dd>35</dd></div><div><dt>Permission tests</dt><dd>15 files</dd></div></dl>
+            <ul class="tags"><li class="tag">JavaScript</li><li class="tag">PWA</li><li class="tag">IndexedDB</li><li class="tag">Supabase</li><li class="tag">PostgreSQL</li></ul>
+            <a class="go" href="projects/coffee-log.html">cd coffee-log →</a>
+          </div>
+        </div></article>
+
+      </div>
+      <p class="more">Other projects: stock-checkup (rule-based portfolio checks with email alerts) and price-tracker (e-commerce price tracking)</p>
+    </section>
+
+    <section class="sec" id="timeline">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> git log --graph --oneline</span><span class="t">Timeline</span></h2>
+      <div class="gl-legend" aria-hidden="true"><span><i style="background:var(--t-school)"></i>Education & hardware</span><span><i style="background:var(--t-sys)"></i>Systems & operations</span><span><i style="background:var(--t-app)"></i>Applications</span></div>
+      <ol class="gl" reversed>
+          <li class="lane2 head"><span class="g"></span><time datetime="2026-11-29">2026-11-29</time><div class="body"><span class="msg">feat: personal-site<b>HEAD</b></span><h3>Launched this portfolio site</h3><p>Plain HTML, CSS, and JavaScript, deployed on GitHub Pages.</p></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-11-27">2026-11-27</time><div class="body"><span class="msg">feat(homelab): offsite backup</span><h3>Encrypted offsite backups go live</h3><p>Encrypted with restic and pushed to another device every day, with health checks.</p></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-11-24">2026-11-24</time><div class="body"><span class="msg">feat: gps-tag</span><h3>Started building GPS Tag</h3><p>31 commits and 140+ tests in 6 days, deployed on an isolated Docker network.</p><a href="projects/gps-tag.html">cd gps-tag →</a></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-11-23">2026-11-23</time><div class="body"><span class="msg">feat: stock-checkup</span><h3>Rule-based portfolio checker</h3><p>Python standard library only; it checks custom rules and sends email only when something new comes up.</p></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-11-17">2026-11-17</time><div class="body"><span class="msg">fix(homelab): storage incident</span><h3>Resolved a storage exhaustion incident</h3><p>Added thin pool usage to monitoring and set rules for managing snapshots.</p></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-11-16">2026-11-16</time><div class="body"><span class="msg">feat: task-dashboard</span><h3>Started the Morning Briefing</h3><p>57 commits in two weeks: push notifications, a journal, and multi-user sign-in.</p><a href="projects/task-dashboard.html">cd task-dashboard →</a></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-11-10">2026-11-10</time><div class="body"><span class="msg">feat(pc-control): laptop shutdown</span><h3>Added remote laptop shutdown to the control panel</h3><p>Implemented with a restricted SSH key and an allowlist script.</p><a href="projects/pc-control.html">cd pc-control →</a></div></li>
+          <li class="lane0"><span class="g"></span><time datetime="2026-11-05">2026-11-05</time><div class="body"><span class="msg">feat: temp-logger</span><h3>Arduino temperature and humidity logger</h3><p>Reads the sensor over serial, stores the data as CSV, and serves a web chart.</p></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-11-03">2026-11-03</time><div class="body"><span class="msg">chore: version control everything</span><h3>Put every config under git and started a dev log</h3><p>Every incident is recorded with its cause, investigation, and fix.</p></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-10-24">2026-10-24</time><div class="body"><span class="msg">feat: coffee-log</span><h3>Built the Coffee Log PWA</h3><p>102 commits in 18 days, from local logging all the way to Supabase social features.</p><a href="projects/coffee-log.html">cd coffee-log →</a></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-08">2026-08</time><div class="body"><span class="msg">feat(homelab): first services</span><h3>First containerized services go live</h3><p>Gitea, Prometheus + Grafana, Uptime Kuma, and a reverse proxy.</p></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-04">2026-04</time><div class="body"><span class="msg">init: homelab</span><h3>Set up Proxmox and Ubuntu Server on a retired laptop</h3><p>Where the homelab began.</p><a href="projects/homelab.html">cd homelab →</a></div></li>
+          <li class="lane0"><span class="g"></span><time datetime="2025-09">2025-09</time><div class="body"><span class="msg">init: ncku-ee</span><h3>Started Electrical Engineering at National Cheng Kung University</h3><p>Majoring in electrical engineering.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="sec" id="skills">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat skills.txt</span><span class="t">Skills</span></h2>
+      <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/skills.txt</span></div><div class="win-body">
+        <div class="skills">
+          <div><h3>Backend</h3><ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">FastAPI</li><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">SQLite</li><li class="tag">PostgreSQL</li><li class="tag">Supabase</li></ul></div>
+          <div><h3>Systems & networking</h3><ul class="tags"><li class="tag">Linux</li><li class="tag">Docker</li><li class="tag">Proxmox</li><li class="tag">systemd</li><li class="tag">Nginx</li><li class="tag">Tailscale</li><li class="tag">DNS</li></ul></div>
+          <div><h3>Frontend</h3><ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li><li class="tag">PWA</li><li class="tag">IndexedDB</li><li class="tag">Service Worker</li><li class="tag">Leaflet</li></ul></div>
+          <div><h3>Hardware</h3><ul class="tags"><li class="tag">C</li><li class="tag">Arduino</li><li class="tag">OpenCV</li></ul></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="sec" id="contact">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat contact.txt</span><span class="t">Contact</span></h2>
+      <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/contact.txt</span></div><div class="win-body">
+        <div class="contact">
+          <p class="say">Open to internships, project collaborations, and technical conversations.</p>
+          <dl class="kv"><dt>GitHub</dt><dd><a href="https://github.com/AndyWu1122" rel="me">github.com/AndyWu1122</a></dd></dl>
+        </div>
+      </div></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cat-track" id="cat-track">
+      <button class="cat" id="cat" type="button" aria-label="Mimi the cat (click)"><canvas id="cat-cv" width="15" height="9"></canvas></button>
+      <div class="bubble" id="bubble" hidden></div>
+    </div>
+    <p>© 2026 Andy · Handcrafted with HTML, CSS, and JavaScript · Hosted on GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="../assets/main.js?v=20261129f"></script>
+</body>
+</html>
