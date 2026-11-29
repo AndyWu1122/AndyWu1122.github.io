@@ -45,6 +45,7 @@
     notFound: (c) => c + ": command not found (type help to see available commands)",
     secret: ["Shh, these aren't in help:", "  sudo rm -rf /   never do this", "  reboot          restart the server", "  meow            call Mimi's friends"],
     rmDenied: (f) => "rm: cannot remove '" + f + "': Permission denied (try sudo?)",
+    rmMissing: "rm: missing operand (e.g. sudo rm -rf /)",
     rm: { pw: "[sudo] password for andy: ", removed: (f) => "removed '" + f + "'",
           oops: ["…", "Just kidding.", "Restoring from backup"], done: "Restore complete. Nothing was lost. Please don't do that again." },
     reboot: {
@@ -78,6 +79,7 @@
     notFound: (c) => c + ": command not found（打 help 看可以用的指令）",
     secret: ["噓，這些 help 裡沒有：", "  sudo rm -rf /   千萬不要", "  reboot          重開機", "  meow            叫咪咪的朋友來"],
     rmDenied: (f) => "rm: 無法移除 '" + f + "'：權限不夠（要加 sudo？）",
+    rmMissing: "rm: 少了要刪的東西（例如 sudo rm -rf /）",
     rm: { pw: "[sudo] andy 的密碼：", removed: (f) => "已刪除 '" + f + "'",
           oops: ["……", "開玩笑的。", "還好有備份，正在還原"], done: "還原完成，什麼都沒少。下次不要亂打了。" },
     reboot: {
@@ -276,11 +278,12 @@
       return [T.noProject(a[0])];
     },
     // rm -rf /、rm -fr ~、rm -r -f /* 都算；沒加 sudo 只會被拒絕
-    rm: (a) => [T.rmDenied(a[a.length - 1] || "/")],
+    rm: (a) => { const f = a.filter((x) => !x.startsWith("-")).pop(); return [f ? T.rmDenied(f) : T.rmMissing]; },
     sudo: (a) => {
       const cmd = a.join(" ");
       if (/^rm\s(?=.*-\w*r)(?=.*-\w*f).*\s(\/\*?|~\/?|\*)$/.test(cmd)) return startEgg(playRm);
       if (cmd === "reboot") return startEgg(playReboot);
+      if (a[0] === "rm" && a.slice(1).every((x) => x.startsWith("-"))) return [T.rmMissing];   // sudo rm -rf 後面沒接東西
       return [T.sudo];
     },
     reboot: () => startEgg(playReboot),
