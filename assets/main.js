@@ -387,6 +387,7 @@
     const eat = (e) => { e.preventDefault(); e.stopPropagation(); };
     const skip = (e) => {
       eat(e);
+      if (e.repeat) return;   // 按住 Enter 會連發，不算跳過
       // 手指點一下跳過之後，同一下的 click 不要點到底下的連結
       if (e.type === "pointerdown") { addEventListener("click", eat, { capture: true, once: true }); setTimeout(() => removeEventListener("click", eat, true), 600); }
       finish();
@@ -774,7 +775,7 @@
         const dx = cat.x + cw / 2 - ptr.x, dy = cat.y + ch / 2 - ptr.y, d = Math.hypot(dx, dy) || 1;
         const near = now - ptr.at < 1500 && d < 240;
         if (reduce) {
-          if ((near && d < 150) || now - jumpAt > 1800) { hop(); jumpAt = now; }
+          if (now - jumpAt > 1800) { hop(); jumpAt = now; }   // 每 1.8 秒換個地方（點空了也會換），滑鼠靠近不會跳走
         } else {
           // 平常：朝一個慢慢轉彎的方向散步；滑鼠或手指靠近就往反方向跑
           cat.th += (Math.random() - 0.5) * 4 * dt;
