@@ -1,5 +1,6 @@
 // 全站共用的小功能。每一段都會先檢查頁面上有沒有那個元素，沒有就跳過。
 // 1. 導覽列的捲動進度  2. 開場打字  3. 監控曲線（canvas）  4. 頁尾的咪咪  5. 彩蛋終端機
+// 6. 終端機的隱藏指令動畫（sudo rm -rf /、reboot、meow）  7. F12 主控台的招呼
 (function () {
   "use strict";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -24,7 +25,7 @@
   ].map(([d, zh, en]) => "* " + d + "  " + (EN ? en : zh));
   const T = EN ? {
     hint: "Tap the screen above to spike the CPU",
-    cat: ["Meow~ did you read today's briefing?", "Have you tried GPS Tag?", "Press ~ to open the terminal", "The server idles at just 1.9 W", "Please don't touch my keyboard", "I live in the morning briefing too"],
+    cat: ["Meow~ did you read today's briefing?", "Have you tried GPS Tag?", "Press ~ to open the terminal", "The server idles at just 1.9 W", "Rumor says typing meow in the terminal does something", "Please don't touch my keyboard", "I live in the morning briefing too", "Never type sudo rm -rf /"],
     projects: { "homelab": "Self-hosted Homelab", "task-dashboard": "Morning Briefing", "gps-tag": "GPS Tag", "pc-control": "Remote Control Panel", "coffee-log": "Coffee Log" },
     files: {
       about: ["I'm Andy, an Electrical Engineering student at NCKU.", "I like turning small everyday annoyances into tools. Most of them run on a server I set up myself."],
@@ -41,10 +42,23 @@
     catNeed: "cat: missing file name, e.g. cat about.md", catMissing: (f) => "cat: " + f + ": No such file",
     noProject: (a) => "Project not found: " + a + ". Try ls projects",
     sudo: "andy is not in the sudoers file. This incident will be reported.",
-    notFound: (c) => c + ": command not found (type help to see available commands)"
+    notFound: (c) => c + ": command not found (type help to see available commands)",
+    secret: ["Shh, these aren't in help:", "  sudo rm -rf /   never do this", "  reboot          restart the server", "  meow            call Mimi's friends"],
+    rmDenied: (f) => "rm: cannot remove '" + f + "': Permission denied (try sudo?)",
+    rm: { pw: "[sudo] password for andy: ", removed: (f) => "removed '" + f + "'",
+          oops: ["…", "Just kidding.", "Restoring from backup"], done: "Restore complete. Nothing was lost. Please don't do that again." },
+    reboot: {
+      bcast: "Broadcast message from andy@ncku: The system is going down for reboot NOW!",
+      boot: ["ANDY BIOS v2026.11   Press DEL to enter setup (there is no setup)", "Memory check ................ OK", "Loading andy@ncku …", "",
+             ["OK", "Started coffee.service"], ["OK", "Started the morning briefing (06:30 sharp)"], ["OK", "Started Mimi, the desk pet"],
+             ["OK", "Mounted /projects (5 projects)"], ["WARN", "Homework not finished, skipping"], ["OK", "Reached target: personal site"], ""],
+      login: ["andy@ncku login: ", "andy"], done: "Welcome back. Last login: just now"
+    },
+    meow: { call: "Calling Mimi's friends…", say: "meow", done: "Meow. Those were all Mimi's friends." },
+    console: ["Hi, you found me.", "Press ~ on the page to open the terminal, then type ls -a.", "No framework here. The source is at github.com/AndyWu1122/AndyWu1122.github.io"]
   } : {
     hint: "點一下上面的畫面，CPU 會飆高",
-    cat: ["喵～今天的晨報看了嗎？", "要不要玩鬼抓人？", "按 ~ 可以打開終端機", "主人的伺服器閒置只吃 1.9 W", "不要摸我的鍵盤", "我也住在晨報裡"],
+    cat: ["喵～今天的晨報看了嗎？", "要不要玩鬼抓人？", "按 ~ 可以打開終端機", "主人的伺服器閒置只吃 1.9 W", "聽說在終端機打 meow 會有驚喜", "不要摸我的鍵盤", "我也住在晨報裡", "千萬不要打 sudo rm -rf /"],
     projects: { "homelab": "自架 Homelab", "task-dashboard": "每日晨報", "gps-tag": "GPS 鬼抓人", "pc-control": "遠端控制台", "coffee-log": "咖啡紀錄" },
     files: {
       about: ["我是 Andy，成大電機學生。", "我喜歡把生活裡的小麻煩做成工具，大部分跑在自己架的伺服器上。"],
@@ -61,8 +75,29 @@
     catNeed: "cat: 要給檔名，例如 cat about.md", catMissing: (f) => "cat: " + f + ": 沒有這個檔案",
     noProject: (a) => "找不到專案 " + a + "，打 ls projects 看有哪些",
     sudo: "andy 不在 sudoers 名單裡，這件事會被回報。",
-    notFound: (c) => c + ": command not found（打 help 看可以用的指令）"
+    notFound: (c) => c + ": command not found（打 help 看可以用的指令）",
+    secret: ["噓，這些 help 裡沒有：", "  sudo rm -rf /   千萬不要", "  reboot          重開機", "  meow            叫咪咪的朋友來"],
+    rmDenied: (f) => "rm: 無法移除 '" + f + "'：權限不夠（要加 sudo？）",
+    rm: { pw: "[sudo] andy 的密碼：", removed: (f) => "已刪除 '" + f + "'",
+          oops: ["……", "開玩笑的。", "還好有備份，正在還原"], done: "還原完成，什麼都沒少。下次不要亂打了。" },
+    reboot: {
+      bcast: "Broadcast message from andy@ncku：系統要重新開機了！",
+      boot: ["ANDY BIOS v2026.11   按 DEL 進入設定（其實沒有設定）", "記憶體檢查 ................ OK", "正在載入 andy@ncku …", "",
+             ["OK", "啟動 coffee.service（咖啡機）"], ["OK", "啟動 每日晨報（06:30 準時送達）"], ["OK", "啟動 咪咪（桌寵）"],
+             ["OK", "掛載 /projects（5 個專案）"], ["WARN", "作業還沒寫完，先跳過"], ["OK", "抵達目標：個人網頁"], ""],
+      login: ["andy@ncku login: ", "andy"], done: "歡迎回來。上次登入：剛剛"
+    },
+    meow: { call: "正在呼叫咪咪的朋友…", say: "喵", done: "喵。剛剛那些都是咪咪的朋友。" },
+    console: ["嗨，被你找到了。", "在頁面上按 ~ 打開終端機，再打 ls -a。", "這個網站沒有用框架，原始碼都在 github.com/AndyWu1122/AndyWu1122.github.io"]
   };
+  // 咪咪的 15×9 像素圖（兩格走路動作）：O = 毛色、d = 深色（眼睛、條紋、腳）。頁尾、meow 指令、F12 主控台共用
+  const CAT = [[
+    "...........O..O", "...........OOOO", "O..........OdOd", "O..........OOOO", ".O..OOOOOOOOOO.",
+    "..OOOdOOdOOOOO.", "..OOOOOOOOOOO..", "...O.O....O.O..", "...d.d....d.d.."
+  ], [
+    "...........O..O", "...........OOOO", ".O.........OdOd", "O..........OOOO", "O...OOOOOOOOOO.",
+    ".OOOOdOOdOOOOO.", "..OOOOOOOOOOO..", "..O...O..O...O.", "..d...d..d...d."
+  ]];
 
   /* ---------- 1. 捲動進度 ---------- */
   const prog = $("nav-prog"), bar = $("nav-bar");
@@ -166,14 +201,7 @@
   const catCtx = catCv && catCv.getContext ? catCv.getContext("2d") : null;
   if (catCtx) {
     const ctx = catCtx, btn = $("cat"), track = $("cat-track"), bub = $("bubble");
-    // 15×9 的像素圖：O = 毛色、d = 深色（眼睛、條紋、腳）
-    const FRAMES = [[
-      "...........O..O", "...........OOOO", "O..........OdOd", "O..........OOOO", ".O..OOOOOOOOOO.",
-      "..OOOdOOdOOOOO.", "..OOOOOOOOOOO..", "...O.O....O.O..", "...d.d....d.d.."
-    ], [
-      "...........O..O", "...........OOOO", ".O.........OdOd", "O..........OOOO", "O...OOOOOOOOOO.",
-      ".OOOOdOOdOOOOO.", "..OOOOOOOOOOO..", "..O...O..O...O.", "..d...d..d...d."
-    ]];
+    const FRAMES = CAT;
     const LINES = T.cat;
     let x = 20, dir = 1, f = 0, t = 0, li = 0, raf = 0, hideT;
     function paint() {
@@ -209,7 +237,7 @@
 
   /* ---------- 5. 彩蛋終端機 ---------- */
   const PROJECTS = T.projects;
-  const FILES = T.files;
+  const FILES = Object.assign({ ".secret": T.secret }, T.files);   // .secret.txt 只有 ls -a 看得到
   document.body.insertAdjacentHTML("beforeend",
     '<button class="fab" id="fab" aria-haspopup="dialog"><b>›_</b> ' + T.fab + '</button>' +
     '<div class="term" id="term" hidden role="dialog" aria-modal="true" aria-label="' + T.dialog + '"><div class="term-box">' +
@@ -220,7 +248,7 @@
     "</div></div>");
   const term = $("term"), out = $("term-out"), input = $("term-in"), fab = $("fab");
   let hist = [], hi = 0, greeted = false;
-  const line = (text, cls) => { const d = document.createElement("div"); if (cls) d.className = cls; d.textContent = text; out.appendChild(d); };
+  const line = (text, cls) => { const d = document.createElement("div"); if (cls) d.className = cls; d.textContent = text; out.appendChild(d); return d; };
   function openTerm() {
     term.hidden = false;
     if (!greeted) { line(T.greet, "dim"); greeted = true; }
@@ -232,8 +260,9 @@
   const CMDS = {
     help: () => T.help,
     whoami: () => [T.whoami],
-    ls: (a) => a[0] && projName(a[0] + "/") === "" ? [Object.keys(PROJECTS).map((p) => p + "/").join("  ")]
-                                               : ["about.md  contact.txt  timeline.log  projects/"],
+    ls: (a) => /^-\w*a/.test(a[0] || "") ? [".  ..  .secret.txt  about.md  contact.txt  timeline.log  projects/"]
+             : a[0] && projName(a[0] + "/") === "" ? [Object.keys(PROJECTS).map((p) => p + "/").join("  ")]
+             : ["about.md  contact.txt  timeline.log  projects/"],
     cat: (a) => {
       if (!a[0]) return [T.catNeed];
       const f = a[0].replace(/\.(md|txt|log)$/, "");
@@ -246,7 +275,16 @@
       if (PROJECTS[p]) return go("projects/" + p + ".html");
       return [T.noProject(a[0])];
     },
-    sudo: () => [T.sudo]
+    // rm -rf /、rm -fr ~、rm -r -f /* 都算；沒加 sudo 只會被拒絕
+    rm: (a) => [T.rmDenied(a[a.length - 1] || "/")],
+    sudo: (a) => {
+      const cmd = a.join(" ");
+      if (/^rm\s(?=.*-\w*r)(?=.*-\w*f).*\s(\/\*?|~\/?|\*)$/.test(cmd)) return startEgg(playRm);
+      if (cmd === "reboot") return startEgg(playReboot);
+      return [T.sudo];
+    },
+    reboot: () => startEgg(playReboot),
+    meow: () => startEgg(playMeow)
   };
   CMDS.cd = CMDS.open;
   $("term-form").addEventListener("submit", (e) => {
@@ -280,4 +318,247 @@
       e.preventDefault(); openTerm();
     }
   });
+
+  /* ---------- 6. 隱藏指令的動畫 ---------- */
+  // 指令清單在 cat .secret.txt。先在終端機印幾行，再關掉終端機播動畫；按任意鍵或點一下可以跳過。
+  // 播完（或跳過）會把畫面恢復原狀，再打開終端機印一行結語。減少動態效果時只換畫面、不移動。
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  let egg = null;   // 正在播的動畫，同時只播一個
+  function startEgg(play) {
+    if (egg) return [];
+    const run = { off: false, undo: [], done: "" };
+    egg = run;
+    input.disabled = true;
+    const eat = (e) => { e.preventDefault(); e.stopPropagation(); };
+    const skip = (e) => {
+      eat(e);
+      // 手指點一下跳過之後，同一下的 click 不要點到底下的連結
+      if (e.type === "pointerdown") { addEventListener("click", eat, { capture: true, once: true }); setTimeout(() => removeEventListener("click", eat, true), 600); }
+      finish();
+    };
+    function finish() {
+      if (run.off) return;
+      run.off = true; egg = null;
+      removeEventListener("keydown", skip, true);
+      removeEventListener("pointerdown", skip, true);
+      run.undo.splice(0).reverse().forEach((f) => { try { f(); } catch (err) { /* 收尾出錯也不要卡住 */ } });
+      input.disabled = false;
+      openTerm();
+      if (run.done) line(run.done, "dim");
+      out.scrollTop = out.scrollHeight;
+    }
+    setTimeout(() => { if (!run.off) { addEventListener("keydown", skip, true); addEventListener("pointerdown", skip, true); } }, 250);
+    play(run).then(finish, finish);
+    return [];
+  }
+  // 在終端機印一行再停一下；被跳過就回傳 false
+  async function say(run, text, ms) {
+    line(text); out.scrollTop = out.scrollHeight;
+    await sleep(ms);
+    return !run.off;
+  }
+  const box = (el) => el.getBoundingClientRect();
+
+  // sudo rm -rf /：畫面一塊塊掉下去 → 空白頁上「開玩笑的」→ 從備份長回來
+  async function playRm(run) {
+    const R = T.rm;
+    run.done = R.done;
+    const pw = line(R.pw);
+    for (let i = 0; i < 8; i++) { await sleep(70); if (run.off) return; pw.textContent += "*"; }
+    await sleep(300);
+    const victims = Object.keys(PROJECTS).map((p) => "/projects/" + p).concat(["/about.md", "/timeline.log", "/assets/style.css", "/index.html"]);
+    for (const f of victims) if (!(await say(run, R.removed(f), 90))) return;
+    await sleep(350); if (run.off) return;
+    term.hidden = true;
+    // 把畫面切成一塊一塊：比畫面高的容器就往裡面找，畫面內的掉下去，畫面外的先藏起來
+    const vh = innerHeight, falling = [], hidden = [], shells = [];
+    (function split(el) {
+      for (const c of el.children) {
+        if (c === term || /^(SCRIPT|STYLE|LINK|META|NOSCRIPT|TEMPLATE)$/.test(c.tagName)) continue;
+        const r = box(c);
+        if (!r.width || !r.height) continue;
+        if (r.height > vh * 0.9 && c.children.length) { shells.push(c); split(c); }
+        else if (r.bottom > 0 && r.top < vh) falling.push(c);
+        else hidden.push(c);
+      }
+    })(document.body);
+    const anims = [];
+    const hide = (el) => { const v = el.style.visibility; el.style.visibility = "hidden"; run.undo.push(() => (el.style.visibility = v)); };
+    run.undo.push(() => anims.forEach((a) => a.cancel()));
+    hidden.forEach(hide);
+    if (reduce) falling.concat(shells).forEach(hide);
+    else {
+      falling.forEach((el) => {
+        const r = box(el), wob = (Math.random() - 0.5) * 4;
+        const to = "translate(" + Math.round((Math.random() - 0.5) * 140) + "px," + Math.round(vh - r.top + 80) + "px) rotate(" + Math.round((Math.random() - 0.5) * 50) + "deg)";
+        anims.push(el.animate([
+          { transform: "none" },
+          { transform: "rotate(" + wob + "deg)", offset: 0.1 },
+          { transform: "rotate(" + -wob + "deg)", offset: 0.2 },
+          { transform: "none", offset: 0.28, easing: "cubic-bezier(.55,0,1,.45)" },
+          { transform: to }
+        ], { duration: 1500 + Math.random() * 400, delay: (1 - Math.min(1, Math.max(0, r.bottom / vh))) * 250 + Math.random() * 450, fill: "forwards" }));
+      });
+      // 往裡面找過的容器（例如很高的開場畫面）只留下背景，讓背景也淡掉
+      shells.forEach((el) => anims.push(el.animate({ backgroundColor: "transparent", borderColor: "transparent", boxShadow: "none" }, { duration: 500, delay: 900, fill: "forwards" })));
+    }
+    await sleep(reduce ? 300 : 2500); if (run.off) return;
+    const msg = document.createElement("div");
+    msg.className = "egg-msg";
+    document.body.appendChild(msg);
+    run.undo.push(() => msg.remove());
+    for (const t of R.oops.slice(0, 2)) { msg.textContent = t; await sleep(1100); if (run.off) return; }
+    for (let p = 0; p <= 10; p++) {
+      msg.textContent = R.oops[2] + " [" + "█".repeat(p) + "░".repeat(10 - p) + "] " + p * 10 + "%";
+      await sleep(120); if (run.off) return;
+    }
+    await sleep(300); if (run.off) return;
+    msg.remove();
+    if (!reduce) {
+      // 長回來：同一段動畫倒著播，快一點
+      anims.forEach((a) => { a.updatePlaybackRate(2.2); a.reverse(); });
+      await sleep(1250);
+    }
+  }
+
+  // reboot：畫面像老電視關機縮成一個點 → 黑底開機訊息 → 再從一個點拉開
+  async function playReboot(run) {
+    const B = T.reboot;
+    run.done = B.done;
+    if (!(await say(run, B.bcast, 900))) return;
+    term.hidden = true;
+    const scr = document.createElement("div"), hole = document.createElement("div"), log = document.createElement("div");
+    scr.className = "egg-crt"; hole.className = "egg-hole"; log.className = "egg-boot";
+    scr.append(hole, log);
+    document.body.appendChild(scr);
+    run.undo.push(() => scr.remove());
+    const { width: W, height: H } = box(scr);
+    // 洞是透明的，外面用超大的 box-shadow 塗黑；洞縮小 = 黑色往中間收
+    const steps = [
+      { width: W + "px", height: H + "px", backgroundColor: "rgba(255,255,255,0)" },
+      { width: W + "px", height: "3px", backgroundColor: "rgba(255,255,255,.9)", offset: 0.45 },
+      { width: "8px", height: "3px", backgroundColor: "rgba(255,255,255,.9)", offset: 0.8 },
+      { width: "2px", height: "2px", backgroundColor: "rgba(255,255,255,0)" }
+    ];
+    if (!reduce) {
+      await hole.animate(steps, { duration: 650, easing: "ease-in", fill: "forwards" }).finished.catch(() => {});
+      if (run.off) return;
+    }
+    scr.classList.add("off");
+    await sleep(600); if (run.off) return;
+    for (const item of B.boot) {
+      const row = document.createElement("div");
+      if (Array.isArray(item)) {
+        const tag = document.createElement("b");
+        tag.className = item[0] === "OK" ? "ok" : "warn";
+        tag.textContent = item[0] === "OK" ? "  OK  " : " WARN ";
+        row.append("[", tag, "] " + item[1]);
+      } else row.textContent = item || " ";
+      log.appendChild(row);
+      await sleep(item === B.boot[0] ? 700 : 150 + Math.random() * 170); if (run.off) return;
+    }
+    const login = document.createElement("div");
+    login.textContent = B.login[0];
+    log.appendChild(login);
+    await sleep(500);
+    for (const ch of B.login[1]) { if (run.off) return; login.textContent += ch; await sleep(120); }
+    await sleep(700); if (run.off) return;
+    if (!reduce) {
+      log.hidden = true;
+      scr.classList.remove("off");
+      await hole.animate(steps.slice().reverse().map((s, i, all) => Object.assign({}, s, { offset: i === 0 ? 0 : i === all.length - 1 ? 1 : 1 - s.offset })),
+                         { duration: 600, easing: "ease-out", fill: "forwards" }).finished.catch(() => {});
+    }
+  }
+
+  // meow：一群像素貓跑過畫面，最後一隻大的從最下面慢慢走過
+  async function playMeow(run) {
+    const M = T.meow;
+    run.done = M.done;
+    if (!(await say(run, M.call, 700))) return;
+    term.hidden = true;
+    const cv = document.createElement("canvas");
+    const ctx = cv.getContext ? cv.getContext("2d") : null;
+    if (!ctx) return;
+    cv.className = "egg-cats";
+    document.body.appendChild(cv);
+    run.undo.push(() => cv.remove());
+    const { width: W, height: H } = box(cv), dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    const css = getComputedStyle(document.documentElement), v = (n) => css.getPropertyValue(n).trim();
+    // 先把每種毛色、每格動作畫成 15×9 的小圖，之後放大貼上去
+    const sprites = [["--cat", "--cat-dk"], ["--cat2", "--cat2-dk"], ["--cat3", "--cat3-dk"]].map(([o, d]) => CAT.map((rows) => {
+      const s = document.createElement("canvas"); s.width = 15; s.height = 9;
+      const c = s.getContext("2d");
+      rows.forEach((row, r) => [...row].forEach((ch, x) => { if (ch !== ".") { c.fillStyle = v(ch === "O" ? o : d); c.fillRect(x, r, 1, 1); } }));
+      return s;
+    }));
+    const bubble = (x, y, size) => {
+      ctx.font = "500 " + size + "px " + v("--sans");
+      const w = ctx.measureText(M.say).width + size * 1.1, h = size * 1.8;
+      ctx.fillStyle = v("--win"); ctx.strokeStyle = v("--line"); ctx.lineWidth = 1;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y - h, w, h, h / 2); else ctx.rect(x, y - h, w, h);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = v("--fg"); ctx.textBaseline = "middle";
+      ctx.fillText(M.say, x + size * 0.55, y - h / 2);
+    };
+    if (reduce) {
+      const s = Math.max(6, Math.min(W, H) / 40);
+      const x = (W - 15 * s) / 2, y = (H - 9 * s) / 2;
+      ctx.drawImage(sprites[0][0], x, y, 15 * s, 9 * s);
+      bubble(x + 12 * s, y - 6, 16);
+      await sleep(1800);
+      return;
+    }
+    // 每隻貓：大小 s（一格幾 px）、什麼時候出發 d、幾秒跑完 D
+    const cats = [];
+    const n = Math.round(Math.min(28, 10 + W / 60));
+    for (let i = 0; i < n; i++) {
+      const s = 2 + Math.random() * 4.5;
+      cats.push({ s, d: Math.random() * 2.6, D: 1.8 + Math.random() * 1.4, y: 30 + Math.random() * Math.max(10, H - 90 - 9 * s),
+                  coat: Math.random() < 0.5 ? 0 : Math.random() < 0.5 ? 1 : 2, ph: Math.random() * 6, talk: Math.random() < 0.3 });
+    }
+    const S = Math.max(6, Math.min(W * 0.4, H * 0.5) / 15);
+    cats.push({ s: S, d: 3, D: 3.6, y: H - 9 * S - 6, coat: 0, ph: 0, talk: true, big: true });
+    cats.sort((a, b) => a.s - b.s);   // 大的（比較近）畫在上面
+    const t0 = performance.now();
+    await new Promise((done) => {
+      function frame(now) {
+        if (run.off) return done();
+        const t = (now - t0) / 1000;
+        let left = false;
+        ctx.clearRect(0, 0, W, H);
+        for (const c of cats) {
+          const p = (t - c.d) / c.D;
+          if (p < 1) left = true;
+          if (p < 0 || p > 1) continue;
+          const x = -15 * c.s + (W + 15 * c.s) * p;
+          const y = c.y - Math.abs(Math.sin(t * (c.big ? 6 : 11) + c.ph)) * c.s * (c.big ? 0.5 : 1.3);
+          ctx.drawImage(sprites[c.coat][Math.floor(t * (c.big ? 5 : 9) + c.ph) % 2], x, y, 15 * c.s, 9 * c.s);
+          if (c.talk && p > 0.3 && p < 0.65) bubble(x + 12 * c.s, y - 4, c.big ? 20 : 13);
+        }
+        if (!left) return done();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  /* ---------- 7. F12 主控台的招呼 ---------- */
+  // 打開開發者工具的人會看到用色塊畫的咪咪和提示
+  try {
+    const fur = getComputedStyle(document.documentElement).getPropertyValue("--cat").trim() || "#e59a4f";
+    const COL = { ".": "transparent", O: fur, d: "#7a4a22" };
+    let fmt = "";
+    const sty = [];
+    CAT[0].forEach((row) => {
+      row.replace(/(.)\1*/g, (m, ch) => { fmt += "%c" + "  ".repeat(m.length); sty.push("font:12px/1 monospace;background:" + COL[ch]); return m; });
+      fmt += "\n";
+    });
+    console.log(fmt, ...sty);
+    console.log("%c" + T.console[0] + "\n%c" + T.console.slice(1).join("\n"), "font:700 15px/1.8 sans-serif;color:" + fur, "font:13px/1.7 monospace;color:#8796aa");
+  } catch (e) { /* 主控台不能用就算了 */ }
 })();
