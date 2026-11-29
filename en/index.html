@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Andy · NCKU EE</title>
-<meta name="description" content="Andy, an Electrical Engineering student at National Cheng Kung University (NCKU) focused on backend development and systems operations. Projects include a self-hosted homelab, a personal morning-briefing service, a real-time multiplayer location game, and a coffee-logging PWA.">
+<meta name="description" content="Andy, an Electrical Engineering student at NCKU. This site collects the projects I have built: a home server, a morning briefing, a campus game of tag, a remote control panel and a coffee log app.">
 <meta property="og:title" content="Andy · NCKU EE">
-<meta property="og:description" content="Backend development and systems operations portfolio.">
+<meta property="og:description" content="Projects Andy has built.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a101a">
 <link rel="alternate" hreflang="zh-Hant" href="https://andywu1122.github.io/">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261129f">
+<link rel="stylesheet" href="../assets/style.css?v=20261129g">
 </head>
 <body data-root="">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,7 @@
 <nav class="nav" aria-label="Site navigation">
   <div class="wrap">
     <a class="nav-brand" href="#top">andy@ncku:~$</a>
-    <div class="nav-links"><a href="#about">~/about</a><a href="#projects">~/projects</a><a href="#timeline">~/timeline</a><a href="#skills">~/skills</a><a href="#contact">~/contact</a></div>
+    <div class="nav-links"><a href="#about">~/about</a><a href="#projects">~/projects</a><a href="#timeline">~/timeline</a><a href="#contact">~/contact</a></div>
     <a class="nav-lang" href="../index.html" hreflang="zh-Hant" lang="zh-Hant">中文</a>
     <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
   </div>
@@ -36,7 +36,7 @@
   <div class="wrap">
     <p class="prompt">andy@ncku:~$ <span id="typed">whoami</span></p>
     <h1 class="hero-name">Andy<span class="blk" aria-hidden="true"></span></h1>
-    <p class="hero-lead">Electrical Engineering student at NCKU, focused on backend development and systems operations. I build and run the services I use every day on a homelab I set up myself.</p>
+    <p class="hero-lead">Electrical Engineering student at NCKU. This site collects the projects I've built. Most of them run on a server I set up myself.</p>
     <ul class="chips"><li>NCKU EE</li><li>Backend</li><li>Linux</li><li>Homelab</li></ul>
     <div class="cta"><a class="pri" href="#projects">View projects ↓</a><button class="sec" type="button" data-open-term>› Open terminal</button></div>
     <p class="hint" id="hint">↖ Hover here to spike the CPU</p>
@@ -57,12 +57,12 @@
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat about.md</span><span class="t">About</span></h2>
       <div class="about">
         <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/about.md</span></div><div class="win-body">
-          <p class="big">I'm Andy, an Electrical Engineering student at National Cheng Kung University. I like to start from everyday needs and turn ideas into services people actually use: a daily morning briefing, a remote control panel, a campus location game, and a coffee-logging app. They all run on a homelab I built myself, and I set up and maintain everything from virtualization and containers to monitoring and offsite backups. I'm continuing to deepen my foundations in Linux, backend development, and networking.</p>
+          <p class="big">I like turning small everyday annoyances into tools: a briefing that reaches my phone every morning, a game of tag played on campus, an app for logging pour-over coffee. Most of them run on a server I built from an old laptop.</p>
         </div></div>
         <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/now.txt</span></div><div class="win-body">
           <ul class="now">
             <li><span>Learning</span>Linux administration, backend architecture, computer networking</li>
-            <li><span>Building</span>This portfolio site and new game modes for GPS Tag</li>
+            <li><span>Building</span>This site and new game modes for GPS Tag</li>
             <li><span>Exploring</span>Transcribing lecture recordings with Whisper</li>
           </ul>
         </div></div>
@@ -70,7 +70,7 @@
     </section>
 
     <section class="sec" id="projects">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls projects/</span><span class="t">Selected projects</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls projects/</span><span class="t">Projects</span></h2>
       <div class="grid">
 
         <article class="win proj wide"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/homelab</span></div><div class="win-body">
@@ -83,13 +83,13 @@
               <div class="unit"><i class="scr"></i><span class="nm">grafana + prometheus</span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-1.8s"></i><i class="a" style="animation-delay:-.5s"></i></span></div>
               <div class="unit"><i class="scr"></i><span class="nm">uptime-kuma</span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-.9s"></i><i class="a" style="animation-delay:-.2s"></i></span></div>
               <div class="unit"><i class="scr"></i><span class="nm">gps-tag<small>game</small></span><span></span><span class="vent"></span><span class="leds"><i class="g" style="animation-delay:-2.1s"></i><i class="a" style="animation-delay:-.6s"></i></span></div>
-              <div class="unit host"><i class="scr"></i><span class="nm">MSI GF75<small>Proxmox VE 9.2</small></span><span class="bays"><i></i><i></i><i></i></span><span class="seg">1.9W</span></div>
+              <div class="unit host"><i class="scr"></i><span class="nm">Old laptop<small>Proxmox VE 9.2</small></span><span class="bays"><i></i><i></i><i></i></span><span class="seg">1.9W</span></div>
             </div>
           </div>
           <div class="txt">
             <h3>Self-hosted Homelab<small>homelab/</small></h3>
-            <p class="one">A home server built on a retired laptop with Proxmox, hosting all of my personal services.</p>
-            <p class="desc">Virtualized with Proxmox: a VM runs Docker services for Git hosting, Prometheus + Grafana monitoring, Uptime Kuma, and a reverse proxy, while an LXC container provides DNS filtering. Backups run daily and are stored offsite with restic encryption, and a heartbeat every 5 minutes triggers alerts on failure.</p>
+            <p class="one">A home server built from an old laptop. Most of my other projects run here.</p>
+            <p class="desc">Proxmox runs a VM with Docker services for Git, monitoring and a reverse proxy, plus a container for DNS filtering. Backups run every day and are encrypted and copied to another device.</p>
             <dl class="stats"><div><dt>Services</dt><dd>10+</dd></div><div><dt>Backups</dt><dd>Daily 03:00</dd></div><div><dt>Idle CPU power</dt><dd>≈1.9 W</dd></div></dl>
             <ul class="tags"><li class="tag">Proxmox</li><li class="tag">Docker</li><li class="tag">Linux</li><li class="tag">systemd</li><li class="tag">restic</li><li class="tag">Tailscale</li></ul>
             <a class="go" href="projects/homelab.html">cd homelab →</a>
@@ -107,8 +107,8 @@
           </div>
           <div class="txt">
             <h3>Morning Briefing<small>task-dashboard/</small></h3>
-            <p class="one">A personal briefing pushed to my phone every morning at 6:30.</p>
-            <p class="desc">Python pulls together weather, Google Calendar, and Moodle assignments; Claude Haiku writes the summary, and assignments become Google Tasks automatically. It installs on the phone as a PWA with push notifications, a journal, and an interactive desk pet.</p>
+            <p class="one">A briefing sent to my phone every morning at 6:30.</p>
+            <p class="desc">It gathers weather, calendar and Moodle assignments, has Claude Haiku write a summary, and adds assignments to Google Tasks. It installs on the phone's home screen with push notifications, a journal and a desk pet.</p>
             <dl class="stats"><div><dt>Briefing</dt><dd>06:30</dd></div><div><dt>Evening mail</dt><dd>19:00</dd></div><div><dt>Sources</dt><dd>CWA · Google · Moodle</dd></div></dl>
             <ul class="tags"><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">PWA</li><li class="tag">Web Push</li><li class="tag">Google API</li><li class="tag">LLM</li></ul>
             <a class="go" href="projects/task-dashboard.html">cd task-dashboard →</a>
@@ -124,9 +124,9 @@
           </div>
           <div class="txt">
             <h3>GPS Tag<small>gps-tag/</small></h3>
-            <p class="one">A multiplayer mobile web game played on campus.</p>
-            <p class="desc">Phones report GPS every 3 seconds, the server syncs state in real time with Socket.IO, and Leaflet draws the map. The ghost only sees fuzzy radar areas, and everything a player can see is filtered on the server by role, leaving nothing to cheat with. No install needed: open the link to join.</p>
-            <dl class="stats"><div><dt>Sync</dt><dd>Real-time Socket.IO</dd></div><div><dt>Map</dt><dd>Leaflet + OSM</dd></div><div><dt>Deploy</dt><dd>Docker + nginx</dd></div></dl>
+            <p class="one">A game of tag played on campus with phones.</p>
+            <p class="desc">The ghost only sees fuzzy radar areas, and players have to complete tasks and reach an exit. It runs in the browser, so you join by opening a link.</p>
+            <dl class="stats"><div><dt>GPS updates</dt><dd>Every 3 s</dd></div><div><dt>Radar</dt><dd>Every 2 min</dd></div><div><dt>Install</dt><dd>Not needed</dd></div></dl>
             <ul class="tags"><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">Leaflet</li><li class="tag">Docker</li></ul>
             <a class="go" href="projects/gps-tag.html">cd gps-tag →</a>
           </div>
@@ -158,9 +158,9 @@
           </div>
           <div class="txt">
             <h3>Remote Control Panel<small>pc-control/</small></h3>
-            <p class="one">A control panel for managing my home computers from my phone.</p>
-            <p class="desc">Built with Flask: it shows device status in real time, wakes the desktop with Wake-on-LAN, and shuts down the laptop remotely (60-second countdown, cancellable). Shutdown commands are hard-coded, and the laptop's SSH key can only run shutdown and cancel.</p>
-            <dl class="stats"><div><dt>Status check</dt><dd>Every 30 s</dd></div><div><dt>Shutdown delay</dt><dd>60 s</dd></div><div><dt>Action log</dt><dd>Last 20</dd></div></dl>
+            <p class="one">A control panel for turning my home computers on and off from my phone.</p>
+            <p class="desc">It shows which devices are online, wakes the desktop with Wake-on-LAN and shuts the laptop down remotely (60-second countdown, cancellable). The laptop only accepts two commands: shutdown and cancel.</p>
+            <dl class="stats"><div><dt>Status check</dt><dd>Every 5 s</dd></div><div><dt>Shutdown delay</dt><dd>60 s</dd></div><div><dt>Action log</dt><dd>Last 20</dd></div></dl>
             <ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">Wake-on-LAN</li><li class="tag">SSH</li><li class="tag">PowerShell</li><li class="tag">FFmpeg</li></ul>
             <a class="go" href="projects/pc-control.html">cd pc-control →</a>
           </div>
@@ -199,54 +199,43 @@
           <div class="txt">
             <h3>Coffee Log<small>coffee-log/</small></h3>
             <p class="one">A mobile app for logging pour-over recipes and tasting notes.</p>
-            <p class="desc">It calculates brew ratios automatically and offers an SCA flavor wheel, bean inventory, statistics, and an origin map, plus sharing, likes, and comments with friends. Data stays on the device by default; the social backend runs on Supabase with every permission enforced in the database. The source code is public on GitHub.</p>
-            <dl class="stats"><div><dt>Version</dt><dd>1.26</dd></div><div><dt>Automated tests</dt><dd>35</dd></div><div><dt>Permission tests</dt><dd>15 files</dd></div></dl>
+            <p class="desc">It calculates brew ratios and has a flavor wheel, bean inventory, statistics and an origin map, plus sharing, likes and comments with friends. Data stays on the phone by default, and the source code is on GitHub.</p>
+            <dl class="stats"><div><dt>Version</dt><dd>1.26</dd></div><div><dt>Origin guide</dt><dd>32 countries</dd></div><div><dt>Offline</dt><dd>Supported</dd></div></dl>
             <ul class="tags"><li class="tag">JavaScript</li><li class="tag">PWA</li><li class="tag">IndexedDB</li><li class="tag">Supabase</li><li class="tag">PostgreSQL</li></ul>
             <a class="go" href="projects/coffee-log.html">cd coffee-log →</a>
           </div>
         </div></article>
 
       </div>
-      <p class="more">Other projects: stock-checkup (rule-based portfolio checks with email alerts) and price-tracker (e-commerce price tracking)</p>
+      <p class="more">Also: stock-checkup (checks my portfolio against my own rules and emails me when something comes up) and price-tracker (tracks online store prices)</p>
     </section>
 
     <section class="sec" id="timeline">
       <h2 class="sec-h"><span class="cmd"><b>$</b> git log --graph --oneline</span><span class="t">Timeline</span></h2>
       <div class="gl-legend" aria-hidden="true"><span><i style="background:var(--t-school)"></i>Education & hardware</span><span><i style="background:var(--t-sys)"></i>Systems & operations</span><span><i style="background:var(--t-app)"></i>Applications</span></div>
       <ol class="gl" reversed>
-          <li class="lane2 head"><span class="g"></span><time datetime="2026-11-29">2026-11-29</time><div class="body"><span class="msg">feat: personal-site<b>HEAD</b></span><h3>Launched this portfolio site</h3><p>Plain HTML, CSS, and JavaScript, deployed on GitHub Pages.</p></div></li>
-          <li class="lane1"><span class="g"></span><time datetime="2026-11-27">2026-11-27</time><div class="body"><span class="msg">feat(homelab): offsite backup</span><h3>Encrypted offsite backups go live</h3><p>Encrypted with restic and pushed to another device every day, with health checks.</p></div></li>
-          <li class="lane2"><span class="g"></span><time datetime="2026-11-24">2026-11-24</time><div class="body"><span class="msg">feat: gps-tag</span><h3>Started building GPS Tag</h3><p>31 commits and 140+ tests in 6 days, deployed on an isolated Docker network.</p><a href="projects/gps-tag.html">cd gps-tag →</a></div></li>
-          <li class="lane2"><span class="g"></span><time datetime="2026-11-23">2026-11-23</time><div class="body"><span class="msg">feat: stock-checkup</span><h3>Rule-based portfolio checker</h3><p>Python standard library only; it checks custom rules and sends email only when something new comes up.</p></div></li>
-          <li class="lane1"><span class="g"></span><time datetime="2026-11-17">2026-11-17</time><div class="body"><span class="msg">fix(homelab): storage incident</span><h3>Resolved a storage exhaustion incident</h3><p>Added thin pool usage to monitoring and set rules for managing snapshots.</p></div></li>
-          <li class="lane2"><span class="g"></span><time datetime="2026-11-16">2026-11-16</time><div class="body"><span class="msg">feat: task-dashboard</span><h3>Started the Morning Briefing</h3><p>57 commits in two weeks: push notifications, a journal, and multi-user sign-in.</p><a href="projects/task-dashboard.html">cd task-dashboard →</a></div></li>
-          <li class="lane2"><span class="g"></span><time datetime="2026-11-10">2026-11-10</time><div class="body"><span class="msg">feat(pc-control): laptop shutdown</span><h3>Added remote laptop shutdown to the control panel</h3><p>Implemented with a restricted SSH key and an allowlist script.</p><a href="projects/pc-control.html">cd pc-control →</a></div></li>
-          <li class="lane0"><span class="g"></span><time datetime="2026-11-05">2026-11-05</time><div class="body"><span class="msg">feat: temp-logger</span><h3>Arduino temperature and humidity logger</h3><p>Reads the sensor over serial, stores the data as CSV, and serves a web chart.</p></div></li>
-          <li class="lane1"><span class="g"></span><time datetime="2026-11-03">2026-11-03</time><div class="body"><span class="msg">chore: version control everything</span><h3>Put every config under git and started a dev log</h3><p>Every incident is recorded with its cause, investigation, and fix.</p></div></li>
-          <li class="lane2"><span class="g"></span><time datetime="2026-10-24">2026-10-24</time><div class="body"><span class="msg">feat: coffee-log</span><h3>Built the Coffee Log PWA</h3><p>102 commits in 18 days, from local logging all the way to Supabase social features.</p><a href="projects/coffee-log.html">cd coffee-log →</a></div></li>
-          <li class="lane1"><span class="g"></span><time datetime="2026-08">2026-08</time><div class="body"><span class="msg">feat(homelab): first services</span><h3>First containerized services go live</h3><p>Gitea, Prometheus + Grafana, Uptime Kuma, and a reverse proxy.</p></div></li>
-          <li class="lane1"><span class="g"></span><time datetime="2026-04">2026-04</time><div class="body"><span class="msg">init: homelab</span><h3>Set up Proxmox and Ubuntu Server on a retired laptop</h3><p>Where the homelab began.</p><a href="projects/homelab.html">cd homelab →</a></div></li>
-          <li class="lane0"><span class="g"></span><time datetime="2025-09">2025-09</time><div class="body"><span class="msg">init: ncku-ee</span><h3>Started Electrical Engineering at National Cheng Kung University</h3><p>Majoring in electrical engineering.</p></div></li>
+          <li class="lane2 head"><span class="g"></span><time datetime="2026-11-29">2026-11-29</time><div class="body"><span class="msg">feat: personal-site<b>HEAD</b></span><h3>Launched this site</h3><p>This site, hosted on GitHub Pages.</p></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-11-27">2026-11-27</time><div class="body"><span class="msg">feat(homelab): offsite backup</span><h3>Encrypted offsite backups</h3><p>Backups are encrypted and copied to another device every day.</p></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-11-24">2026-11-24</time><div class="body"><span class="msg">feat: gps-tag</span><h3>GPS Tag</h3><p>A browser game for phones, already tested on campus.</p><a href="projects/gps-tag.html">cd gps-tag →</a></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-11-23">2026-11-23</time><div class="body"><span class="msg">feat: stock-checkup</span><h3>Portfolio checker</h3><p>Checks my own rules and sends an email only when something new comes up.</p></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-11-17">2026-11-17</time><div class="body"><span class="msg">fix(homelab): storage incident</span><h3>Snapshots filled the disk</h3><p>Added a disk space warning, and snapshots are now deleted the same day.</p></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-11-16">2026-11-16</time><div class="body"><span class="msg">feat: task-dashboard</span><h3>Morning Briefing</h3><p>Weather, calendar and assignments, sent to my phone every morning.</p><a href="projects/task-dashboard.html">cd task-dashboard →</a></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-11-10">2026-11-10</time><div class="body"><span class="msg">feat(pc-control): laptop shutdown</span><h3>Remote laptop shutdown</h3><p>The control panel can shut the laptop down, and it can only shut down or cancel.</p><a href="projects/pc-control.html">cd pc-control →</a></div></li>
+          <li class="lane0"><span class="g"></span><time datetime="2026-11-05">2026-11-05</time><div class="body"><span class="msg">feat: temp-logger</span><h3>Arduino temperature and humidity logger</h3><p>Reads the sensor, saves the data as CSV and draws a web chart.</p></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-11-03">2026-11-03</time><div class="body"><span class="msg">chore: version control everything</span><h3>Every config in git, plus a dev log</h3><p>When something breaks, I write down the cause and the fix.</p></div></li>
+          <li class="lane2"><span class="g"></span><time datetime="2026-10-24">2026-10-24</time><div class="body"><span class="msg">feat: coffee-log</span><h3>Coffee Log app</h3><p>Grew from local logging to sharing with friends.</p><a href="projects/coffee-log.html">cd coffee-log →</a></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-08">2026-08</time><div class="body"><span class="msg">feat(homelab): first services</span><h3>First services</h3><p>Gitea, Prometheus + Grafana, Uptime Kuma and a reverse proxy.</p></div></li>
+          <li class="lane1"><span class="g"></span><time datetime="2026-04">2026-04</time><div class="body"><span class="msg">init: homelab</span><h3>Proxmox on an old laptop</h3><p>Where the homelab began.</p><a href="projects/homelab.html">cd homelab →</a></div></li>
+          <li class="lane0"><span class="g"></span><time datetime="2025-09">2025-09</time><div class="body"><span class="msg">init: ncku-ee</span><h3>Started EE at NCKU</h3></div></li>
       </ol>
     </section>
 
-    <section class="sec" id="skills">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat skills.txt</span><span class="t">Skills</span></h2>
-      <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/skills.txt</span></div><div class="win-body">
-        <div class="skills">
-          <div><h3>Backend</h3><ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">FastAPI</li><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">SQLite</li><li class="tag">PostgreSQL</li><li class="tag">Supabase</li></ul></div>
-          <div><h3>Systems & networking</h3><ul class="tags"><li class="tag">Linux</li><li class="tag">Docker</li><li class="tag">Proxmox</li><li class="tag">systemd</li><li class="tag">Nginx</li><li class="tag">Tailscale</li><li class="tag">DNS</li></ul></div>
-          <div><h3>Frontend</h3><ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li><li class="tag">PWA</li><li class="tag">IndexedDB</li><li class="tag">Service Worker</li><li class="tag">Leaflet</li></ul></div>
-          <div><h3>Hardware</h3><ul class="tags"><li class="tag">C</li><li class="tag">Arduino</li><li class="tag">OpenCV</li></ul></div>
-        </div>
-      </div></div>
-    </section>
 
     <section class="sec" id="contact">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat contact.txt</span><span class="t">Contact</span></h2>
       <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/contact.txt</span></div><div class="win-body">
         <div class="contact">
-          <p class="say">Open to internships, project collaborations, and technical conversations.</p>
+          <p class="say">Questions or ideas? Find me on GitHub.</p>
           <dl class="kv"><dt>GitHub</dt><dd><a href="https://github.com/AndyWu1122" rel="me">github.com/AndyWu1122</a></dd></dl>
         </div>
       </div></div>
@@ -261,10 +250,10 @@
       <button class="cat" id="cat" type="button" aria-label="Mimi the cat (click)"><canvas id="cat-cv" width="15" height="9"></canvas></button>
       <div class="bubble" id="bubble" hidden></div>
     </div>
-    <p>© 2026 Andy · Handcrafted with HTML, CSS, and JavaScript · Hosted on GitHub Pages</p>
+    <p>© 2026 Andy · GitHub Pages</p>
   </div>
 </footer>
 
-<script src="../assets/main.js?v=20261129f"></script>
+<script src="../assets/main.js?v=20261129g"></script>
 </body>
 </html>

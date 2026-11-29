@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GPS Tag · Andy</title>
-<meta name="description" content="A multiplayer mobile web game played on campus: GPS positioning, real-time Socket.IO sync, radar sweeps, and QR-code tagging, with server-side anti-cheat.">
+<meta name="description" content="A game of tag played on campus with phones: the ghost hunts by radar, and players complete tasks to escape.">
 <meta name="theme-color" content="#0a101a">
 <link rel="alternate" hreflang="zh-Hant" href="https://andywu1122.github.io/projects/gps-tag.html">
 <link rel="alternate" hreflang="en" href="https://andywu1122.github.io/en/projects/gps-tag.html">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=20261129f">
+<link rel="stylesheet" href="../../assets/style.css?v=20261129g">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +20,7 @@
 <nav class="nav" aria-label="Site navigation">
   <div class="wrap">
     <a class="nav-brand" href="../index.html">andy@ncku:~$</a>
-    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#skills">~/skills</a><a href="../index.html#contact">~/contact</a></div>
+    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#contact">~/contact</a></div>
     <a class="nav-lang" href="../../projects/gps-tag.html" hreflang="zh-Hant" lang="zh-Hant">中文</a>
     <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
   </div>
@@ -31,8 +31,8 @@
   <div class="wrap">
     <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / gps-tag</p>
     <h1>GPS Tag<small>$ cd ~/projects/gps-tag</small></h1>
-    <p class="one">A multiplayer mobile web game played on campus.</p>
-    <dl class="stats"><div><dt>GPS updates</dt><dd>Every 3 s</dd></div><div><dt>Radar</dt><dd>Every 2 min</dd></div><div><dt>Automated tests</dt><dd>140+</dd></div><div><dt>Status</dt><dd>In development</dd></div></dl>
+    <p class="one">A game of tag played on campus with phones.</p>
+    <dl class="stats"><div><dt>GPS updates</dt><dd>Every 3 s</dd></div><div><dt>Radar</dt><dd>Every 2 min</dd></div><div><dt>Status</dt><dd>In development</dd></div></dl>
     <ul class="tags"><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">Leaflet</li><li class="tag">PWA</li><li class="tag">Docker</li><li class="tag">nginx</li></ul>
   </div>
 </header>
@@ -41,15 +41,15 @@
   <div class="wrap">
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat background.md</span><span class="t">Background</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">Why I built it</span></h2>
       <div class="prose">
-        <p>I wanted a more strategic game of tag on campus: the ghost cannot see where players are and has to infer it from fuzzy areas revealed by periodic radar sweeps, while players hide, complete objectives, and head for an extraction point.</p>
-        <p>The game runs in the browser, so anyone can join by opening a link, with no app to install. To tag someone, the ghost scans the QR code on that player's screen, which guarantees the two actually met.</p>
+        <p>I wanted a more strategic game of tag to play with friends on campus: the ghost can't see where anyone is and has to guess from radar, while players hide and complete tasks.</p>
+        <p>It's a web page, so you join by opening a link. No app to install.</p>
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">Architecture</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">How it works</span></h2>
       <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
         <div class="arch">
           <div class="row">
@@ -72,54 +72,36 @@
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">Game mechanics</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls rules/</span><span class="t">How to play</span></h2>
       <ul class="feat">
-        <li><b>Radar</b><span>Every 2 minutes the ghost sees fuzzy areas for 10 seconds; more ghosts means longer intervals</span></li>
-        <li><b>Proximity alert</b><span>Players' phones vibrate and flash red when a ghost is within 50 m</span></li>
-        <li><b>QR-code tagging</b><span>The ghost scans a player's QR code, and the distance between them is verified</span></li>
-        <li><b>Shrinking zone</b><span>The play area shrinks over time, and anyone outside it is revealed</span></li>
-        <li><b>Objectives and extraction</b><span>The extraction point appears only after players complete objectives; extracting wins the game</span></li>
-        <li><b>Items, skills, and traitors</b><span>Decoys, mines, invisibility, and a traitor hidden among the players</span></li>
-        <li><b>Host mode</b><span>The host can sit out to oversee the field and pause the game</span></li>
-        <li><b>Post-game replay</b><span>Everyone's movement trails are revealed only after the game ends, for review</span></li>
+        <li><b>Radar</b><span>Every 2 minutes the ghost sees fuzzy areas for 10 seconds</span></li>
+        <li><b>Ghost nearby</b><span>Your phone vibrates when a ghost comes within 50 meters</span></li>
+        <li><b>Tagging</b><span>The ghost scans the QR code on a player's phone</span></li>
+        <li><b>Shrinking zone</b><span>The play area shrinks, and anyone outside it is revealed</span></li>
+        <li><b>Tasks and escape</b><span>The exit only appears after the tasks are done</span></li>
+        <li><b>Items and a traitor</b><span>Decoys, mines, invisibility, and a traitor hidden among the players</span></li>
+        <li><b>Replay</b><span>After the game you can watch everyone's routes</span></li>
       </ul>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat challenges.md</span><span class="t">Technical challenges</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat stuck.md</span><span class="t">Where I got stuck</span></h2>
       <div class="issues">
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #1</span></div><div class="win-body">
-          <h3>Preventing players from reading others' positions in DevTools</h3>
-          <dl>
-            <dt>Problem</dt><dd>In a web game, the code and network messages are fully visible to players. If the server sends someone else's coordinates, they can be read even if the screen never shows them.</dd>
-            <dt>Fix</dt><dd>All game state sent to clients is built by a single function and filtered by role: players never receive other players' coordinates, and the ghost only receives fuzzy radar areas and the positions of players outside the zone. Before adding any field, I decide who can see it and when.</dd>
-            <dt>Verification</dt><dd>Anti-cheat tests open real connections and inspect every message each player receives.</dd>
-          </dl>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
+          <h3>Keeping other players' positions hidden</h3>
+          <p>Players can see a web page's code and network traffic, so the server only sends each person what they're allowed to see. Players never receive anyone else's coordinates.</p>
         </div></article>
-
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #2</span></div><div class="win-body">
-          <h3>Fuzzy areas must not be averaged back into exact positions</h3>
-          <dl>
-            <dt>Problem</dt><dd>Radar shows offset areas. If the offset were re-randomized every second, a ghost could keep watching, average the centers, and recover the true position.</dd>
-            <dt>Fix</dt><dd>The offset is computed once at the moment of detection and then fixed. Areas carry no names and are shuffled, so they cannot be matched to the player list.</dd>
-          </dl>
-        </div></article>
-
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #3</span></div><div class="win-body">
-          <h3>Problems only field testing reveals</h3>
-          <dl>
-            <dt>Problem</dt><dd>During a campus playtest, everyone started in the same spot, so the “ghost nearby” alert kept going off; the host also had no way to end the game early.</dd>
-            <dt>Fix</dt><dd>Proximity alerts are now disabled during the hiding phase, and the ghost receives no positions at all during that time; the host interface gained an End button. Simulations can't catch problems like these, so field testing is essential.</dd>
-          </dl>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
+          <h3>Problems you only find by playing</h3>
+          <p>During a test game on campus everyone started in the same spot, so the ghost-nearby warning kept going off. Now there's no warning during the hiding phase.</p>
         </div></article>
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat retro.md</span><span class="t">Retrospective</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">Afterthoughts</span></h2>
       <div class="prose">
-        <p>Writing the game rules as pure functions (state and time in, results out), without touching network connections, lets more than 140 tests run in a few seconds.</p>
-        <p>In deployment, the game server's container sits on an isolated network with no access to other internal hosts. Even if it were compromised, the damage would stay inside the game.</p>
+        <p>Some problems only show up when you actually play a round on campus. Simulations don't catch them.</p>
       </div>
     </section>
 
@@ -137,10 +119,10 @@
       <button class="cat" id="cat" type="button" aria-label="Mimi the cat (click)"><canvas id="cat-cv" width="15" height="9"></canvas></button>
       <div class="bubble" id="bubble" hidden></div>
     </div>
-    <p>© 2026 Andy · Handcrafted with HTML, CSS, and JavaScript · Hosted on GitHub Pages</p>
+    <p>© 2026 Andy · GitHub Pages</p>
   </div>
 </footer>
 
-<script src="../../assets/main.js?v=20261129f"></script>
+<script src="../../assets/main.js?v=20261129g"></script>
 </body>
 </html>

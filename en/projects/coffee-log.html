@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Coffee Log · Andy</title>
-<meta name="description" content="A PWA for logging pour-over recipes and tasting notes: data stays on the device and works offline; social features run on Supabase with every permission enforced in the database.">
+<meta name="description" content="A phone app for logging pour-over recipes and tasting notes. It works offline and lets you share with friends.">
 <meta name="theme-color" content="#0a101a">
 <link rel="alternate" hreflang="zh-Hant" href="https://andywu1122.github.io/projects/coffee-log.html">
 <link rel="alternate" hreflang="en" href="https://andywu1122.github.io/en/projects/coffee-log.html">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=20261129f">
+<link rel="stylesheet" href="../../assets/style.css?v=20261129g">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +20,7 @@
 <nav class="nav" aria-label="Site navigation">
   <div class="wrap">
     <a class="nav-brand" href="../index.html">andy@ncku:~$</a>
-    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#skills">~/skills</a><a href="../index.html#contact">~/contact</a></div>
+    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#contact">~/contact</a></div>
     <a class="nav-lang" href="../../projects/coffee-log.html" hreflang="zh-Hant" lang="zh-Hant">中文</a>
     <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
   </div>
@@ -31,8 +31,8 @@
   <div class="wrap">
     <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / coffee-log</p>
     <h1>Coffee Log<small>$ cd ~/projects/coffee-log</small></h1>
-    <p class="one">A mobile app for logging pour-over recipes and tasting notes, with its source code on GitHub.</p>
-    <dl class="stats"><div><dt>Version</dt><dd>1.26</dd></div><div><dt>Automated tests</dt><dd>35</dd></div><div><dt>Database permission tests</dt><dd>15 files</dd></div><div><dt>Origin guide</dt><dd>32 countries · 84 regions</dd></div></dl>
+    <p class="one">A phone app for logging pour-over recipes and tasting notes. The source code is on GitHub.</p>
+    <dl class="stats"><div><dt>Version</dt><dd>1.26</dd></div><div><dt>Origin guide</dt><dd>32 countries · 84 regions</dd></div><div><dt>Offline</dt><dd>Supported</dd></div></dl>
     <ul class="tags"><li class="tag">JavaScript</li><li class="tag">ES Modules</li><li class="tag">PWA</li><li class="tag">IndexedDB</li><li class="tag">Service Worker</li><li class="tag">Supabase</li><li class="tag">PostgreSQL</li><li class="tag">Web Push</li></ul>
     <div class="cta"><a class="pri" href="https://andywu1122.github.io/coffee-log/">Open the app ↗</a><a class="sec" href="https://github.com/AndyWu1122/coffee-log">View source ↗</a></div>
   </div>
@@ -42,81 +42,61 @@
   <div class="wrap">
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat background.md</span><span class="t">Background</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">Why I built it</span></h2>
       <div class="prose">
-        <p>In pour-over coffee, a small change in dose, water temperature, or grind size changes the taste completely, and without notes there's no way to trace why a cup was good. So I built a logging app that can be used one-handed while brewing.</p>
-        <p>It is delivered as a PWA: open the link to use it, add it to the home screen, and use it offline, with data stored only on the device by default. Social features came later, letting users share logs with friends, like them, and comment.</p>
+        <p>A small change in dose, water temperature or grind makes a big difference in taste. Without notes there's no way back to a good cup, so I built a log app you can use one-handed while brewing.</p>
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">Architecture</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">How it works</span></h2>
       <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
         <div class="arch">
           <div class="node hot">PWA on the phone<small>Plain HTML, CSS, and JavaScript, with no frameworks or bundlers</small></div>
           <div class="arr">↓ Layered design: views → logic → data; views never touch the database directly</div>
           <div class="row">
             <div class="col"><div class="node">IndexedDB<small>Logs, beans, and photos stay on the device</small></div><div class="arr">A Service Worker caches every file for offline use</div></div>
-            <div class="col"><div class="node">Supabase (optional, Google sign-in)<small>Postgres + RLS, Storage, Edge Functions</small></div><div class="arr">Only logs shared with friends are uploaded</div></div>
+            <div class="col"><div class="node">Supabase (optional, Google sign-in)<small>Friends, sharing and comments</small></div><div class="arr">Only logs shared with friends are uploaded</div></div>
           </div>
           <div class="arr">↓ When friends post or comment</div>
-          <div class="node">Web Push notifications<small>VAPID signing and payload encryption implemented in-house</small></div>
+          <div class="node">Web Push notifications<small>Your phone gets a notification</small></div>
         </div>
       </div></div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">Key features</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">What it does</span></h2>
       <ul class="feat">
-        <li><b>Brew logs</b><span>Beans, dripper, grind, dose and water (ratio calculated automatically), temperature, time, and acidity, sweetness, bitterness, and body; reuse a recipe in one tap</span></li>
-        <li><b>SCA flavor wheel</b><span>A three-tier, zoomable flavor wheel for picking tasting notes</span></li>
-        <li><b>Bean inventory</b><span>Origin, process, roast level, and roast date (rest days calculated), with an estimate of cups remaining</span></li>
-        <li><b>Statistics</b><span>Rating trends, bean and gear comparisons, ratio and temperature distributions, and a brewing heatmap</span></li>
-        <li><b>Origin map</b><span>See the regions you've tasted on a world map, with altitude, process, and flavor notes for 32 countries and 84 regions</span></li>
-        <li><b>Latte art log</b><span>Self-scoring on contrast, foam, symmetry, and execution, based on the World Latte Art Championship's visual criteria</span></li>
-        <li><b>Share cards</b><span>Generates images sized for Instagram posts and stories</span></li>
-        <li><b>Coffee community</b><span>Friends, sharing, likes, comments and replies, push notifications, plus reporting and blocking</span></li>
+        <li><b>Brew log</b><span>Beans, dripper, grind, dose, water temperature and time, with the ratio calculated for you and one tap to brew again</span></li>
+        <li><b>Flavor wheel</b><span>Tap the flavors you taste</span></li>
+        <li><b>Beans</b><span>Origin, roast level and roast date, with days since roasting</span></li>
+        <li><b>Statistics</b><span>Rating trends and equipment comparisons</span></li>
+        <li><b>Origin map</b><span>See the regions you've tried on a world map, with guides to 32 countries</span></li>
+        <li><b>Latte art</b><span>Rate yourself on four criteria</span></li>
+        <li><b>Share images</b><span>Images sized for Instagram posts and stories</span></li>
+        <li><b>Coffee friends</b><span>Add friends, share logs, like and comment</span></li>
       </ul>
-      <p class="more">Deliberately left out: a timer. Pour-over scales already have one built in, and duplicating it would only make the interface more complex.</p>
+      <p class="more">No built-in timer: brewing scales already have one.</p>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat challenges.md</span><span class="t">Technical challenges</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat stuck.md</span><span class="t">Where I got stuck</span></h2>
       <div class="issues">
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #1</span></div><div class="win-body">
-          <h3>The frontend key is public, so anyone can bypass the app and call the API</h3>
-          <dl>
-            <dt>Problem</dt><dd>Supabase's frontend key (the anon key) always ships in the page. Limits enforced only in the app, such as text length or daily uploads, can be bypassed by calling the API directly.</dd>
-            <dt>Fix</dt><dd>Every limit is enforced in the database: Row Level Security is enabled on every table and storage bucket and denies everything by default; lengths, ranges, and daily quotas (such as 30 uploads and 100 comments) live in the database; functions that shouldn't be public sit in a non-exposed schema.</dd>
-            <dt>Verification</dt><dd>Every permission change must ship with a pgTAP test proving that user A reading or writing user B's data fails; there are 15 test files so far.</dd>
-          </dl>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
+          <h3>Location hidden in photos</h3>
+          <p>Phone photos often carry the place they were taken, so sharing one taken at home could reveal where you live. Photos are re-saved on the phone first, with all of that information removed.</p>
         </div></article>
-
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #2</span></div><div class="win-body">
-          <h3>Photos that reveal where they were taken</h3>
-          <dl>
-            <dt>Problem</dt><dd>Phone photos often carry GPS coordinates in their EXIF data. Sharing a photo of coffee brewed at home could reveal where you live.</dd>
-            <dt>Fix</dt><dd>Photos are re-encoded as JPEG on the device, keeping only a minimal header and stripping EXIF, XMP, and all other metadata; size and format are checked again before upload, and anything that doesn't match is reprocessed. Photos of bean bags are never uploaded at all.</dd>
-            <dt>Verification</dt><dd>Photo-processing tests run in headless Chrome and confirm that the output contains no metadata.</dd>
-          </dl>
-        </div></article>
-
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #3</span></div><div class="win-body">
-          <h3>User report: a backup exported inside LINE said “done,” but no file existed</h3>
-          <dl>
-            <dt>Problem</dt><dd>A user tapped “Export backup” in LINE's in-app browser. The screen reported success, but no file appeared on the phone, and because the app recorded the backup as done, the backup reminder stopped showing.</dd>
-            <dt>Cause</dt><dd>LINE's in-app browser ignores download links, and its storage is separate from Safari's.</dd>
-            <dt>Fix</dt><dd>In in-app browsers, the file is now handed off through the system share sheet, and the backup is recorded only after sharing completes; when sharing files isn't possible, the app clearly says “not backed up yet” and suggests Safari or Chrome. Every piece of feedback is written up with the situation, cause, possible fixes, and the final decision.</dd>
-          </dl>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
+          <h3>Exporting a backup inside LINE said it worked, but no file appeared</h3>
+          <p>LINE's built-in browser ignores downloads. Now the file goes out through the phone's share sheet, and the backup only counts once sharing succeeds.</p>
         </div></article>
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat retro.md</span><span class="t">Retrospective</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">Afterthoughts</span></h2>
       <div class="prose">
-        <p>When building for other people, privacy needs careful thought. For example, a blocked user must see exactly the same screen as someone who simply isn't a friend, so they can't tell they've been blocked.</p>
-        <p>Browsers have more limits than I expected: on iPhone, data for pages opened in Safari may be cleared after 7 days without a visit, while apps opened from the home screen are kept. So the app guides users to add it to the home screen, based on their device and browser.</p>
+        <p>When other people use what you build, privacy takes a lot of care. For example, someone who has been blocked should see exactly the same screen as someone who just isn't a friend.</p>
       </div>
     </section>
 
@@ -134,10 +114,10 @@
       <button class="cat" id="cat" type="button" aria-label="Mimi the cat (click)"><canvas id="cat-cv" width="15" height="9"></canvas></button>
       <div class="bubble" id="bubble" hidden></div>
     </div>
-    <p>© 2026 Andy · Handcrafted with HTML, CSS, and JavaScript · Hosted on GitHub Pages</p>
+    <p>© 2026 Andy · GitHub Pages</p>
   </div>
 </footer>
 
-<script src="../../assets/main.js?v=20261129f"></script>
+<script src="../../assets/main.js?v=20261129g"></script>
 </body>
 </html>

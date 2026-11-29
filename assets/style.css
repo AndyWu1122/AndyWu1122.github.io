@@ -131,10 +131,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .proj .one{font-weight:500}
 .proj .desc{color:var(--dim)}
 .more{font-size:.92rem;color:var(--dim)}
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-@media (max-width:860px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:460px){.skills{grid-template-columns:minmax(0,1fr)}}
-.skills h3{margin:0 0 10px;font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--ok);letter-spacing:.06em}
 .contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
 .contact .say{font-family:var(--display);font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.2;letter-spacing:-.02em}
 

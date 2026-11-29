@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>每日晨報 · Andy</title>
-<meta name="description" content="每天早上 6:30 推送到手機的個人晨報：整合天氣、行事曆與 Moodle 作業，以 FastAPI 與 PWA 實作，由 Claude Haiku 產生摘要。">
+<meta name="description" content="每天早上 6:30 送到手機的晨報：天氣、行事曆和 Moodle 作業，由 Claude Haiku 寫成摘要。">
 <meta name="theme-color" content="#0a101a">
 <link rel="alternate" hreflang="zh-Hant" href="https://andywu1122.github.io/projects/task-dashboard.html">
 <link rel="alternate" hreflang="en" href="https://andywu1122.github.io/en/projects/task-dashboard.html">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261129f">
+<link rel="stylesheet" href="../assets/style.css?v=20261129g">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">跳到內容</a>
@@ -20,7 +20,7 @@
 <nav class="nav" aria-label="頁面導覽">
   <div class="wrap">
     <a class="nav-brand" href="../index.html">andy@ncku:~$</a>
-    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#skills">~/skills</a><a href="../index.html#contact">~/contact</a></div>
+    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#contact">~/contact</a></div>
     <a class="nav-lang" href="../en/projects/task-dashboard.html" hreflang="en" lang="en">EN</a>
     <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
   </div>
@@ -31,8 +31,8 @@
   <div class="wrap">
     <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / task-dashboard</p>
     <h1>每日晨報<small>$ cd ~/projects/task-dashboard</small></h1>
-    <p class="one">每天早上 6:30 推送到手機的個人晨報。</p>
-    <dl class="stats"><div><dt>晨報</dt><dd>每日 06:30</dd></div><div><dt>晚間信件摘要</dt><dd>每日 19:00</dd></div><div><dt>自動化測試</dt><dd>200+ 個</dd></div></dl>
+    <p class="one">每天早上 6:30 送到手機的晨報。</p>
+    <dl class="stats"><div><dt>晨報</dt><dd>每日 06:30</dd></div><div><dt>晚間信件摘要</dt><dd>每日 19:00</dd></div><div><dt>資料來源</dt><dd>氣象署・Google・Moodle</dd></div></dl>
     <ul class="tags"><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">Jinja2</li><li class="tag">systemd</li><li class="tag">PWA</li><li class="tag">Web Push</li><li class="tag">Google API</li><li class="tag">LLM</li></ul>
   </div>
 </header>
@@ -41,15 +41,15 @@
   <div class="wrap">
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat background.md</span><span class="t">背景與動機</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
       <div class="prose">
-        <p>每天早上，我得分別打開天氣、行事曆、Moodle 與學校信箱，才能掌握當天的安排。我希望由伺服器在固定時間把這些資訊整理好，排成一份報紙式的版面送到手機。</p>
-        <p>這份晨報現在是我每天都會使用的工具，並支援多位使用者：每個人以自己的 Google 帳號登入，查看專屬的晨報。</p>
+        <p>以前每天早上要分別打開天氣、行事曆、Moodle 和信箱，才知道今天要做什麼。現在由伺服器每天早上整理好，送到手機。</p>
+        <p>也支援多個使用者，各自用 Google 帳號登入。</p>
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">架構</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">怎麼運作的</span></h2>
       <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
         <div class="arch">
           <div class="row">
@@ -71,56 +71,36 @@
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">主要功能</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">它會做什麼</span></h2>
       <ul class="feat">
-        <li><b>每日晨報</b><span>天氣、今明兩天的行程與課表、待注意事項與信件摘要</span></li>
-        <li><b>作業自動建立待辦</b><span>從 Moodle 與學校信件辨識作業，自動建立 Google Tasks，並避免重複</span></li>
-        <li><b>推播通知</b><span>只在考前 1 小時、或當晚仍有未完成作業時推送，每日上限 6 則</span></li>
-        <li><b>日記</b><span>每天一篇 Markdown，記錄心情與標籤，並提供 90 天心情趨勢圖</span></li>
-        <li><b>投資組合更新</b><span>上傳截圖後自動辨識成表格，經人工確認才寫入</span></li>
-        <li><b>互動桌寵</b><span>依天氣、考試與日記狀態切換台詞，不額外呼叫任何 API</span></li>
-        <li><b>系上開課查詢</b><span>整理系上歷年開設的課程與授課教師，支援搜尋</span></li>
-        <li><b>主機健康提醒</b><span>磁碟用量過高或排程沒有執行時，在晨報最上方提醒</span></li>
+        <li><b>每日晨報</b><span>天氣、今明兩天的行程和課表、要注意的事、信件摘要</span></li>
+        <li><b>作業待辦</b><span>從 Moodle 和學校信件找出作業，自動加進 Google Tasks</span></li>
+        <li><b>推播通知</b><span>考前 1 小時、或晚上還有作業沒完成時提醒</span></li>
+        <li><b>日記</b><span>每天一篇，記錄心情，有 90 天心情圖</span></li>
+        <li><b>投資組合</b><span>上傳截圖自動辨識成表格，確認後才存</span></li>
+        <li><b>桌寵</b><span>依天氣、考試和日記換台詞</span></li>
+        <li><b>系上開課查詢</b><span>系上歷年開過的課和老師</span></li>
       </ul>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat challenges.md</span><span class="t">技術挑戰</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat stuck.md</span><span class="t">卡關的地方</span></h2>
       <div class="issues">
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #1</span></div><div class="win-body">
-          <h3>推播全部失敗，測試卻全數通過</h3>
-          <dl>
-            <dt>問題</dt><dd>在設定頁送出測試推播，手機沒有收到任何通知。</dd>
-            <dt>原因</dt><dd>Web Push 的 VAPID <code>sub</code> 欄位需要一個聯絡網址，而我提供的網址含有 port，函式庫因此拒絕，在簽章前就失敗了。測試之所以通過，是因為整個送出函式都被換成了假物件，真正出錯的程式碼從未被執行。</dd>
-            <dt>解法</dt><dd>改用不含 port 的網址；並新增一個實際執行加密與簽章、只替換最後網路傳輸的測試，同時確認舊程式碼會讓這個測試失敗。</dd>
-          </dl>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
+          <h3>測試全過，推播卻送不出去</h3>
+          <p>測試把整個送出函式換成假的，真正會出錯的地方從來沒跑到。修好之後加了一個真的會跑加密和簽章的測試。</p>
         </div></article>
-
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #2</span></div><div class="win-body">
-          <h3>由規則、而不是模型，決定是否建立待辦</h3>
-          <dl>
-            <dt>問題</dt><dd>以語言模型讀取學校信件來辨識作業，但模型的判斷不一定每次一致，考試或自主練習可能被誤判為作業。</dd>
-            <dt>設計</dt><dd>模型擅長整理文字，但「要不要建立待辦」是商業規則，應該由程式決定。</dd>
-            <dt>解法</dt><dd>模型只回傳讀到的作業名稱與期限，再由 Python 依規則判斷：必須是學校寄出、期限在半年內、名稱不含「考」或「quiz」；並以紀錄檔避免同一封信重複建立。</dd>
-          </dl>
-        </div></article>
-
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #3</span></div><div class="win-body">
-          <h3>尊重學校系統，不撰寫爬蟲</h3>
-          <dl>
-            <dt>問題</dt><dd>想整理系上歷年開設的課程，但學校的查詢 API 帶有加密參數、token 與流量限制。</dd>
-            <dt>考量</dt><dd>強行爬取等於繞過校方的保護機制，也可能導致帳號被封鎖。</dd>
-            <dt>解法</dt><dd>改寫一段在瀏覽器 Console 執行的小工具，只擷取我正常查詢時頁面本來就會收到的回應，存成 JSON 後再匯入，不額外送出任何請求。</dd>
-          </dl>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
+          <h3>不爬學校的網站</h3>
+          <p>想整理系上歷年開課，但學校的查詢有加密參數和流量限制。最後改成把正常查詢時瀏覽器收到的資料存下來再匯入，不多送任何請求。</p>
         </div></article>
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat retro.md</span><span class="t">反思與收穫</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">做完的感想</span></h2>
       <div class="prose">
-        <p>假物件用得太多，測試就失去意義。現在撰寫測試時，我會先確認一件事：這段程式壞掉時，測試真的會失敗嗎？</p>
-        <p>多使用者系統最怕資料錯置。每個處理請求的地方都必須明確指定目前服務的是哪一位使用者，沒有指定就直接報錯，而不是去猜。</p>
+        <p>測試要確認「程式壞掉時它真的會失敗」，不然通過也沒有意義。</p>
       </div>
     </section>
 
@@ -138,10 +118,10 @@
       <button class="cat" id="cat" type="button" aria-label="咪咪（點一下）"><canvas id="cat-cv" width="15" height="9"></canvas></button>
       <div class="bubble" id="bubble" hidden></div>
     </div>
-    <p>© 2026 Andy · 以 HTML、CSS、JavaScript 手工打造 · 部署於 GitHub Pages</p>
+    <p>© 2026 Andy · GitHub Pages</p>
   </div>
 </footer>
 
-<script src="../assets/main.js?v=20261129f"></script>
+<script src="../assets/main.js?v=20261129g"></script>
 </body>
 </html>

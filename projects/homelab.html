@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>自架 Homelab · Andy</title>
-<meta name="description" content="以 Proxmox 虛擬化建置的家用伺服器：容器化服務、監控、DNS 過濾、每日備份與異地加密備份。">
+<meta name="description" content="用舊筆電和 Proxmox 架的家用伺服器：Docker 服務、監控、DNS 過濾和每日備份。">
 <meta name="theme-color" content="#0a101a">
 <link rel="alternate" hreflang="zh-Hant" href="https://andywu1122.github.io/projects/homelab.html">
 <link rel="alternate" hreflang="en" href="https://andywu1122.github.io/en/projects/homelab.html">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261129f">
+<link rel="stylesheet" href="../assets/style.css?v=20261129g">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">跳到內容</a>
@@ -20,7 +20,7 @@
 <nav class="nav" aria-label="頁面導覽">
   <div class="wrap">
     <a class="nav-brand" href="../index.html">andy@ncku:~$</a>
-    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#skills">~/skills</a><a href="../index.html#contact">~/contact</a></div>
+    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#contact">~/contact</a></div>
     <a class="nav-lang" href="../en/projects/homelab.html" hreflang="en" lang="en">EN</a>
     <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
   </div>
@@ -31,7 +31,7 @@
   <div class="wrap">
     <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / homelab</p>
     <h1>自架 Homelab<small>$ cd ~/projects/homelab</small></h1>
-    <p class="one">以退役筆電搭配 Proxmox 建置的家用伺服器，承載我所有的個人服務。</p>
+    <p class="one">用舊筆電架的家用伺服器，我的其他專案大多跑在這裡。</p>
     <dl class="stats"><div><dt>服務</dt><dd>10+ 個</dd></div><div><dt>備份</dt><dd>每日 03:00</dd></div><div><dt>健康檢查</dt><dd>每 5 分鐘</dd></div><div><dt>閒置 CPU 功耗</dt><dd>≈1.9 W</dd></div></dl>
     <ul class="tags"><li class="tag">Proxmox</li><li class="tag">Docker</li><li class="tag">Linux</li><li class="tag">systemd</li><li class="tag">Prometheus</li><li class="tag">Grafana</li><li class="tag">restic</li><li class="tag">Tailscale</li></ul>
   </div>
@@ -41,15 +41,15 @@
   <div class="wrap">
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat background.md</span><span class="t">背景與動機</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
       <div class="prose">
-        <p>起初只是想要一個能自行管理的 Git 伺服器，之後逐步擴充，成為監控、DNS 過濾、個人晨報與遊戲伺服器的共同平台。</p>
-        <p>硬體是一台退役的電競筆電，運算與儲存資源都相當有限。因此我把重心放在可觀測性與可復原性：監控、自動備份與異常通知，優先於新增功能。</p>
+        <p>一開始只是想要一個自己的 Git 伺服器，後來晨報、遊戲和監控也陸續搬上來。</p>
+        <p>硬體是一台舊筆電，資源不多，所以先把監控和備份做好，再加新功能。</p>
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">架構</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">怎麼運作的</span></h2>
       <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
         <div class="arch">
           <div class="node">手機、筆電<small>透過 Tailscale 加密連線</small></div>
@@ -70,56 +70,36 @@
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls services/</span><span class="t">服務組成</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls services/</span><span class="t">裡面有什麼</span></h2>
       <ul class="feat">
-        <li><b>Gitea</b><span>自架 Git 服務，管理所有專案的原始碼</span></li>
-        <li><b>Prometheus＋Grafana</b><span>蒐集 CPU、記憶體與磁碟指標，並以儀表板呈現</span></li>
-        <li><b>Uptime Kuma</b><span>持續監測各服務的可用性</span></li>
-        <li><b>Nginx Proxy Manager</b><span>反向代理，統一管理各服務的內部網域</span></li>
-        <li><b>AdGuard Home</b><span>DNS 過濾，阻擋廣告與追蹤</span></li>
-        <li><b>Homepage、Portainer</b><span>服務入口頁與容器管理介面</span></li>
-        <li><b>每日備份</b><span>systemd timer 每日 03:00 停止容器並封存資料，保留最近 3–4 份</span></li>
-        <li><b>異地備份</b><span>restic 加密後傳送至另一台裝置；對方的帳號只能寫入受限的目錄</span></li>
+        <li><b>Gitea</b><span>放所有專案的程式碼</span></li>
+        <li><b>Prometheus＋Grafana</b><span>CPU、記憶體、硬碟的圖表</span></li>
+        <li><b>Uptime Kuma</b><span>看各服務有沒有在線</span></li>
+        <li><b>Nginx Proxy Manager</b><span>用好記的網址連到各服務</span></li>
+        <li><b>AdGuard Home</b><span>擋廣告和追蹤</span></li>
+        <li><b>Homepage、Portainer</b><span>服務入口頁和容器管理</span></li>
+        <li><b>每日備份</b><span>每天 03:00 自動備份，加密後送到另一台裝置</span></li>
       </ul>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat challenges.md</span><span class="t">技術挑戰</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat stuck.md</span><span class="t">卡關的地方</span></h2>
       <div class="issues">
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #1</span></div><div class="win-body">
-          <h3>快照耗盡儲存空間，導致 VM 被暫停</h3>
-          <dl>
-            <dt>問題</dt><dd>某天所有服務同時中斷，Proxmox 顯示 VM 已被自動暫停。</dd>
-            <dt>原因</dt><dd>變更設定前建立的快照沒有即時刪除。快照與 VM 共用同一個 thin pool，空間耗盡後，Proxmox 為了保護資料而暫停 VM。</dd>
-            <dt>解法</dt><dd>清除過期快照，並將 thin pool 使用率納入 Prometheus 監控，超過 85% 即在晨報中提醒；同時建立「驗證完成當天即刪除快照」的作業規範。</dd>
-          </dl>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
+          <h3>快照把硬碟塞滿</h3>
+          <p>舊快照一直沒刪，硬碟滿了，虛擬機被暫停，所有服務跟著停擺。之後加了硬碟空間提醒，快照確認沒問題當天就刪。</p>
         </div></article>
-
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #2</span></div><div class="win-body">
-          <h3>DNS 切換到備援後，不會自動切回</h3>
-          <dl>
-            <dt>問題</dt><dd>DNS 服務短暫中斷後，伺服器本身無法解析內部網域，其他裝置則一切正常。</dd>
-            <dt>原因</dt><dd><code>systemd-resolved</code> 在主要 DNS 沒有回應時會改用備援的 1.1.1.1，但主要 DNS 恢復後並不會自動切回。</dd>
-            <dt>解法</dt><dd>整理手動切回的處理程序，並新增每 5 分鐘執行一次的 DNS 健康檢查：以三種方式驗證，任一失敗即寄信通知。</dd>
-          </dl>
-        </div></article>
-
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #3</span></div><div class="win-body">
-          <h3>異地備份到 Windows：寫入與讀取需要不同的工具</h3>
-          <dl>
-            <dt>問題</dt><dd>restic 透過 SFTP 備份到 Windows 裝置時，持續重試失敗。</dd>
-            <dt>原因</dt><dd>restic 內建的 SFTP 在寫入後會修改檔案權限，Windows 的 OpenSSH 不支援，回傳 <code>SSH_FX_BAD_MESSAGE</code>；改用 rclone 雖然能寫入，讀取檔案內容時卻會停滯。</dd>
-            <dt>解法</dt><dd>依用途分流：寫入使用 rclone，讀取與還原使用 restic 內建的 SFTP 並加上 <code>--no-lock</code>，再封裝成單一腳本，讓還原流程可以穩定重現。</dd>
-          </dl>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
+          <h3>備份到 Windows 卡了很久</h3>
+          <p>用 restic 備份到 Windows 一直失敗，換了工具又變成讀不出來。最後寫入和讀取各用一種工具，包成一個腳本。</p>
         </div></article>
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat retro.md</span><span class="t">反思與收穫</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">做完的感想</span></h2>
       <div class="prose">
-        <p>監控本身也需要被監控。例如提供給 Prometheus 的指標檔若是空白，並不會產生錯誤，問題可能長期無人察覺。設計每一項檢查時，我都會先想清楚它失效時會是什麼樣子。</p>
-        <p>每次事故我都會寫進開發日誌：起因、排查過程、修正方式，以及仍待驗證的項目。遇到類似問題時，通常幾分鐘內就能找到答案。</p>
+        <p>監控本身也會壞，而且壞掉時常常沒人發現。每次出狀況我都寫進開發日誌，下次遇到同樣的問題就快很多。</p>
       </div>
     </section>
 
@@ -137,10 +117,10 @@
       <button class="cat" id="cat" type="button" aria-label="咪咪（點一下）"><canvas id="cat-cv" width="15" height="9"></canvas></button>
       <div class="bubble" id="bubble" hidden></div>
     </div>
-    <p>© 2026 Andy · 以 HTML、CSS、JavaScript 手工打造 · 部署於 GitHub Pages</p>
+    <p>© 2026 Andy · GitHub Pages</p>
   </div>
 </footer>
 
-<script src="../assets/main.js?v=20261129f"></script>
+<script src="../assets/main.js?v=20261129g"></script>
 </body>
 </html>

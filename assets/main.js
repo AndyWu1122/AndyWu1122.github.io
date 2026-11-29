@@ -8,29 +8,26 @@
   // 頁面語言：<html lang="en"> 是英文版（/en/），其他都是中文
   const EN = /^en/i.test(document.documentElement.lang || "");
   const TIMELINE = [
-    ["2026-11-29", "個人作品集網站上線", "Launched this portfolio site"],
-    ["2026-11-27", "異地加密備份上線", "Encrypted offsite backups go live"],
-    ["2026-11-24", "開發校園實境鬼抓人", "Started building GPS Tag"],
-    ["2026-11-23", "投資組合規則檢查", "Rule-based portfolio checker"],
-    ["2026-11-17", "處理儲存空間耗盡事故", "Resolved a storage exhaustion incident"],
-    ["2026-11-16", "開始開發每日晨報", "Started the Morning Briefing"],
-    ["2026-11-10", "遠端控制台加入筆電遠端關機", "Added remote laptop shutdown to the control panel"],
-    ["2026-11-05", "Arduino 溫濕度紀錄器", "Arduino temperature and humidity logger"],
-    ["2026-11-03", "所有設定納入 git，開始撰寫開發日誌", "Put every config under git and started a dev log"],
-    ["2026-10-24", "開發咖啡紀錄 PWA", "Built the Coffee Log PWA"],
-    ["2026-08", "第一批容器化服務上線", "First containerized services go live"],
-    ["2026-04", "以退役筆電架設 Proxmox 與 Ubuntu Server", "Set up Proxmox and Ubuntu Server on a retired laptop"],
-    ["2025-09", "進入國立成功大學電機工程學系", "Started Electrical Engineering at National Cheng Kung University"]
+    ["2026-11-29", "個人網頁上線", "Launched this site"],
+    ["2026-11-27", "異地加密備份", "Encrypted offsite backups"],
+    ["2026-11-24", "校園鬼抓人", "GPS Tag"],
+    ["2026-11-23", "投資組合檢查", "Portfolio checker"],
+    ["2026-11-17", "硬碟被快照塞滿", "Snapshots filled the disk"],
+    ["2026-11-16", "每日晨報", "Morning Briefing"],
+    ["2026-11-10", "遠端關筆電", "Remote laptop shutdown"],
+    ["2026-11-05", "Arduino 溫濕度紀錄", "Arduino temperature and humidity logger"],
+    ["2026-11-03", "設定全部進 git，開始寫開發日誌", "Every config in git, plus a dev log"],
+    ["2026-10-24", "咖啡紀錄 App", "Coffee Log app"],
+    ["2026-08", "第一批服務上線", "First services"],
+    ["2026-04", "用舊筆電架起 Proxmox", "Proxmox on an old laptop"],
+    ["2025-09", "進入成大電機系", "Started EE at NCKU"]
   ].map(([d, zh, en]) => "* " + d + "  " + (EN ? en : zh));
   const T = EN ? {
     hint: "Tap the screen above to spike the CPU",
-    cat: ["Meow~ did you read today's briefing?", "This site is handcrafted in plain HTML", "Press ~ to open the terminal", "The server idles at just 1.9 W", "Please don't touch my keyboard", "I live in the morning briefing too"],
+    cat: ["Meow~ did you read today's briefing?", "Have you tried GPS Tag?", "Press ~ to open the terminal", "The server idles at just 1.9 W", "Please don't touch my keyboard", "I live in the morning briefing too"],
     projects: { "homelab": "Self-hosted Homelab", "task-dashboard": "Morning Briefing", "gps-tag": "GPS Tag", "pc-control": "Remote Control Panel", "coffee-log": "Coffee Log" },
     files: {
-      about: ["I'm Andy, an Electrical Engineering student at NCKU focused on backend development and systems operations.", "I turn everyday needs into services people actually use, and run them on a homelab I built myself."],
-      skills: ["Backend: Python (Flask, FastAPI), Node.js (Express, Socket.IO), SQLite, PostgreSQL, Supabase",
-               "Systems & networking: Linux, Docker, Proxmox, systemd, Nginx, Tailscale, DNS",
-               "Frontend: HTML, CSS, JavaScript, PWA, IndexedDB, Service Worker, Leaflet", "Hardware: C, Arduino, OpenCV"],
+      about: ["I'm Andy, an Electrical Engineering student at NCKU.", "I like turning small everyday annoyances into tools. Most of them run on a server I set up myself."],
       contact: ["GitHub  github.com/AndyWu1122"],
       timeline: TIMELINE
     },
@@ -38,22 +35,19 @@
     greet: "Welcome! Type help to see available commands.",
     opening: (p) => "Opening " + p + " …",
     help: ["Available commands:", "  whoami          who I am", "  ls [projects]   list files or projects",
-           "  cat <file>      about.md, skills.txt, contact.txt, timeline.log", "  open <project>  open a project page (cd works too)",
+           "  cat <file>      about.md, contact.txt, timeline.log", "  open <project>  open a project page (cd works too)",
            "  cd ~            back to the home page", "  clear           clear the screen", "  exit            close the terminal"],
-    whoami: "Andy — Electrical Engineering student at NCKU, focused on backend development and systems operations.",
+    whoami: "Andy — Electrical Engineering student at NCKU. This site collects the projects I've built.",
     catNeed: "cat: missing file name, e.g. cat about.md", catMissing: (f) => "cat: " + f + ": No such file",
     noProject: (a) => "Project not found: " + a + ". Try ls projects",
     sudo: "andy is not in the sudoers file. This incident will be reported.",
     notFound: (c) => c + ": command not found (type help to see available commands)"
   } : {
     hint: "點一下上面的畫面，CPU 會飆高",
-    cat: ["喵～今天的晨報看了嗎？", "這個網站是純 HTML 手刻的喔", "按 ~ 可以打開終端機", "主人的伺服器閒置只吃 1.9 W", "不要摸我的鍵盤", "我也住在晨報裡"],
+    cat: ["喵～今天的晨報看了嗎？", "要不要玩鬼抓人？", "按 ~ 可以打開終端機", "主人的伺服器閒置只吃 1.9 W", "不要摸我的鍵盤", "我也住在晨報裡"],
     projects: { "homelab": "自架 Homelab", "task-dashboard": "每日晨報", "gps-tag": "GPS 鬼抓人", "pc-control": "遠端控制台", "coffee-log": "咖啡紀錄" },
     files: {
-      about: ["我是 Andy，成大電機系學生，專注於後端開發與系統維運。", "我習慣把日常需求做成真正會被使用的服務，並部署在自己建置的 Homelab 上。"],
-      skills: ["後端：Python（Flask、FastAPI）、Node.js（Express、Socket.IO）、SQLite、PostgreSQL、Supabase",
-               "系統與網路：Linux、Docker、Proxmox、systemd、Nginx、Tailscale、DNS",
-               "前端：HTML、CSS、JavaScript、PWA、IndexedDB、Service Worker、Leaflet", "硬體：C、Arduino、OpenCV"],
+      about: ["我是 Andy，成大電機學生。", "我喜歡把生活裡的小麻煩做成工具，大部分跑在自己架的伺服器上。"],
       contact: ["GitHub  github.com/AndyWu1122"],
       timeline: TIMELINE
     },
@@ -61,9 +55,9 @@
     greet: "歡迎！打 help 看可以用的指令。",
     opening: (p) => "正在打開 " + p + " …",
     help: ["可以用的指令：", "  whoami          我是誰", "  ls [projects]   列出檔案或專案",
-           "  cat <檔名>      about.md、skills.txt、contact.txt、timeline.log", "  open <專案>     打開專案頁（也可以用 cd）",
+           "  cat <檔名>      about.md、contact.txt、timeline.log", "  open <專案>     打開專案頁（也可以用 cd）",
            "  cd ~            回首頁", "  clear           清畫面", "  exit            關掉終端機"],
-    whoami: "Andy — 成大電機系學生，專注於後端開發與系統維運。",
+    whoami: "Andy — 成大電機學生，這裡記錄我做過的專案。",
     catNeed: "cat: 要給檔名，例如 cat about.md", catMissing: (f) => "cat: " + f + ": 沒有這個檔案",
     noProject: (a) => "找不到專案 " + a + "，打 ls projects 看有哪些",
     sudo: "andy 不在 sudoers 名單裡，這件事會被回報。",
@@ -239,7 +233,7 @@
     help: () => T.help,
     whoami: () => [T.whoami],
     ls: (a) => a[0] && projName(a[0] + "/") === "" ? [Object.keys(PROJECTS).map((p) => p + "/").join("  ")]
-                                               : ["about.md  contact.txt  skills.txt  timeline.log  projects/"],
+                                               : ["about.md  contact.txt  timeline.log  projects/"],
     cat: (a) => {
       if (!a[0]) return [T.catNeed];
       const f = a[0].replace(/\.(md|txt|log)$/, "");

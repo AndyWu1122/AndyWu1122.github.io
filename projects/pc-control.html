@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>遠端控制台 · Andy</title>
-<meta name="description" content="從手機遠端管理家中電腦的控制台：Flask 網頁、Wake-on-LAN、權限受限的 SSH 遠端關機，以及裝置在線狀態。">
+<meta name="description" content="用手機遠端開關家裡電腦的控制台：Wake-on-LAN 叫醒桌機、遠端關筆電、看裝置在不在線。">
 <meta name="theme-color" content="#0a101a">
 <link rel="alternate" hreflang="zh-Hant" href="https://andywu1122.github.io/projects/pc-control.html">
 <link rel="alternate" hreflang="en" href="https://andywu1122.github.io/en/projects/pc-control.html">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261129f">
+<link rel="stylesheet" href="../assets/style.css?v=20261129g">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">跳到內容</a>
@@ -20,7 +20,7 @@
 <nav class="nav" aria-label="頁面導覽">
   <div class="wrap">
     <a class="nav-brand" href="../index.html">andy@ncku:~$</a>
-    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#skills">~/skills</a><a href="../index.html#contact">~/contact</a></div>
+    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#contact">~/contact</a></div>
     <a class="nav-lang" href="../en/projects/pc-control.html" hreflang="en" lang="en">EN</a>
     <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
   </div>
@@ -31,8 +31,8 @@
   <div class="wrap">
     <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / pc-control</p>
     <h1>遠端控制台<small>$ cd ~/projects/pc-control</small></h1>
-    <p class="one">從手機遠端管理家中電腦的控制台。</p>
-    <dl class="stats"><div><dt>在線檢查</dt><dd>每 30 秒</dd></div><div><dt>關機倒數</dt><dd>60 秒，可取消</dd></div><div><dt>操作紀錄</dt><dd>最近 20 筆</dd></div></dl>
+    <p class="one">用手機遠端開關家裡電腦的控制台。</p>
+    <dl class="stats"><div><dt>在線檢查</dt><dd>每 5 秒</dd></div><div><dt>關機倒數</dt><dd>60 秒，可取消</dd></div><div><dt>操作紀錄</dt><dd>最近 20 筆</dd></div></dl>
     <ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">Wake-on-LAN</li><li class="tag">SSH</li><li class="tag">PowerShell</li><li class="tag">FFmpeg</li><li class="tag">systemd</li><li class="tag">Tailscale</li></ul>
   </div>
 </header>
@@ -41,15 +41,14 @@
   <div class="wrap">
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat background.md</span><span class="t">背景與動機</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
       <div class="prose">
-        <p>人不在家時，我偶爾需要喚醒家中的桌機，或關掉忘記關機的筆電。我希望能直接用手機完成這些操作。</p>
-        <p>之後它也整合了裝置在線狀態與伺服器資源監控，成為家中設備的統一控制台。</p>
+        <p>人不在家時，偶爾想叫醒桌機，或關掉忘記關的筆電，所以做了一個手機就能用的控制台。</p>
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">架構</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">怎麼運作的</span></h2>
       <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
         <div class="arch">
           <div class="node">手機<small>透過 Tailscale 加密連線</small></div>
@@ -64,54 +63,35 @@
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">主要功能</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">它會做什麼</span></h2>
       <ul class="feat">
-        <li><b>裝置在線狀態</b><span>每 30 秒檢查一次，每台裝置一張狀態卡片</span></li>
-        <li><b>Wake-on-LAN</b><span>送出 magic packet 喚醒桌機</span></li>
-        <li><b>遠端關機</b><span>筆電倒數 60 秒後才關機，期間可以取消</span></li>
-        <li><b>操作紀錄</b><span>記錄時間、來源、動作與結果，網頁上顯示最近 20 筆</span></li>
-        <li><b>伺服器資源</b><span>CPU、記憶體、磁碟使用率與運行時間</span></li>
-        <li><b>影像串流</b><span>以 FFmpeg 讀取 USB 攝影機，轉成網頁可播放的串流</span></li>
+        <li><b>在線狀態</b><span>每 5 秒更新，每台裝置一張卡片</span></li>
+        <li><b>叫醒桌機</b><span>用 Wake-on-LAN</span></li>
+        <li><b>遠端關筆電</b><span>倒數 60 秒，可以取消</span></li>
+        <li><b>操作紀錄</b><span>顯示最近 20 筆</span></li>
+        <li><b>伺服器狀態</b><span>CPU、記憶體、硬碟和開機時間</span></li>
+        <li><b>攝影機畫面</b><span>用 FFmpeg 轉成網頁可以看的串流</span></li>
       </ul>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat challenges.md</span><span class="t">技術挑戰</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat stuck.md</span><span class="t">卡關的地方</span></h2>
       <div class="issues">
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #1</span></div><div class="win-body">
-          <h3>讓「遠端關機」不會變成「遠端控制」</h3>
-          <dl>
-            <dt>問題</dt><dd>伺服器要能關閉筆電，就必須能登入筆電。一旦金鑰外洩、或網頁被注入參數，等同交出整台電腦的控制權。</dd>
-            <dt>解法</dt><dd>設下三層限制：網頁只會送出程式中寫死的兩個指令（<code>shutdown /s /t 60</code>、<code>shutdown /a</code>），以固定參數執行、不經過 shell；筆電端把這把 SSH 金鑰綁定在 PowerShell 白名單腳本上，無法開啟 shell 或轉送 port，且只接受來自伺服器的連線；所有操作請求都會檢查來源，阻擋跨站請求。</dd>
-            <dt>結果</dt><dd>即使金鑰外洩，最多也只能讓筆電關機。</dd>
-          </dl>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
+          <h3>遠端關機，不能變成遠端控制</h3>
+          <p>伺服器要能登入筆電才能關機，所以把權限縮到最小：那把金鑰只能送「關機」和「取消」兩個指令，就算外洩也只能讓筆電關機。</p>
         </div></article>
-
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #2</span></div><div class="win-body">
-          <h3>桌機已經開機，狀態卻顯示離線</h3>
-          <dl>
-            <dt>問題</dt><dd>用 Wake-on-LAN 喚醒桌機之後，網頁仍然顯示 Offline。</dd>
-            <dt>原因</dt><dd>兩個因素疊加：路由器透過 DHCP 更換了桌機的內網 IP；而 Windows 預設也不回應 ping。</dd>
-            <dt>解法</dt><dd>改為透過 Tailscale 直接連線桌機上關機服務的 port，以此判斷是否在線；Tailscale 的位址不受 DHCP 影響。</dd>
-          </dl>
-        </div></article>
-
-        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>challenge #3</span></div><div class="win-body">
-          <h3>喚醒失敗：是設定問題，還是硬體故障？</h3>
-          <dl>
-            <dt>問題</dt><dd>Wake-on-LAN 某天完全沒有反應；實際按下電源後，風扇與燈號正常，螢幕卻沒有畫面。</dd>
-            <dt>排查</dt><dd>比對控制台的操作紀錄與 Tailscale 的連線紀錄：最後一次喚醒是成功的，開機約 10 分鐘後裝置就離線了，而這段期間控制台沒有送出任何關機指令。</dd>
-            <dt>結論</dt><dd>排除伺服器與網路設定的問題，判斷是桌機卡在開機自檢（POST）的硬體故障。控制台在裝置離線時仍能正常回應，不需要修改。</dd>
-          </dl>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
+          <h3>桌機叫不醒</h3>
+          <p>Wake-on-LAN 突然沒反應，按電源也沒畫面。對照操作紀錄和連線紀錄，確定不是程式的問題，是桌機硬體壞了。</p>
         </div></article>
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> cat retro.md</span><span class="t">反思與收穫</span></h2>
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">做完的感想</span></h2>
       <div class="prose">
-        <p>與 Windows 整合有許多細節：第一次 SSH 連線時，PowerShell 冷啟動就要超過 20 秒，逾時必須設得更長；中文版 <code>shutdown.exe</code> 的輸出是 Big5 編碼，要用 cp950 解碼才不會變成亂碼。</p>
-        <p>完整的操作紀錄是排查問題的基礎。如果沒有紀錄，桌機故障那次就只能憑猜測。</p>
+        <p>有完整的操作紀錄，出問題時才不用靠猜。</p>
       </div>
     </section>
 
@@ -129,10 +109,10 @@
       <button class="cat" id="cat" type="button" aria-label="咪咪（點一下）"><canvas id="cat-cv" width="15" height="9"></canvas></button>
       <div class="bubble" id="bubble" hidden></div>
     </div>
-    <p>© 2026 Andy · 以 HTML、CSS、JavaScript 手工打造 · 部署於 GitHub Pages</p>
+    <p>© 2026 Andy · GitHub Pages</p>
   </div>
 </footer>
 
-<script src="../assets/main.js?v=20261129f"></script>
+<script src="../assets/main.js?v=20261129g"></script>
 </body>
 </html>
