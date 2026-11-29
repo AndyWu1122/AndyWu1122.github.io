@@ -606,7 +606,7 @@
           if (p < 0 || p > 1) continue;
           const x = -15 * c.s + (W + 15 * c.s) * p;
           const y = c.y - Math.abs(Math.sin(t * (c.big ? 6 : 11) + c.ph)) * c.s * (c.big ? 0.5 : 1.3);
-          ctx.drawImage(sprites[c.coat][Math.floor(t * (c.big ? 5 : 9) + c.ph) % 2], x, y, 15 * c.s, 9 * c.s);
+          ctx.drawImage(sprites[c.coat][Math.floor(t * (c.big ? 5 : 9) + c.ph) & 1], x, y, 15 * c.s, 9 * c.s);
           if (c.talk && p > 0.3 && p < 0.65) bubble(ctx, pal, M.say, x + 12 * c.s, y - 4, c.big ? 20 : 13);
         }
         if (!left) return done();
@@ -758,7 +758,7 @@
     quit.addEventListener("click", () => { if (!result) result = "quit"; });
     function draw() {
       ctx.clearRect(0, 0, W, H);
-      const img = spr[result === "caught" ? 0 : Math.floor(cat.ft) % 2];
+      const img = spr[result === "caught" ? 0 : Math.floor(cat.ft) & 1];   // & 1：就算是負數也只會是 0 或 1
       if (cat.dir < 0) { ctx.save(); ctx.translate(cat.x + cw, cat.y); ctx.scale(-1, 1); ctx.drawImage(img, 0, 0, cw, ch); ctx.restore(); }
       else ctx.drawImage(img, cat.x, cat.y, cw, ch);
       if (result === "caught") bubble(ctx, pal, G.meow, cat.dir > 0 ? cat.x + 11 * s : cat.x - 10, cat.y - 4, 15);
@@ -767,7 +767,8 @@
       function frame(now) {
         if (run.off || result === "quit") return done();
         if (result === "caught") { draw(); return now - caughtAt > 1600 ? done() : requestAnimationFrame(frame); }
-        const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000);
+        // 瀏覽器給的 now 可能比 t0 早一點點（第一格），時間差不能是負的
+        const t = Math.max(0, (now - t0) / 1000), dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
         last = now;
         if (t > LIMIT) { run.done = G.away; return done(); }
         msg.textContent = G.hud(Math.ceil(LIMIT - t));
