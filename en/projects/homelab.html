@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=20261129g">
+<link rel="stylesheet" href="../../assets/style.css?v=20261129h">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,8 +43,8 @@
     <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">Why I built it</span></h2>
       <div class="prose">
-        <p>It started as a place for my own Git server. Later the morning briefing, the game and the monitoring moved in too.</p>
-        <p>The hardware is an old laptop with limited resources, so monitoring and backups came before new features.</p>
+        <p>It started as my own Git server, a single place for all the code I'd written. Later the morning briefing, GPS Tag, monitoring and an ad-blocking DNS moved in too, and it became the shared home for all my projects.</p>
+        <p>The hardware is a retired laptop with limited resources, so I focused first on knowing when something breaks and being able to recover: monitoring, backups and alerts. New features came after that.</p>
       </div>
     </section>
 
@@ -67,18 +67,33 @@
           </div>
         </div>
       </div></div>
+      <div class="prose">
+        <p>Proxmox splits one laptop into several virtual computers: an Ubuntu VM runs most services in Docker, and a separate small container handles DNS filtering, so they don't affect each other.</p>
+        <p>Every service's config lives in git, so a bad change can be rolled back. When I'm out, I connect home over an encrypted Tailscale link.</p>
+      </div>
     </section>
 
     <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> ls services/</span><span class="t">What runs on it</span></h2>
       <ul class="feat">
-        <li><b>Gitea</b><span>Holds the code for all my projects</span></li>
-        <li><b>Prometheus + Grafana</b><span>Charts for CPU, memory and disk</span></li>
-        <li><b>Uptime Kuma</b><span>Checks whether each service is up</span></li>
-        <li><b>Nginx Proxy Manager</b><span>Easy-to-remember addresses for each service</span></li>
-        <li><b>AdGuard Home</b><span>Blocks ads and trackers</span></li>
-        <li><b>Homepage, Portainer</b><span>A start page and container management</span></li>
-        <li><b>Daily backups</b><span>Run at 03:00 every day, encrypted and copied to another device</span></li>
+        <li><b>Gitea</b><span>Self-hosted Git; the code for every project and the server's own configs live here</span></li>
+        <li><b>Prometheus + Grafana</b><span>Collects CPU, memory and disk numbers every 15 seconds and charts them</span></li>
+        <li><b>Uptime Kuma</b><span>Keeps checking whether each service is up</span></li>
+        <li><b>Nginx Proxy Manager</b><span>A reverse proxy that gives each service an easy-to-remember address</span></li>
+        <li><b>AdGuard Home</b><span>DNS filtering that blocks ads and tracking sites</span></li>
+        <li><b>Homepage</b><span>A start page for every service, showing each one's status</span></li>
+        <li><b>Portainer</b><span>Manage Docker containers from a web page</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> systemctl list-timers</span><span class="t">What runs on its own</span></h2>
+      <ul class="feat one-col">
+        <li><b>Every 5 min</b><span>Sends a heartbeat to an outside monitoring service and checks that DNS works; if heartbeats stop or a check fails, I get an email</span></li>
+        <li><b>Every 10 min</b><span>The Proxmox host reports how much storage is in use</span></li>
+        <li><b>Daily 03:00</b><span>Pauses the containers and archives every service's data and config, keeping the last 3–4 copies</span></li>
+        <li><b>Daily 06:20</b><span>Checks disk space; above 85% it shows up at the top of my morning briefing</span></li>
+        <li><b>Every hour</b><span>If today's offsite backup hasn't succeeded yet, encrypts the latest backup and sends it to another device</span></li>
       </ul>
     </section>
 
@@ -87,19 +102,33 @@
       <div class="issues">
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
           <h3>Snapshots filled the disk</h3>
-          <p>Old snapshots were never deleted. The disk filled up, the VM was paused and every service went down with it. Now I get a warning before the disk fills, and snapshots are deleted the same day once everything checks out.</p>
+          <p>One day every service went down at once, and Proxmox showed the VM had been paused automatically. I'd been taking snapshots before changing settings and never deleting them. Snapshots share space with the VM and keep holding on to old data, so they slowly used it all up. After clearing them, I added that space to monitoring with a warning in my morning briefing above 85%, and I now delete snapshots the same day once everything checks out.</p>
         </div></article>
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
-          <h3>Backing up to Windows took a while</h3>
-          <p>restic kept failing when backing up to Windows, and the tool I switched to could write but not read. In the end I used one tool for writing and another for reading, wrapped in a single script.</p>
+          <h3>The monitoring was broken and nobody noticed</h3>
+          <p>Later I found that the scheduled script reporting storage usage had been writing empty files all along. When it ran on a schedule it couldn't find a system command, so its output was empty, yet it still overwrote the old data. The monitoring didn't treat an empty file as an error, so everything looked fine. After fixing it I added a rule: never overwrite with an empty result.</p>
+        </div></article>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #3</span></div><div class="win-body">
+          <h3>Backing up to Windows needed two different tools</h3>
+          <p>Offsite backups are encrypted and sent to a Windows computer. restic's built-in transfer tries to change file permissions while writing, which the Windows side doesn't support, so it kept retrying and failing. rclone could write but got stuck reading the data back. In the end rclone handles writing and restic's own method handles reading and restoring, wrapped in one script so a restore is just following the steps.</p>
         </div></article>
       </div>
     </section>
 
     <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat next.md</span><span class="t">What's next</span></h2>
+      <ul class="feat">
+        <li><b>System updates</b><span>Proxmox and Ubuntu package upgrades, and booting the new kernel</span></li>
+        <li><b>Log limits</b><span>Put a size limit on Docker container logs so they stop growing forever</span></li>
+        <li><b>Speech to text</b><span>Try transcribing lecture recordings with Whisper on the server</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">Afterthoughts</span></h2>
       <div class="prose">
-        <p>Monitoring can break too, and often nobody notices. I write every incident into a dev log, so the next time the same problem shows up it goes much faster.</p>
+        <p>Monitoring can break too, and often nobody notices when it does. Now whenever I add a check, I first ask what it would look like if the check itself broke.</p>
+        <p>Every incident goes into a dev log: what happened, how I investigated, how I fixed it and what's still unconfirmed. When something similar comes up, the answer is usually a quick search away.</p>
       </div>
     </section>
 
@@ -121,6 +150,6 @@
   </div>
 </footer>
 
-<script src="../../assets/main.js?v=20261129g"></script>
+<script src="../../assets/main.js?v=20261129h"></script>
 </body>
 </html>

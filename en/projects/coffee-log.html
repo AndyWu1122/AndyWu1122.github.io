@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=20261129g">
+<link rel="stylesheet" href="../../assets/style.css?v=20261129h">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,8 +44,45 @@
     <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">Why I built it</span></h2>
       <div class="prose">
-        <p>A small change in dose, water temperature or grind makes a big difference in taste. Without notes there's no way back to a good cup, so I built a log app you can use one-handed while brewing.</p>
+        <p>With pour-over coffee, a small change in dose, water temperature or grind makes a big difference in the cup. Without notes, there's no way to figure out why the last good cup was good.</p>
+        <p>So I built a log app you can use one-handed while brewing. It opens from a link, can be added to the home screen, works offline and keeps data on your own phone by default. Later I added social features so friends can share what they brew.</p>
       </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat brew.md</span><span class="t">Logging a cup</span></h2>
+      <ol class="steps">
+        <li><b>Pick the beans</b><span>Choose from your bean list; origin, roast level and days since roasting come along</span></li>
+        <li><b>Enter the recipe</b><span>Dripper, grinder and setting, dose, water, temperature and total time; the ratio is calculated for you</span></li>
+        <li><b>Rate it</b><span>An overall score plus acidity, sweetness, bitterness and body, flavors tapped on the wheel, notes and a photo</span></li>
+        <li><b>Next cup</b><span>"Brew again" copies this recipe so you only change what you want to adjust</span></li>
+      </ol>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">Features</span></h2>
+      <ul class="feat">
+        <li><b>Brew log</b><span>Pour-over and siphon: recipe, ratings, notes and photos</span></li>
+        <li><b>SCA flavor wheel</b><span>A three-ring flavor wheel you can zoom into</span></li>
+        <li><b>Beans</b><span>Origin, process, roast level and roast date; how much is left and roughly how many cups</span></li>
+        <li><b>Statistics</b><span>Rating trends, bean and equipment comparisons, ratio and temperature distributions, a brewing heat map</span></li>
+        <li><b>Origin map</b><span>"My footprints" shows the regions you've tried; "Explore origins" covers 32 countries and 84 regions with altitude, processing and typical flavors, plus a wish list</span></li>
+        <li><b>Latte art</b><span>Record the pattern, milk and cup, and rate yourself on four criteria based on the World Latte Art Championship's visual scoring</span></li>
+        <li><b>Share cards</b><span>Images sized for Instagram posts and stories</span></li>
+        <li><b>Backup</b><span>Export everything, photos included, as one file, then import by merging or replacing</span></li>
+        <li><b>Coffee friends</b><span>Sign in with Google to add friends, share logs, like, comment and reply; friends' new posts arrive as notifications</span></li>
+        <li><b>Themes and tutorial</b><span>Dark and light themes, with a walkthrough on first use</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat privacy.md</span><span class="t">How privacy works</span></h2>
+      <ul class="feat">
+        <li><b>Works without signing in</b><span>Without an account, all data stays in the phone's browser and is never uploaded</span></li>
+        <li><b>Private by default</b><span>Every log starts as "only me"; it's uploaded only when set to friends, and only mutual friends can see it</span></li>
+        <li><b>No location in photos</b><span>Photos are re-saved on the phone, so details like where they were taken are dropped; bean bag photos are never uploaded</span></li>
+        <li><b>Blocking stays invisible</b><span>Someone you've blocked sees exactly the same screen as someone who just isn't your friend</span></li>
+      </ul>
     </section>
 
     <section class="sec">
@@ -62,41 +99,46 @@
           <div class="node">Web Push notifications<small>Your phone gets a notification</small></div>
         </div>
       </div></div>
-    </section>
-
-    <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">What it does</span></h2>
-      <ul class="feat">
-        <li><b>Brew log</b><span>Beans, dripper, grind, dose, water temperature and time, with the ratio calculated for you and one tap to brew again</span></li>
-        <li><b>Flavor wheel</b><span>Tap the flavors you taste</span></li>
-        <li><b>Beans</b><span>Origin, roast level and roast date, with days since roasting</span></li>
-        <li><b>Statistics</b><span>Rating trends and equipment comparisons</span></li>
-        <li><b>Origin map</b><span>See the regions you've tried on a world map, with guides to 32 countries</span></li>
-        <li><b>Latte art</b><span>Rate yourself on four criteria</span></li>
-        <li><b>Share images</b><span>Images sized for Instagram posts and stories</span></li>
-        <li><b>Coffee friends</b><span>Add friends, share logs, like and comment</span></li>
-      </ul>
-      <p class="more">No built-in timer: brewing scales already have one.</p>
+      <div class="prose">
+        <p>The app is plain HTML, CSS and JavaScript with no framework. Views, logic and data are split into three layers, and views never touch the database directly. Every file is cached on the phone, so it opens without a connection.</p>
+        <p>Social features are optional and run on Supabase. Since anyone can see the key embedded in a web page, every permission check lives in the database itself rather than in the app's screens.</p>
+      </div>
     </section>
 
     <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat stuck.md</span><span class="t">Where I got stuck</span></h2>
       <div class="issues">
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
-          <h3>Location hidden in photos</h3>
-          <p>Phone photos often carry the place they were taken, so sharing one taken at home could reveal where you live. Photos are re-saved on the phone first, with all of that information removed.</p>
+          <h3>The key in the web page is public</h3>
+          <p>The key for the social features has to appear in the web page, where anyone can see it. Limits enforced only in the app's screens, like length or uploads per day, could be bypassed by calling the backend directly. So every rule lives in the database: each table denies everything by default and only opens what it should, and lengths, ranges and daily limits are checked there too. Every permission change comes with a test that reading or writing B's data with A's account always fails.</p>
         </div></article>
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
+          <h3>Location hidden in photos</h3>
+          <p>Phone photos often carry the GPS location where they were taken, so sharing a photo of coffee brewed at home would also reveal where you live. Photos are re-saved on the phone as fresh JPEGs that keep only the basics, with everything else removed, and they're checked again before upload and reprocessed if needed. An automated test confirms the processed photos contain nothing extra.</p>
+        </div></article>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #3</span></div><div class="win-body">
           <h3>Exporting a backup inside LINE said it worked, but no file appeared</h3>
-          <p>LINE's built-in browser ignores downloads. Now the file goes out through the phone's share sheet, and the backup only counts once sharing succeeds.</p>
+          <p>A user reported that opening the app inside LINE and exporting a backup showed success, but no file appeared on the phone. The app also marked it as backed up, so the backup reminder stopped showing. LINE's built-in browser ignores downloads, and its data is kept separately from Safari. Now, inside in-app browsers, the file goes out through the phone's share sheet and only counts as backed up once sharing finishes. If that isn't possible, the app clearly says it hasn't been backed up and suggests opening it in Safari or Chrome.</p>
         </div></article>
       </div>
     </section>
 
     <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat next.md</span><span class="t">What's next</span></h2>
+      <ul class="feat">
+        <li><b>Brewing technique</b><span>Record steps like blooming, pulse pours and stirring</span></li>
+        <li><b>Bean reviews</b><span>A verdict after finishing a bag, to look back on next time you buy</span></li>
+        <li><b>Weekly and monthly recaps</b><span>How many cups, favorite beans and the best-rated cup</span></li>
+        <li><b>Café coffee</b><span>Log the coffee you drink at cafés too</span></li>
+        <li><b>Better ratings</b><span>An advanced scoring mode based on the SCA cupping form</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">Afterthoughts</span></h2>
       <div class="prose">
-        <p>When other people use what you build, privacy takes a lot of care. For example, someone who has been blocked should see exactly the same screen as someone who just isn't a friend.</p>
+        <p>Browsers have more limits than I expected: on iPhone, a page opened in Safari may have its data cleared if it isn't opened for 7 days, while one opened from the home screen won't. So the app checks the phone and browser and guides people to add it to their home screen.</p>
+        <p>Once real people were using it, I wrote up every piece of feedback: what happened, why, possible fixes and what I finally decided.</p>
       </div>
     </section>
 
@@ -118,6 +160,6 @@
   </div>
 </footer>
 
-<script src="../../assets/main.js?v=20261129g"></script>
+<script src="../../assets/main.js?v=20261129h"></script>
 </body>
 </html>

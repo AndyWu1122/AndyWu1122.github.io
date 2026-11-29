@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261129g">
+<link rel="stylesheet" href="../assets/style.css?v=20261129h">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">跳到內容</a>
@@ -31,7 +31,7 @@
   <div class="wrap">
     <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / task-dashboard</p>
     <h1>每日晨報<small>$ cd ~/projects/task-dashboard</small></h1>
-    <p class="one">每天早上 6:30 送到手機的晨報。</p>
+    <p class="one">每天早上 6:30 送到手機的晨報：天氣、今天的行程和要交的作業，一頁看完。</p>
     <dl class="stats"><div><dt>晨報</dt><dd>每日 06:30</dd></div><div><dt>晚間信件摘要</dt><dd>每日 19:00</dd></div><div><dt>資料來源</dt><dd>氣象署・Google・Moodle</dd></div></dl>
     <ul class="tags"><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">Jinja2</li><li class="tag">systemd</li><li class="tag">PWA</li><li class="tag">Web Push</li><li class="tag">Google API</li><li class="tag">LLM</li></ul>
   </div>
@@ -43,9 +43,35 @@
     <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
       <div class="prose">
-        <p>以前每天早上要分別打開天氣、行事曆、Moodle 和信箱，才知道今天要做什麼。現在由伺服器每天早上整理好，送到手機。</p>
-        <p>也支援多個使用者，各自用 Google 帳號登入。</p>
+        <p>以前每天早上，我要分別打開天氣、行事曆、Moodle 和學校信箱，才知道今天要做什麼、有什麼要交。我想要的是一份像報紙的晨報：伺服器每天早上先整理好，起床打開手機就看得到。</p>
+        <p>現在它是我每天都會打開的東西。它也支援好幾個人一起用，每個人用自己的 Google 帳號登入，看到的是自己的晨報。</p>
       </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat schedule.md</span><span class="t">一天裡它會做什麼</span></h2>
+      <ul class="feat one-col">
+        <li><b>06:30</b><span>抓天氣、紫外線和空氣品質、今明兩天的行程和課表、Moodle 作業和學校信件，排成一份晨報</span></li>
+        <li><b>早上</b><span>今天有考試、有作業要交或會下雨，就推播一則「今天的重點」</span></li>
+        <li><b>考前 1 小時</b><span>推播提醒考試快開始了</span></li>
+        <li><b>19:00</b><span>把今天的信分成「要回」「學校」「可以略過」，各寫一句摘要</span></li>
+        <li><b>20:00 之後</b><span>今天到期的作業還沒完成，就推播提醒</span></li>
+        <li><b>23:00 之後</b><span>還沒寫日記的話，首頁最上面會提醒</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">功能</span></h2>
+      <ul class="feat">
+        <li><b>每日晨報</b><span>報紙式的版面：天氣、今明兩天的行程和課表、「需要注意」的考試和截止日、信件摘要</span></li>
+        <li><b>作業自動變待辦</b><span>從 Moodle 和學校信件找出作業，自動加進 Google Tasks，同一份作業不會重複建</span></li>
+        <li><b>推播通知</b><span>只在真的需要時才推：早上的重點、考前、作業快到期；一天最多 6 則，半夜不吵</span></li>
+        <li><b>日記</b><span>一天一篇，記錄心情和標籤；停止打字 2 秒就自動存檔；有月曆、標籤統計和 90 天心情圖</span></li>
+        <li><b>桌寵咪咪</b><span>首頁的小貓，依天氣、考試、作業和日記換台詞，不額外呼叫任何 AI</span></li>
+        <li><b>投資組合</b><span>上傳券商截圖，自動讀成表格；每一格都能改，確認後才寫入</span></li>
+        <li><b>系上開課查詢</b><span>系上歷年開過的課、每學期的老師和課程大綱，可以搜尋、依年級看</span></li>
+        <li><b>主機健康提醒</b><span>伺服器硬碟太滿或排程沒跑，晨報最上面會提醒</span></li>
+      </ul>
     </section>
 
     <section class="sec">
@@ -68,39 +94,44 @@
           </div>
         </div>
       </div></div>
-    </section>
-
-    <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">它會做什麼</span></h2>
-      <ul class="feat">
-        <li><b>每日晨報</b><span>天氣、今明兩天的行程和課表、要注意的事、信件摘要</span></li>
-        <li><b>作業待辦</b><span>從 Moodle 和學校信件找出作業，自動加進 Google Tasks</span></li>
-        <li><b>推播通知</b><span>考前 1 小時、或晚上還有作業沒完成時提醒</span></li>
-        <li><b>日記</b><span>每天一篇，記錄心情，有 90 天心情圖</span></li>
-        <li><b>投資組合</b><span>上傳截圖自動辨識成表格，確認後才存</span></li>
-        <li><b>桌寵</b><span>依天氣、考試和日記換台詞</span></li>
-        <li><b>系上開課查詢</b><span>系上歷年開過的課和老師</span></li>
-      </ul>
+      <div class="prose">
+        <p>資料都是用 Python 直接向氣象署、Google 和 Moodle 抓，哪些放進晨報、哪些算「需要注意」也由程式決定。Claude Haiku 只負責最後一步：把整理好的資料寫成好讀的摘要。它沒有任何工具，不能上網，也不能動到任何資料。</p>
+        <p>Google 只申請唯讀權限，唯一的例外是建立待辦事項。信件只把寄件者、主旨和開頭幾行交給 AI，不會給整封信。</p>
+      </div>
     </section>
 
     <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat stuck.md</span><span class="t">卡關的地方</span></h2>
       <div class="issues">
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
-          <h3>測試全過，推播卻送不出去</h3>
-          <p>測試把整個送出函式換成假的，真正會出錯的地方從來沒跑到。修好之後加了一個真的會跑加密和簽章的測試。</p>
+          <h3>測試全過，推播卻一則都送不出去</h3>
+          <p>推播做好、測試也全部通過，手機卻什麼都沒收到。查了才發現，推播需要附上一個聯絡網址，而我給的網址格式不被接受，在送出前就失敗了。測試之所以會過，是因為整個送出的步驟都被換成假的，真正出錯的那段程式從來沒跑到。後來我補了一個真的會跑加密和簽章、只把最後的網路傳送換掉的測試，並確認舊的程式會讓它失敗。</p>
         </div></article>
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
-          <h3>不爬學校的網站</h3>
-          <p>想整理系上歷年開課，但學校的查詢有加密參數和流量限制。最後改成把正常查詢時瀏覽器收到的資料存下來再匯入，不多送任何請求。</p>
+          <h3>要不要建待辦，由規則決定，不是 AI</h3>
+          <p>我用 AI 讀學校信件找作業，但它的判斷不一定每次一樣，考試或自主練習有時會被當成作業。所以 AI 只負責回報「讀到什麼作業、什麼時候截止」，要不要建立待辦交給程式判斷：必須是學校寄來的、截止日在半年內、名稱不像考試；而且同一封信不會建第二次。</p>
+        </div></article>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #3</span></div><div class="win-body">
+          <h3>不寫爬蟲，也能整理歷年開課</h3>
+          <p>我想整理系上歷年開過哪些課，但學校的查詢系統有加密參數、登入憑證和流量限制。硬爬等於繞過學校的保護，帳號也可能被封。最後我寫了一小段在瀏覽器裡跑的程式，只把我正常查詢時頁面本來就會收到的資料存下來，再匯入晨報，完全不多送請求。</p>
         </div></article>
       </div>
     </section>
 
     <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat next.md</span><span class="t">接下來</span></h2>
+      <ul class="feat">
+        <li><b>更早的學期</b><span>歷年課程目前有最近幾個學期，之後補到更早</span></li>
+        <li><b>日記</b><span>加上搜尋和每週回顧</span></li>
+        <li><b>咪咪</b><span>連續寫日記可以換配件；天氣熱拿扇子，冷的時候圍圍巾</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">做完的感想</span></h2>
       <div class="prose">
-        <p>測試要確認「程式壞掉時它真的會失敗」，不然通過也沒有意義。</p>
+        <p>測試要確認一件事：程式壞掉的時候，它真的會失敗嗎？假的東西用太多，測試通過也沒有意義。</p>
+        <p>好幾個人一起用的時候，最怕資料跑到別人那裡。所以每個處理請求的地方都要明確指定「現在是幫誰做事」，沒指定就直接報錯，不去猜。</p>
       </div>
     </section>
 
@@ -122,6 +153,6 @@
   </div>
 </footer>
 
-<script src="../assets/main.js?v=20261129g"></script>
+<script src="../assets/main.js?v=20261129h"></script>
 </body>
 </html>

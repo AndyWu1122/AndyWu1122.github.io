@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=20261129g">
+<link rel="stylesheet" href="../../assets/style.css?v=20261129h">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">Skip to content</a>
@@ -31,8 +31,8 @@
   <div class="wrap">
     <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / gps-tag</p>
     <h1>GPS Tag<small>$ cd ~/projects/gps-tag</small></h1>
-    <p class="one">A game of tag played on campus with phones.</p>
-    <dl class="stats"><div><dt>GPS updates</dt><dd>Every 3 s</dd></div><div><dt>Radar</dt><dd>Every 2 min</dd></div><div><dt>Status</dt><dd>In development</dd></div></dl>
+    <p class="one">A game of tag played on campus with phones. The ghost can't see where anyone is and has to reason from radar; players hide while completing tasks to escape.</p>
+    <dl class="stats"><div><dt>GPS updates</dt><dd>Every 3 s</dd></div><div><dt>Radar</dt><dd>Every 2 min</dd></div><div><dt>Per game</dt><dd>Up to 50 players</dd></div><div><dt>Status</dt><dd>In development</dd></div></dl>
     <ul class="tags"><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">Leaflet</li><li class="tag">PWA</li><li class="tag">Docker</li><li class="tag">nginx</li></ul>
   </div>
 </header>
@@ -43,8 +43,75 @@
     <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">Why I built it</span></h2>
       <div class="prose">
-        <p>I wanted a more strategic game of tag to play with friends on campus: the ghost can't see where anyone is and has to guess from radar, while players hide and complete tasks.</p>
-        <p>It's a web page, so you join by opening a link. No app to install.</p>
+        <p>Regular tag is about eyesight, and on a big field it turns into whoever runs fastest wins. I wanted a version that takes more thinking: the ghost can't see where anyone is and has to reason from radar and clues, and players can't just hide, because they have to come out to complete tasks and find the exit.</p>
+        <p>It's a web page, so friends join by opening a link with no app to install. A game can have dozens of players, and with a big group one person can sit out and host, watching the whole field.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat how-to-play.md</span><span class="t">How a game goes</span></h2>
+      <ol class="steps">
+        <li><b>Set up</b><span>The host creates a room, draws the play area on the map, picks how many ghosts and sets the game length. Everyone else joins with the room number.</span></li>
+        <li><b>Hide</b><span>The game starts with a few minutes of hiding time. Players hide while the ghosts wait, and during this time ghosts can't see anyone or tag.</span></li>
+        <li><b>Hunt</b><span>Every 2 minutes the ghost's radar shows fuzzy areas around players for 10 seconds. When a ghost comes within 50 meters, the player's phone vibrates.</span></li>
+        <li><b>Tag</b><span>The ghost has to walk up and scan the QR code on the player's phone, so you really have to meet. Tagged players either become ghosts or are out, depending on the settings.</span></li>
+        <li><b>Finish</b><span>If anyone is still free when time runs out, the players win; if everyone is caught, the ghosts win. With tasks and escape turned on, players have to finish the tasks and reach the exit to get away.</span></li>
+        <li><b>Afterwards</b><span>The results hand out titles like Top Tagger, Hide-and-Seek Master and Narrow Escape, and you can watch a replay of everyone's routes, dragging the timeline or speeding it up.</span></li>
+      </ol>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls roles/</span><span class="t">Roles</span></h2>
+      <ul class="feat">
+        <li><b>Player</b><span>Hide, complete tasks and find the exit. Step outside the play area and your position is shown to the ghosts</span></li>
+        <li><b>Ghost</b><span>Track players with radar and other clues, and tag them by scanning QR codes</span></li>
+        <li><b>Traitor</b><span>Available with 6 or more players. A spy among the players whom only the ghosts know about, who sees what the ghosts see</span></li>
+        <li><b>Host</b><span>The host can sit out and watch everyone's positions, pause, add time, end early and settle "was I really tagged?" disputes</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls modes/</span><span class="t">Optional modes</span></h2>
+      <ul class="feat">
+        <li><b>Shrinking zone</b><span>The play area shrinks every few minutes, with a warning first; anyone outside it is revealed to the ghosts</span></li>
+        <li><b>Tasks and escape</b><span>Stay at a task point for 90 seconds to complete it (faster with two people); the exit only appears once the tasks are done</span></li>
+        <li><b>Rescue</b><span>Tagged players walk to a jail, and teammates can go free them</span></li>
+        <li><b>Wanted</b><span>Every 5 minutes one player is picked, and their name and position are shown to the ghosts for 30 seconds; the longer you've gone unseen, the more likely you are to be picked</span></li>
+        <li><b>Bomb zone</b><span>A red circle appears in the play area and explodes 60 seconds later, revealing anyone still inside</span></li>
+        <li><b>Keep moving</b><span>Hide in one spot too long and the ghosts see the area around you</span></li>
+        <li><b>Night</b><span>For a few minutes mid-game the radar gets much fuzzier</span></li>
+        <li><b>Quick signals</b><span>Tell teammates "ghost here", "regroup", "need help" or "safe here" with one tap</span></li>
+      </ul>
+      <p class="more">For a first game, tap Beginner or Standard to apply a whole set of settings at once.</p>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls items/</span><span class="t">Items and skills</span></h2>
+      <div class="two">
+        <div>
+          <h3 class="sub-h">Items: picked up automatically at supply points, up to 2 at a time</h3>
+          <ul class="feat one-col">
+            <li><b>🎭 Decoy</b><span>Leaves a fake radar circle where you're standing for the next 2 sweeps</span></li>
+            <li><b>🔭 Spyglass</b><span>Shows every ghost's position for 10 seconds</span></li>
+            <li><b>🛡 Shield</b><span>Blocks one tag</span></li>
+            <li><b>🫥 Invisibility</b><span>For 2 minutes, radar, Wanted and bomb zones can't find you</span></li>
+            <li><b>📻 Jammer</b><span>Delays the next radar sweep by 60 seconds</span></li>
+            <li><b>💣 Mine</b><span>Placed where you stand; when a ghost comes within 25 meters, that ghost's position is shown to everyone</span></li>
+            <li><b>📡 Radar boost</b><span>Ghosts only; triggers a sweep right away</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub-h">Skills: everyone draws one at the start</h3>
+          <ul class="feat one-col">
+            <li><b>Scout</b><span>Warns you when a ghost is within 80 meters (normally 50)</span></li>
+            <li><b>Medic</b><span>Rescues twice as fast in rescue mode</span></li>
+            <li><b>Hacker</b><span>Delays the ghosts' next radar sweep by 60 seconds</span></li>
+            <li><b>Phantom</b><span>Places a decoy where you're standing</span></li>
+            <li><b>Hound</b><span>Ghosts only; shows which direction the nearest player is and roughly how far</span></li>
+            <li><b>Sentry</b><span>Ghosts only; places a watch point that alerts when a player passes</span></li>
+            <li><b>Frenzy</b><span>Ghosts only; a radar sweep every 15 seconds for 60 seconds</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -63,25 +130,16 @@
           <div class="box">
             <div class="lbl">Game server (Node.js)</div>
             <div class="row">
-              <div class="node">Game rules<small>Pure functions, easy to test</small></div>
+              <div class="node">Game rules<small>Radar, warnings and wins decided here</small></div>
               <div class="node hot">Visibility filter<small>Decides what each role can see</small></div>
             </div>
           </div>
         </div>
       </div></div>
-    </section>
-
-    <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls rules/</span><span class="t">How to play</span></h2>
-      <ul class="feat">
-        <li><b>Radar</b><span>Every 2 minutes the ghost sees fuzzy areas for 10 seconds</span></li>
-        <li><b>Ghost nearby</b><span>Your phone vibrates when a ghost comes within 50 meters</span></li>
-        <li><b>Tagging</b><span>The ghost scans the QR code on a player's phone</span></li>
-        <li><b>Shrinking zone</b><span>The play area shrinks, and anyone outside it is revealed</span></li>
-        <li><b>Tasks and escape</b><span>The exit only appears after the tasks are done</span></li>
-        <li><b>Items and a traitor</b><span>Decoys, mines, invisibility, and a traitor hidden among the players</span></li>
-        <li><b>Replay</b><span>After the game you can watch everyone's routes</span></li>
-      </ul>
+      <div class="prose">
+        <p>Phones only report their position and draw the screen. When the radar sweeps, who gets warned, whether a tag counts and who wins are all decided by the server, which then sends each person only what their role allows them to see.</p>
+        <p>Game data only lives in memory and is never saved to a database. Rooms are deleted automatically 30 minutes after a game ends, and everyone's routes go with them.</p>
+      </div>
     </section>
 
     <section class="sec">
@@ -89,18 +147,32 @@
       <div class="issues">
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
           <h3>Keeping other players' positions hidden</h3>
-          <p>Players can see a web page's code and network traffic, so the server only sends each person what they're allowed to see. Players never receive anyone else's coordinates.</p>
+          <p>Players can see a web page's code and network traffic just by opening the developer tools. If the server sent everyone's coordinates and simply didn't draw them, anyone who knew a little could still read them. So the server only sends each person what they should see: players never receive anyone else's coordinates, and ghosts only get the fuzzy radar areas and the positions of people outside the zone. I also wrote tests that connect as each role and check every single message they receive.</p>
         </div></article>
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
+          <h3>Fuzzy areas mustn't average out</h3>
+          <p>The radar shows circles that are deliberately offset. At first the offset was re-randomized on every update, but a ghost could watch a few times, take the average and work out the real position. Now each sweep calculates the offset once and keeps it fixed, and the circles carry no names and come in random order, so they can't be matched to players.</p>
+        </div></article>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #3</span></div><div class="win-body">
           <h3>Problems you only find by playing</h3>
-          <p>During a test game on campus everyone started in the same spot, so the ghost-nearby warning kept going off. Now there's no warning during the hiding phase.</p>
+          <p>In a test game everyone started in the same spot, so the ghost-nearby warning wouldn't stop going off, and the host had no way to end the game early. Now there are no warnings during the hiding phase, ghosts get no positions at all during that time, and the host has an End button. None of this showed up in simulations on a computer.</p>
         </div></article>
       </div>
     </section>
 
     <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat next.md</span><span class="t">What's next</span></h2>
+      <ul class="feat">
+        <li><b>A full game</b><span>Play a round on campus with the new modes turned on, then adjust numbers like radar timing and field size based on everyone's feedback</span></li>
+        <li><b>Test on both phones</b><span>Check GPS, QR scanning and keeping the screen on with both an iPhone and an Android phone</span></li>
+        <li><b>Considered, not yet</b><span>No-go zones for roads and parking lots, irregular field shapes, scores across several games</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">Afterthoughts</span></h2>
       <div class="prose">
+        <p>I wrote the game rules as functions that take the current state and time and return a result, without touching network connections. That makes rule changes easy to test, and new modes don't require changes elsewhere.</p>
         <p>Some problems only show up when you actually play a round on campus. Simulations don't catch them.</p>
       </div>
     </section>
@@ -123,6 +195,6 @@
   </div>
 </footer>
 
-<script src="../../assets/main.js?v=20261129g"></script>
+<script src="../../assets/main.js?v=20261129h"></script>
 </body>
 </html>

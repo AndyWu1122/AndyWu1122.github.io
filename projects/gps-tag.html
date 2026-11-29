@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261129g">
+<link rel="stylesheet" href="../assets/style.css?v=20261129h">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">跳到內容</a>
@@ -31,8 +31,8 @@
   <div class="wrap">
     <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / gps-tag</p>
     <h1>GPS 鬼抓人<small>$ cd ~/projects/gps-tag</small></h1>
-    <p class="one">在校園實地玩的手機鬼抓人。</p>
-    <dl class="stats"><div><dt>GPS 回報</dt><dd>每 3 秒</dd></div><div><dt>雷達</dt><dd>每 2 分鐘</dd></div><div><dt>狀態</dt><dd>開發中</dd></div></dl>
+    <p class="one">在校園實地玩的手機鬼抓人。鬼看不到人在哪，只能靠雷達推理；人要一邊躲，一邊解任務逃出去。</p>
+    <dl class="stats"><div><dt>GPS 回報</dt><dd>每 3 秒</dd></div><div><dt>雷達</dt><dd>每 2 分鐘</dd></div><div><dt>一場</dt><dd>最多 50 人</dd></div><div><dt>狀態</dt><dd>開發中</dd></div></dl>
     <ul class="tags"><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">Leaflet</li><li class="tag">PWA</li><li class="tag">Docker</li><li class="tag">nginx</li></ul>
   </div>
 </header>
@@ -43,8 +43,75 @@
     <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
       <div class="prose">
-        <p>想跟朋友在校園玩更有策略的鬼抓人：鬼看不到人在哪，只能靠雷達猜；人要一邊躲一邊解任務。</p>
-        <p>做成網頁，打開網址就能玩，不用裝 App。</p>
+        <p>一般的鬼抓人靠眼睛看，場地一大就變成誰跑得快誰贏。我想要一個更需要動腦的版本：鬼看不到人在哪，只能靠雷達和線索推理；人也不能一直躲，要出來解任務、找出口。</p>
+        <p>做成網頁，朋友打開網址就能加入，不用裝 App。一場可以玩到幾十個人，人多的時候可以有一位主持人不下場，專門看全場。</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat how-to-play.md</span><span class="t">一場遊戲怎麼進行</span></h2>
+      <ol class="steps">
+        <li><b>開房</b><span>房主建立房間，在地圖上圈出場地、選幾隻鬼、設定遊戲時間。其他人輸入房號加入。</span></li>
+        <li><b>躲藏</b><span>開局有幾分鐘躲藏時間：人去躲，鬼在原地等，這段時間看不到任何人，也不能抓。</span></li>
+        <li><b>追捕</b><span>鬼每 2 分鐘可以用雷達看到人的模糊範圍 10 秒。鬼靠近到 50 公尺內時，人的手機會震動提醒。</span></li>
+        <li><b>抓人</b><span>鬼要走到人旁邊，掃對方手機上的 QR code 才算抓到，所以一定要真的碰面。被抓的人可以設定成變成鬼，或直接出局。</span></li>
+        <li><b>結束</b><span>時間到還有人活著就是人贏，全部被抓就是鬼贏。有開任務和撤離的話，人要完成任務、走進撤離點才算逃出去。</span></li>
+        <li><b>賽後</b><span>結算會頒稱號，例如抓人王、躲貓貓大師、驚險逃脫；也可以看所有人的移動軌跡回放，拖時間軸、加速播放。</span></li>
+      </ol>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls roles/</span><span class="t">角色</span></h2>
+      <ul class="feat">
+        <li><b>人</b><span>躲起來、解任務、找撤離點。跑出場地的話，位置會一直公開給鬼</span></li>
+        <li><b>鬼</b><span>靠雷達和各種線索找人，掃 QR code 抓人</span></li>
+        <li><b>叛徒</b><span>6 人以上可以開。藏在人裡面的臥底，只有他自己和鬼知道，看得到鬼看到的東西</span></li>
+        <li><b>主持人</b><span>房主可以選擇不下場，看全場位置；可以暫停、加時間、提前結束，也能處理「到底有沒有被抓到」的爭議</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls modes/</span><span class="t">可以開關的玩法</span></h2>
+      <ul class="feat">
+        <li><b>縮圈</b><span>場地每隔幾分鐘縮小一次，縮之前會預告；出界的人位置會公開給鬼</span></li>
+        <li><b>任務與撤離</b><span>人在任務點待滿 90 秒算完成（兩個人一起做比較快），完成後撤離點才會出現</span></li>
+        <li><b>救援</b><span>被抓的人要自己走進監獄，隊友可以過去救人</span></li>
+        <li><b>通緝</b><span>每 5 分鐘抽一個人，名字和位置公開給鬼 30 秒；越久沒被看到，越容易被抽中</span></li>
+        <li><b>轟炸區</b><span>場地裡出現紅圈，60 秒後爆炸，還在裡面的人會暴露</span></li>
+        <li><b>不能一直不動</b><span>在同一個地方躲太久，鬼會看到你附近的範圍</span></li>
+        <li><b>夜晚</b><span>遊戲中間幾分鐘，雷達會變得特別模糊</span></li>
+        <li><b>快捷訊號</b><span>一鍵告訴隊友「鬼在這」「集合」「需要幫忙」「這裡安全」</span></li>
+      </ul>
+      <p class="more">第一次玩可以直接按「新手局」或「標準局」，一次套用一組設定。</p>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls items/</span><span class="t">道具和技能</span></h2>
+      <div class="two">
+        <div>
+          <h3 class="sub-h">道具：走到補給點自動撿，每人最多帶 2 個</h3>
+          <ul class="feat one-col">
+            <li><b>🎭 誘餌</b><span>在你現在的位置留一個假的雷達圈，騙過接下來 2 次雷達</span></li>
+            <li><b>🔭 偵察</b><span>看到所有鬼的位置 10 秒</span></li>
+            <li><b>🛡 護盾</b><span>擋掉一次抓人</span></li>
+            <li><b>🫥 隱身</b><span>2 分鐘內雷達、通緝、轟炸都找不到你</span></li>
+            <li><b>📻 干擾器</b><span>讓下一次雷達延後 60 秒</span></li>
+            <li><b>💣 地雷</b><span>放在你現在的位置，鬼走進 25 公尺內，就把那隻鬼的位置公開給所有人</span></li>
+            <li><b>📡 加速雷達</b><span>鬼專用，馬上掃一次雷達</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub-h">技能：開局每人抽一個</h3>
+          <ul class="feat one-col">
+            <li><b>斥候</b><span>鬼進入 80 公尺就會警告（一般人是 50 公尺）</span></li>
+            <li><b>醫生</b><span>救援模式裡，救人的速度快兩倍</span></li>
+            <li><b>駭客</b><span>讓鬼的下一次雷達延後 60 秒</span></li>
+            <li><b>幻影</b><span>在你現在的位置放一個誘餌</span></li>
+            <li><b>獵犬</b><span>鬼專用，知道最近的人在哪個方向、多遠</span></li>
+            <li><b>哨兵</b><span>鬼專用，放一個監視點，有人經過就通知</span></li>
+            <li><b>狂暴</b><span>鬼專用，60 秒內每 15 秒掃一次雷達</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -63,25 +130,16 @@
           <div class="box">
             <div class="lbl">遊戲伺服器（Node.js）</div>
             <div class="row">
-              <div class="node">遊戲規則<small>純函式，易於測試</small></div>
+              <div class="node">遊戲規則<small>雷達、警告、勝負都在這裡判定</small></div>
               <div class="node hot">可見性過濾<small>依角色決定每個人能看到什麼</small></div>
             </div>
           </div>
         </div>
       </div></div>
-    </section>
-
-    <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls rules/</span><span class="t">怎麼玩</span></h2>
-      <ul class="feat">
-        <li><b>雷達</b><span>每 2 分鐘讓鬼看到 10 秒的模糊範圍</span></li>
-        <li><b>鬼在附近</b><span>鬼進入 50 公尺內，手機會震動</span></li>
-        <li><b>抓人</b><span>鬼要掃玩家手機上的 QR code</span></li>
-        <li><b>縮圈</b><span>範圍越來越小，出界的人會被看到位置</span></li>
-        <li><b>任務與撤離</b><span>完成任務才會出現撤離點</span></li>
-        <li><b>道具和叛徒</b><span>誘餌、地雷、隱身，還有藏在玩家裡的叛徒</span></li>
-        <li><b>賽後回放</b><span>結束後可以看所有人的移動路線</span></li>
-      </ul>
+      <div class="prose">
+        <p>手機只負責回報位置和顯示畫面。雷達什麼時候掃、誰被警告、有沒有抓到、誰贏，全部由伺服器決定，再依每個人的角色，只把他該看到的東西送回去。</p>
+        <p>遊戲資料只放在記憶體裡，不存進資料庫。房間在遊戲結束 30 分鐘後自動刪除，大家的移動軌跡也跟著消失。</p>
+      </div>
     </section>
 
     <section class="sec">
@@ -89,18 +147,32 @@
       <div class="issues">
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
           <h3>不能讓人偷看別人的位置</h3>
-          <p>網頁的程式碼和網路訊息玩家都看得到，所以伺服器只送每個人該看到的東西，玩家收不到別人的座標。</p>
+          <p>網頁的程式碼和網路傳輸，玩家打開開發者工具都看得到。如果伺服器把所有人的座標都送到手機，只是畫面上不顯示，懂一點的人還是讀得到。所以伺服器只送每個人該看到的東西：人收不到任何其他人的座標，鬼只收到雷達的模糊範圍和出界者的位置。我也寫了測試，模擬每個角色連線，檢查他們收到的每一則訊息。</p>
         </div></article>
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
+          <h3>模糊範圍不能被「平均」回來</h3>
+          <p>雷達顯示的是故意偏移過的圓。原本每次更新都重新隨機偏移，但鬼只要多看幾次、取平均，就能推回真正的位置。後來改成每次雷達只算一次偏移，之後固定不動；圓上也不標名字、順序打亂，對不回是哪個人。</p>
+        </div></article>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #3</span></div><div class="win-body">
           <h3>實地玩才發現的問題</h3>
-          <p>在校園試玩時，開局大家站在一起，「鬼在附近」一直響。之後改成躲藏時間內不警告。</p>
+          <p>試玩時，開局大家都站在一起，「鬼在附近」的警告就響個不停；主持人也沒辦法提前結束遊戲。後來改成躲藏時間內不警告、鬼也拿不到任何位置，主持人多了「結束」按鈕。這些在電腦上模擬都測不出來。</p>
         </div></article>
       </div>
     </section>
 
     <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat next.md</span><span class="t">接下來</span></h2>
+      <ul class="feat">
+        <li><b>完整玩一場</b><span>找一天在校園把新玩法都開起來玩，照大家的回饋調整雷達間隔、場地大小這些數值</span></li>
+        <li><b>兩種手機都測過</b><span>iPhone 和 Android 各自實際測 GPS、相機掃描和螢幕常亮</span></li>
+        <li><b>想過、先不做</b><span>標出馬路和停車場的禁止區、不規則形狀的場地、多局累積分數</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">做完的感想</span></h2>
       <div class="prose">
+        <p>我把遊戲規則寫成「給它目前狀態和時間，它算出結果」的函式，不直接碰網路連線。這樣改規則時很好測試，加新玩法也不用動到其他地方。</p>
         <p>有些問題只有真的在校園跑一場才會發現，電腦模擬不出來。</p>
       </div>
     </section>
@@ -123,6 +195,6 @@
   </div>
 </footer>
 
-<script src="../assets/main.js?v=20261129g"></script>
+<script src="../assets/main.js?v=20261129h"></script>
 </body>
 </html>

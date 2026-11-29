@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261129g">
+<link rel="stylesheet" href="../assets/style.css?v=20261129h">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">跳到內容</a>
@@ -43,8 +43,21 @@
     <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
       <div class="prose">
-        <p>人不在家時，偶爾想叫醒桌機，或關掉忘記關的筆電，所以做了一個手機就能用的控制台。</p>
+        <p>人不在家的時候，偶爾會想叫醒家裡的桌機，或發現筆電忘了關。我想要打開手機按一下就能處理，不用特地回家。</p>
+        <p>後來又把裝置在不在線、伺服器的狀態和攝影機畫面也放進來，變成家裡電腦的控制台。</p>
       </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">功能</span></h2>
+      <ul class="feat">
+        <li><b>裝置在線狀態</b><span>每台裝置一張卡片，每 5 秒更新一次（筆電每 30 秒檢查一次）</span></li>
+        <li><b>叫醒桌機</b><span>送出 Wake-on-LAN 的 magic packet，桌機的網卡收到就開機</span></li>
+        <li><b>遠端關機</b><span>桌機直接關；筆電會倒數 60 秒，有人還在用就能按取消</span></li>
+        <li><b>操作紀錄</b><span>每次操作都記下時間、動作和結果，網頁上顯示最近 20 筆</span></li>
+        <li><b>伺服器狀態</b><span>CPU、記憶體、硬碟用量和開機多久</span></li>
+        <li><b>攝影機畫面</b><span>用 FFmpeg 讀 USB 攝影機，轉成網頁看得到的串流；有人在看才開始，最後一個人離開就停</span></li>
+      </ul>
     </section>
 
     <section class="sec">
@@ -60,18 +73,10 @@
           </div>
         </div>
       </div></div>
-    </section>
-
-    <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">它會做什麼</span></h2>
-      <ul class="feat">
-        <li><b>在線狀態</b><span>每 5 秒更新，每台裝置一張卡片</span></li>
-        <li><b>叫醒桌機</b><span>用 Wake-on-LAN</span></li>
-        <li><b>遠端關筆電</b><span>倒數 60 秒，可以取消</span></li>
-        <li><b>操作紀錄</b><span>顯示最近 20 筆</span></li>
-        <li><b>伺服器狀態</b><span>CPU、記憶體、硬碟和開機時間</span></li>
-        <li><b>攝影機畫面</b><span>用 FFmpeg 轉成網頁可以看的串流</span></li>
-      </ul>
+      <div class="prose">
+        <p>控制台是一個 Flask 網頁，跑在家裡的伺服器上，開機就會自動啟動。手機透過加密連線打開它，按下按鈕後，由伺服器去叫醒或關掉其他電腦。</p>
+        <p>所有會動到電腦的指令都寫死在程式裡，網頁只能選「做哪一個」，沒辦法傳入任何自訂的指令。</p>
+      </div>
     </section>
 
     <section class="sec">
@@ -79,19 +84,31 @@
       <div class="issues">
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
           <h3>遠端關機，不能變成遠端控制</h3>
-          <p>伺服器要能登入筆電才能關機，所以把權限縮到最小：那把金鑰只能送「關機」和「取消」兩個指令，就算外洩也只能讓筆電關機。</p>
+          <p>伺服器要能登入筆電才能關機，但這也代表：萬一登入用的金鑰外洩，別人就能控制整台筆電。所以我在兩邊都設了限制：伺服器只會送出寫死的兩個指令（關機和取消）；筆電那邊把這把金鑰綁在一支白名單腳本上，只認這兩個指令，不能開命令列、不能轉送連線，也只接受從伺服器來的連線。就算金鑰真的外洩，最多也只能讓筆電關機。</p>
         </div></article>
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
-          <h3>桌機叫不醒</h3>
-          <p>Wake-on-LAN 突然沒反應，按電源也沒畫面。對照操作紀錄和連線紀錄，確定不是程式的問題，是桌機硬體壞了。</p>
+          <h3>桌機已經開機，畫面卻顯示離線</h3>
+          <p>用 Wake-on-LAN 叫醒桌機後，控制台還是顯示離線。原來是兩件事疊在一起：路由器幫桌機換了一個內網位址，而 Windows 預設又不回應 ping。後來改成透過加密連線，直接連桌機上的關機服務來判斷在不在線，這個位址不會因為路由器而改變。</p>
+        </div></article>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #3</span></div><div class="win-body">
+          <h3>叫不醒：是設定問題，還是硬體壞了？</h3>
+          <p>有一天 Wake-on-LAN 完全沒反應；實際去按電源，風扇和燈都正常，螢幕卻沒有畫面。我對照控制台的操作紀錄和連線紀錄：最後一次叫醒是成功的，開機大約 10 分鐘後桌機就斷線了，這段時間控制台沒有送過任何關機指令。所以問題不在伺服器或網路設定，而是桌機卡在開機自檢的硬體故障，控制台本身不用改。</p>
         </div></article>
       </div>
     </section>
 
     <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat next.md</span><span class="t">接下來</span></h2>
+      <ul class="feat">
+        <li><b>桌機修好之後</b><span>重新設定網卡的喚醒功能和 BIOS 的 Wake-on-LAN，再完整測一次叫醒和關機</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">做完的感想</span></h2>
       <div class="prose">
-        <p>有完整的操作紀錄，出問題時才不用靠猜。</p>
+        <p>跟 Windows 整合有很多小細節：第一次連線時 PowerShell 要開很久，等待時間要設長一點；中文版的關機指令輸出用的是另一種編碼，要特別處理才不會變成亂碼。</p>
+        <p>完整的操作紀錄是查問題的基礎。桌機壞掉那次，如果沒有紀錄，就只能用猜的。</p>
       </div>
     </section>
 
@@ -113,6 +130,6 @@
   </div>
 </footer>
 
-<script src="../assets/main.js?v=20261129g"></script>
+<script src="../assets/main.js?v=20261129h"></script>
 </body>
 </html>

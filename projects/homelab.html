@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261129g">
+<link rel="stylesheet" href="../assets/style.css?v=20261129h">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">跳到內容</a>
@@ -43,8 +43,8 @@
     <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
       <div class="prose">
-        <p>一開始只是想要一個自己的 Git 伺服器，後來晨報、遊戲和監控也陸續搬上來。</p>
-        <p>硬體是一台舊筆電，資源不多，所以先把監控和備份做好，再加新功能。</p>
+        <p>一開始只是想要一個自己的 Git 伺服器，把寫過的程式都收在一個地方。後來晨報、鬼抓人、監控和擋廣告的 DNS 也陸續搬上來，變成我所有專案共用的地方。</p>
+        <p>硬體是一台退役的舊筆電，資源不多。所以我先把「出事時會知道、壞了救得回來」做好，也就是監控、備份和通知，再慢慢加新功能。</p>
       </div>
     </section>
 
@@ -67,18 +67,33 @@
           </div>
         </div>
       </div></div>
+      <div class="prose">
+        <p>Proxmox 把一台筆電分成好幾台虛擬的電腦：一台 Ubuntu 虛擬機用 Docker 跑大部分的服務，另一個獨立的小容器專門跑 DNS 過濾，彼此互不影響。</p>
+        <p>每個服務的設定檔都放在 git 裡，改壞了可以退回上一版。人在外面時，透過 Tailscale 的加密連線回家使用。</p>
+      </div>
     </section>
 
     <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> ls services/</span><span class="t">裡面有什麼</span></h2>
       <ul class="feat">
-        <li><b>Gitea</b><span>放所有專案的程式碼</span></li>
-        <li><b>Prometheus＋Grafana</b><span>CPU、記憶體、硬碟的圖表</span></li>
-        <li><b>Uptime Kuma</b><span>看各服務有沒有在線</span></li>
-        <li><b>Nginx Proxy Manager</b><span>用好記的網址連到各服務</span></li>
-        <li><b>AdGuard Home</b><span>擋廣告和追蹤</span></li>
-        <li><b>Homepage、Portainer</b><span>服務入口頁和容器管理</span></li>
-        <li><b>每日備份</b><span>每天 03:00 自動備份，加密後送到另一台裝置</span></li>
+        <li><b>Gitea</b><span>自架的 Git 服務，所有專案的程式碼和伺服器設定都在這裡</span></li>
+        <li><b>Prometheus＋Grafana</b><span>每 15 秒收集 CPU、記憶體和硬碟的數字，畫成圖表</span></li>
+        <li><b>Uptime Kuma</b><span>持續檢查每個服務有沒有在線</span></li>
+        <li><b>Nginx Proxy Manager</b><span>反向代理，讓每個服務都有好記的網址</span></li>
+        <li><b>AdGuard Home</b><span>DNS 過濾，擋掉廣告和追蹤網站</span></li>
+        <li><b>Homepage</b><span>所有服務的入口頁，看得到每個服務的狀態</span></li>
+        <li><b>Portainer</b><span>用網頁管理 Docker 容器</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> systemctl list-timers</span><span class="t">每天自動做的事</span></h2>
+      <ul class="feat one-col">
+        <li><b>每 5 分鐘</b><span>送一次心跳給外部的監看服務，同時檢查 DNS 正不正常；太久沒收到心跳、或檢查失敗，就寄信給我</span></li>
+        <li><b>每 10 分鐘</b><span>Proxmox 主機回報儲存空間用了多少</span></li>
+        <li><b>每天 03:00</b><span>暫停容器、把所有服務的資料和設定打包，保留最近 3–4 份</span></li>
+        <li><b>每天 06:20</b><span>檢查硬碟空間，超過 85% 就在我的晨報最上面提醒</span></li>
+        <li><b>每小時</b><span>如果今天的異地備份還沒成功，就把最新的備份加密，送到另一台裝置</span></li>
       </ul>
     </section>
 
@@ -87,19 +102,33 @@
       <div class="issues">
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
           <h3>快照把硬碟塞滿</h3>
-          <p>舊快照一直沒刪，硬碟滿了，虛擬機被暫停，所有服務跟著停擺。之後加了硬碟空間提醒，快照確認沒問題當天就刪。</p>
+          <p>有一天所有服務同時連不上，打開 Proxmox 才發現虛擬機被自動暫停了。原因是我改設定前拍的快照一直沒刪：快照和虛擬機共用同一塊空間，舊快照會一直留著被改掉的舊資料，慢慢把空間吃光。清掉快照之後，我把這塊空間的用量加進監控，超過 85% 就在晨報提醒；也規定自己確認沒問題當天就刪快照。</p>
         </div></article>
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
-          <h3>備份到 Windows 卡了很久</h3>
-          <p>用 restic 備份到 Windows 一直失敗，換了工具又變成讀不出來。最後寫入和讀取各用一種工具，包成一個腳本。</p>
+          <h3>監控壞了，卻沒人知道</h3>
+          <p>後來發現，回報儲存空間的那支排程腳本其實一直在輸出空檔案：排程執行時找不到某個系統指令，結果是空的，卻照樣把舊資料蓋掉。監控讀到空檔不會報錯，所以看起來一切正常。修好之後我加了一條規則：結果是空的就不要覆蓋。</p>
+        </div></article>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #3</span></div><div class="win-body">
+          <h3>備份到 Windows：寫入和讀取要用不同工具</h3>
+          <p>異地備份要加密送到一台 Windows 電腦。restic 內建的傳輸方式在寫入時會去改檔案權限，Windows 那邊不支援，就一直重試失敗；換成 rclone 可以寫入，讀回來的時候卻會卡住。最後是寫入用 rclone、讀取和還原用 restic 自己的方式，包成同一支腳本，還原時照著做就好。</p>
         </div></article>
       </div>
     </section>
 
     <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat next.md</span><span class="t">接下來</span></h2>
+      <ul class="feat">
+        <li><b>系統升級</b><span>Proxmox 和 Ubuntu 的套件更新，換上新的核心</span></li>
+        <li><b>記錄檔設上限</b><span>幫 Docker 容器的記錄檔加上大小上限，不讓它一直長大</span></li>
+        <li><b>語音轉文字</b><span>試試在伺服器上用 Whisper 把課堂錄音轉成文字</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">做完的感想</span></h2>
       <div class="prose">
-        <p>監控本身也會壞，而且壞掉時常常沒人發現。每次出狀況我都寫進開發日誌，下次遇到同樣的問題就快很多。</p>
+        <p>監控本身也會壞，而且壞掉的時候常常沒人發現。現在每加一項檢查，我都會先想：它壞掉的時候會長什麼樣子？</p>
+        <p>每次出狀況我都寫進開發日誌：發生什麼事、怎麼查、怎麼修、還有什麼沒確認。下次遇到類似的問題，翻一下就有答案。</p>
       </div>
     </section>
 
@@ -121,6 +150,6 @@
   </div>
 </footer>
 
-<script src="../assets/main.js?v=20261129g"></script>
+<script src="../assets/main.js?v=20261129h"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261129g">
+<link rel="stylesheet" href="../assets/style.css?v=20261129h">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">跳到內容</a>
@@ -44,8 +44,45 @@
     <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
       <div class="prose">
-        <p>手沖的粉量、水溫、研磨度差一點，味道就差很多。沒記下來就找不回好喝的那杯，所以做了一個沖咖啡時單手就能用的紀錄 App。</p>
+        <p>手沖咖啡的粉量、水溫、研磨度只要差一點，喝起來就差很多。沒有記下來，就找不回上次那杯好喝的原因。</p>
+        <p>所以我做了一個沖咖啡時單手就能操作的紀錄 App：打開網址就能用，可以加到主畫面、離線也能用，資料預設只存在自己的手機裡。後來又加上社群功能，可以跟朋友分享自己沖的咖啡。</p>
       </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat brew.md</span><span class="t">記一杯咖啡</span></h2>
+      <ol class="steps">
+        <li><b>選豆子</b><span>從豆子清單裡選，產地、焙度、養豆幾天都會一起帶出來</span></li>
+        <li><b>填參數</b><span>濾杯、磨豆機和刻度、粉量、水量、水溫、總時間；粉水比會自動算好</span></li>
+        <li><b>喝完評分</b><span>總評和酸甜苦醇，在風味輪上點出喝到的風味，再寫筆記、拍照</span></li>
+        <li><b>下一杯</b><span>按「再沖一杯」帶入這次的參數，只改想調整的地方</span></li>
+      </ol>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">功能</span></h2>
+      <ul class="feat">
+        <li><b>沖煮紀錄</b><span>手沖和賽風都能記：參數、評分、筆記和照片</span></li>
+        <li><b>SCA 風味輪</b><span>三層、可以放大的風味輪</span></li>
+        <li><b>豆子管理</b><span>產地、處理法、焙度和烘焙日；還剩多少、大概還能沖幾杯</span></li>
+        <li><b>統計</b><span>評分變化、豆子和器材比較、粉水比與水溫分布、沖煮熱度圖</span></li>
+        <li><b>產地地圖</b><span>「我的足跡」看喝過哪些產區；「認識產區」介紹 32 國、84 個產區的海拔、處理法和常見風味，還有想買清單</span></li>
+        <li><b>拉花紀錄</b><span>記錄圖案、牛奶和杯子，參考世界拉花大賽的視覺評分，自評四個項目</span></li>
+        <li><b>分享卡片</b><span>產生 IG 貼文和限時動態尺寸的圖片</span></li>
+        <li><b>備份</b><span>整份資料連照片匯出成一個檔案，可以合併或整個取代匯入</span></li>
+        <li><b>咖啡社群</b><span>用 Google 登入後加好友、分享紀錄、按讚、留言和回覆；好友有新動態會推播</span></li>
+        <li><b>主題與教學</b><span>深色和淺色主題，第一次用有新手教學</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat privacy.md</span><span class="t">隱私怎麼處理</span></h2>
+      <ul class="feat">
+        <li><b>不登入也能用</b><span>沒有登入時，所有資料只存在手機的瀏覽器裡，不會上傳</span></li>
+        <li><b>預設只有自己看得到</b><span>每一筆預設「只有我」，選「好友」才會上傳，而且只有互相加好友的人看得到</span></li>
+        <li><b>照片不帶位置</b><span>照片在手機上就重新存一次，拍攝地點這些資訊不會留下；豆袋的照片不上傳</span></li>
+        <li><b>封鎖不會被發現</b><span>被封鎖的人看到的畫面，跟「彼此不是好友」一模一樣</span></li>
+      </ul>
     </section>
 
     <section class="sec">
@@ -62,41 +99,46 @@
           <div class="node">Web Push 推播<small>手機收到通知</small></div>
         </div>
       </div></div>
-    </section>
-
-    <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">它會做什麼</span></h2>
-      <ul class="feat">
-        <li><b>沖煮紀錄</b><span>豆子、濾杯、研磨度、粉量、水溫和時間，自動算粉水比，可以一鍵再沖一杯</span></li>
-        <li><b>風味輪</b><span>點選喝到的風味</span></li>
-        <li><b>豆子管理</b><span>產地、焙度和烘焙日，自動算養豆天數</span></li>
-        <li><b>統計</b><span>評分趨勢和器材比較</span></li>
-        <li><b>產地地圖</b><span>在世界地圖上看喝過的產區，收錄 32 國的產地介紹</span></li>
-        <li><b>拉花紀錄</b><span>從四個項目自評</span></li>
-        <li><b>分享圖片</b><span>產生 IG 貼文和限時動態尺寸的圖片</span></li>
-        <li><b>咖啡社群</b><span>加好友、分享紀錄、按讚和留言</span></li>
-      </ul>
-      <p class="more">沒有做計時器：手沖用的電子秤已經有了。</p>
+      <div class="prose">
+        <p>App 是純 HTML、CSS 和 JavaScript，不用框架。畫面、邏輯和資料分成三層，畫面不能直接碰資料庫。所有檔案都會先存在手機上，所以沒有網路也能開。</p>
+        <p>社群功能是選用的，後端放在 Supabase。因為網頁裡的金鑰誰都看得到，所有權限檢查都做在資料庫裡，不靠 App 的畫面來擋。</p>
+      </div>
     </section>
 
     <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat stuck.md</span><span class="t">卡關的地方</span></h2>
       <div class="issues">
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
-          <h3>照片裡藏著拍攝位置</h3>
-          <p>手機照片常帶著拍攝地點，在家拍一張分享出去，就等於公開住在哪裡。所以照片會先在手機上重新存一次，把這些資訊全部去掉。</p>
+          <h3>網頁裡的金鑰是公開的</h3>
+          <p>社群功能的金鑰一定會出現在網頁裡，任何人都看得到。如果只在 App 畫面上限制（例如字數、每天能上傳幾筆），有心人跳過 App、直接呼叫後端就能繞過。所以每一條限制都寫在資料庫裡：每張資料表預設全部拒絕，只開放該開的；長度、範圍和每日上限也在資料庫檢查。每次改權限，都要加一個「用 A 的帳號讀寫 B 的資料一定會失敗」的測試。</p>
         </div></article>
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
+          <h3>照片裡藏著拍攝位置</h3>
+          <p>手機照片常常帶著拍攝的 GPS 位置。在家沖咖啡拍一張分享出去，等於把住在哪裡也一起公開了。所以照片在手機上就重新存成新的 JPEG，只留最基本的資訊，其他全部去掉；上傳前還會再檢查一次，不符合就重新處理。我也用自動化測試確認，處理後的照片裡沒有任何多餘的資訊。</p>
+        </div></article>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #3</span></div><div class="win-body">
           <h3>在 LINE 裡匯出備份，顯示成功卻沒有檔案</h3>
-          <p>LINE 的內建瀏覽器會忽略下載。改成用手機的分享功能交出檔案，分享成功才算備份完成。</p>
+          <p>有使用者回報：在 LINE 裡開 App、按匯出備份，畫面說成功了，手機裡卻找不到檔案；App 還記成「已備份」，備份提醒就不再出現。原因是 LINE 的內建瀏覽器會忽略下載，而且它的資料跟 Safari 是分開的。後來在內建瀏覽器裡改用手機的分享功能交出檔案，確定分享完成才算備份；做不到的話，就明確顯示「還沒備份」，並建議改用 Safari 或 Chrome 開。</p>
         </div></article>
       </div>
     </section>
 
     <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat next.md</span><span class="t">接下來</span></h2>
+      <ul class="feat">
+        <li><b>沖煮手法</b><span>記錄悶蒸、分段注水、攪拌這些步驟</span></li>
+        <li><b>豆子心得</b><span>喝完一包寫一段總評，下次買豆可以回頭看</span></li>
+        <li><b>每週／每月回顧</b><span>沖了幾杯、最愛的豆子、評分最高的一杯</span></li>
+        <li><b>外面喝的咖啡</b><span>在咖啡廳喝到的也能記</span></li>
+        <li><b>評分升級</b><span>參考 SCA 杯測表，加一個進階的評分模式</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">做完的感想</span></h2>
       <div class="prose">
-        <p>做給別人用的東西，隱私要想得很細。例如被封鎖的人看到的畫面，要跟「不是好友」一模一樣。</p>
+        <p>瀏覽器的限制比想像中多：在 iPhone 用 Safari 開的網頁，超過 7 天沒打開，資料就可能被清掉，從主畫面開的才不會。所以 App 會看是什麼手機、什麼瀏覽器，引導大家加到主畫面。</p>
+        <p>真的有人在用之後，每一則回饋我都整理成文件：發生什麼事、為什麼、可以怎麼修、最後怎麼決定。</p>
       </div>
     </section>
 
@@ -118,6 +160,6 @@
   </div>
 </footer>
 
-<script src="../assets/main.js?v=20261129g"></script>
+<script src="../assets/main.js?v=20261129h"></script>
 </body>
 </html>

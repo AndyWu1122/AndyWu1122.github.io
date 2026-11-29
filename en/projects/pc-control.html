@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=20261129g">
+<link rel="stylesheet" href="../../assets/style.css?v=20261129h">
 </head>
 <body data-root="../">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,8 +43,21 @@
     <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">Why I built it</span></h2>
       <div class="prose">
-        <p>When I'm away from home I sometimes want to wake my desktop or shut down a laptop I forgot to turn off, so I built a control panel I can use from my phone.</p>
+        <p>When I'm away from home I sometimes want to wake up my desktop, or I realize I left the laptop on. I wanted to handle that with one tap on my phone instead of going home.</p>
+        <p>Later I added device status, server stats and a camera view, and it became the control panel for my home computers.</p>
       </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">Features</span></h2>
+      <ul class="feat">
+        <li><b>Device status</b><span>One card per device, updated every 5 seconds (the laptop is checked every 30 seconds)</span></li>
+        <li><b>Wake the desktop</b><span>Sends a Wake-on-LAN magic packet, and the desktop's network card powers it on</span></li>
+        <li><b>Remote shutdown</b><span>The desktop shuts down right away; the laptop counts down 60 seconds so anyone still using it can cancel</span></li>
+        <li><b>Action log</b><span>Every action is recorded with its time, type and result; the last 20 are shown on the page</span></li>
+        <li><b>Server status</b><span>CPU, memory, disk usage and uptime</span></li>
+        <li><b>Camera view</b><span>FFmpeg reads a USB camera and turns it into a stream the page can play; it starts when someone watches and stops when the last viewer leaves</span></li>
+      </ul>
     </section>
 
     <section class="sec">
@@ -60,18 +73,10 @@
           </div>
         </div>
       </div></div>
-    </section>
-
-    <section class="sec">
-      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">What it does</span></h2>
-      <ul class="feat">
-        <li><b>Device status</b><span>Updated every 5 seconds, one card per device</span></li>
-        <li><b>Wake the desktop</b><span>With Wake-on-LAN</span></li>
-        <li><b>Shut down the laptop</b><span>60-second countdown, cancellable</span></li>
-        <li><b>Action log</b><span>Shows the last 20 actions</span></li>
-        <li><b>Server status</b><span>CPU, memory, disk and uptime</span></li>
-        <li><b>Camera view</b><span>FFmpeg turns it into a stream the page can play</span></li>
-      </ul>
+      <div class="prose">
+        <p>The panel is a Flask web app running on my home server, and it starts automatically at boot. My phone opens it over an encrypted connection, and when I tap a button, the server wakes or shuts down the other computers.</p>
+        <p>Every command that touches a computer is hard-coded. The page can only choose which one to run; it can't pass in anything custom.</p>
+      </div>
     </section>
 
     <section class="sec">
@@ -79,19 +84,31 @@
       <div class="issues">
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
           <h3>Remote shutdown, not remote control</h3>
-          <p>The server has to log in to the laptop to shut it down, so its access is cut to the minimum: that key can only send two commands, shutdown and cancel. Even if it leaked, the worst anyone could do is turn the laptop off.</p>
+          <p>The server has to log in to the laptop to shut it down, which also means a leaked login key could give someone control of the whole laptop. So both sides are restricted: the server only ever sends two hard-coded commands (shutdown and cancel), and on the laptop that key is tied to an allowlist script that only accepts those two. It can't open a command line, can't forward connections and only accepts connections from the server. Even if the key leaked, the most anyone could do is turn the laptop off.</p>
         </div></article>
         <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
-          <h3>The desktop wouldn't wake up</h3>
-          <p>Wake-on-LAN suddenly stopped working, and pressing the power button gave no display either. Comparing the action log with the connection log showed it wasn't the software. The desktop's hardware had failed.</p>
+          <h3>The desktop was on, but the panel said offline</h3>
+          <p>After waking the desktop with Wake-on-LAN, the panel still showed it as offline. Two things had stacked up: the router had given the desktop a new local address, and Windows doesn't answer ping by default. Now the panel checks by connecting to the shutdown service on the desktop over the encrypted network, whose address doesn't change when the router hands out a new one.</p>
+        </div></article>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #3</span></div><div class="win-body">
+          <h3>Won't wake: a setting, or broken hardware?</h3>
+          <p>One day Wake-on-LAN got no response at all. Pressing the power button by hand, the fans and lights came on but the screen stayed blank. I compared the panel's action log with the connection log: the last wake had worked, the desktop dropped offline about 10 minutes after booting, and the panel hadn't sent any shutdown command in that time. So the problem wasn't the server or network settings. The desktop had a hardware fault and was stuck in its power-on self-test, and the panel itself needed no changes.</p>
         </div></article>
       </div>
     </section>
 
     <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat next.md</span><span class="t">What's next</span></h2>
+      <ul class="feat">
+        <li><b>Once the desktop is repaired</b><span>Redo the network card's wake settings and the BIOS Wake-on-LAN option, then test waking and shutting down end to end</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
       <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">Afterthoughts</span></h2>
       <div class="prose">
-        <p>With a complete action log, I don't have to guess when something goes wrong.</p>
+        <p>Integrating with Windows involves lots of small details: PowerShell takes a long time to start on the first connection, so timeouts need to be longer, and the Chinese-language shutdown command prints its output in a different encoding that needs special handling to avoid garbled text.</p>
+        <p>A complete action log is the foundation for tracking down problems. When the desktop broke, without the log I could only have guessed.</p>
       </div>
     </section>
 
@@ -113,6 +130,6 @@
   </div>
 </footer>
 
-<script src="../../assets/main.js?v=20261129g"></script>
+<script src="../../assets/main.js?v=20261129h"></script>
 </body>
 </html>
