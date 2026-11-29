@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261129b">
+<link rel="stylesheet" href="assets/style.css?v=20261129c">
 </head>
 <body data-root="">
 <a class="skip" href="#main">跳到內容</a>
@@ -130,15 +130,28 @@
         </div></article>
 
         <article class="win proj"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/pc-control</span></div><div class="win-body">
-          <div class="viz" aria-hidden="true">
-            <div class="rack-h"><span>$ pc-control status</span><b>● 3 online</b></div>
-            <ul class="devs">
-              <li><i class="on"></i><span class="n">伺服器</span><span class="s">online</span><span class="b">狀態</span></li>
-              <li><i class="on"></i><span class="n">筆電</span><span class="s">online</span><span class="b">關機</span></li>
-              <li><i class="off"></i><span class="n">桌機</span><span class="s">offline</span><span class="b wake">Wake</span></li>
-              <li><i class="on"></i><span class="n">攝影機</span><span class="s">live</span><span class="b">看畫面</span></li>
-            </ul>
-            <p class="pkt">→ magic packet：FF×6 ＋ 桌機 MAC×16，廣播到 port 9</p>
+          <div class="viz viz-flow" aria-hidden="true">
+            <svg class="flow" viewBox="0 0 420 230">
+              <path id="pcw-a" class="wire" d="M76 115 L150 115"/>
+              <path id="pcw-b" class="wire" d="M262 100 C290 100 290 52 312 52"/>
+              <path id="pcw-c" class="wire" d="M262 130 C290 130 290 178 312 178"/>
+              <rect class="box" x="8" y="80" width="68" height="70" rx="12"/><text x="42" y="112" text-anchor="middle">手機</text><text class="dim" x="42" y="133" text-anchor="middle">按按鈕</text>
+              <rect class="box hot" x="150" y="78" width="112" height="74" rx="8"/><text x="206" y="108" text-anchor="middle">pc-control</text><text class="dim" x="206" y="129" text-anchor="middle">Flask · 伺服器</text>
+              <text class="dim" x="113" y="104" text-anchor="middle">Tailscale</text>
+              <rect class="box" x="312" y="20" width="100" height="64" rx="8"/>
+              <rect class="scr" x="322" y="30" width="34" height="24" rx="2"/><rect class="stand" x="334" y="56" width="10" height="6"/>
+              <text x="364" y="47">桌機</text><text class="dim" x="322" y="76">Wake-on-LAN</text>
+              <rect class="box" x="312" y="146" width="100" height="64" rx="8"/>
+              <circle class="ring-bg" cx="336" cy="172" r="12"/><circle class="ring-fg" cx="336" cy="172" r="12" pathLength="100"/>
+              <text class="sec" x="336" y="175.5" text-anchor="middle">60s</text>
+              <text x="356" y="177">筆電</text><text class="dim" x="322" y="202">SSH 白名單</text>
+              <text class="dim" x="298" y="40" text-anchor="end">magic packet</text>
+              <text class="dim" x="298" y="200" text-anchor="end">shutdown /s /t 60</text>
+              <circle class="pkt-p" r="4"><animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.06;.18;1" calcMode="linear"><mpath href="#pcw-a" xlink:href="#pcw-a"/></animateMotion></circle>
+              <circle class="pkt-g" r="4"><animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.2;.5;1" calcMode="linear"><mpath href="#pcw-b" xlink:href="#pcw-b"/></animateMotion></circle>
+              <circle class="pkt-s" r="4"><animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.12;.3;1" calcMode="linear"><mpath href="#pcw-c" xlink:href="#pcw-c"/></animateMotion></circle>
+            </svg>
+            <span class="viz-cap">桌機收到 magic packet 開機；筆電只收得到兩個指令</span>
           </div>
           <div class="txt">
             <h3>homelab 控制台<small>pc-control/</small></h3>
@@ -229,6 +242,6 @@
   </div>
 </footer>
 
-<script src="assets/main.js?v=20261129b"></script>
+<script src="assets/main.js?v=20261129c"></script>
 </body>
 </html>

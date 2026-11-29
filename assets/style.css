@@ -137,8 +137,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* ---------- 專案小動畫 ---------- */
 .viz{position:relative;background:var(--x-bg);color:var(--x-fg);border-radius:8px;overflow:hidden;min-height:200px;font-family:var(--mono)}
 .viz-cap{position:absolute;right:10px;bottom:8px;font-size:11px;color:var(--x-dim)}
-.rack-h{display:flex;justify-content:space-between;gap:8px;padding:12px 14px 10px;font-size:12px;color:var(--x-dim)}
-.rack-h b{color:var(--x-g1);font-weight:400}
 @keyframes led{0%,46%,54%,100%{opacity:1}50%{opacity:.2}}
 @keyframes act{50%{opacity:.25}}
 
@@ -197,18 +195,25 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .map-legend{position:absolute;left:12px;bottom:8px;font-size:11px;color:var(--x-dim);display:flex;gap:12px}
 .map-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
 
-.devs{list-style:none;margin:0;padding:0 14px 44px;display:grid;gap:6px}
-.devs li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;font-size:12.5px;padding:8px 12px;border:1px solid var(--x-line);border-radius:6px;background:var(--x-bg2)}
-.devs i{width:8px;height:8px;border-radius:50%}
-.devs i.on{background:var(--x-g1);box-shadow:0 0 8px var(--x-g1)}
-.devs i.off{background:transparent;border:1px solid var(--x-dim)}
-.devs .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--sans)}
-.devs .s{color:var(--x-dim)}
-.devs .b{color:var(--x-fg);border:1px solid var(--x-line);border-radius:4px;padding:1px 8px;font-size:11.5px}
-.devs .b.wake{border-color:var(--x-g3);color:var(--x-g3);animation:wake 3.2s ease-in-out infinite}
-@keyframes wake{0%,60%,100%{box-shadow:none}70%{box-shadow:0 0 0 4px rgba(227,187,79,.25)}}
-.pkt{position:absolute;left:14px;right:14px;bottom:12px;font-size:11px;color:var(--x-g3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:pkt 3.2s ease-in-out infinite}
-@keyframes pkt{0%,62%{opacity:.35}72%,92%{opacity:1}100%{opacity:.35}}
+/* pc-control：運作流程（Andy 2026-11-29 選草稿 B）。手機 → 伺服器 → magic packet 叫醒桌機、SSH 讓筆電倒數關機，8 秒一輪 */
+.viz-flow{padding:10px 8px 28px}
+.flow{width:100%;height:auto;display:block;font-family:var(--mono)}
+.flow .box{fill:var(--x-bg2);stroke:var(--x-edge);stroke-width:1.2}
+.flow .hot{stroke:var(--x-g1)}
+.flow text{fill:var(--x-fg);font-size:14px}
+.flow .dim{fill:var(--x-dim);font-size:11.5px}
+.flow .sec{fill:var(--x-g3);font-size:9px}
+.flow .wire{fill:none;stroke:var(--x-edge);stroke-width:1.5;stroke-dasharray:4 4}
+.flow .pkt-p{fill:var(--x-g1)}
+.flow .pkt-g{fill:var(--x-g3)}
+.flow .pkt-s{fill:var(--x-g2)}
+.flow .stand{fill:var(--x-edge)}
+.flow .scr{fill:#0b1220;stroke:var(--x-edge);animation:screen 8s infinite}
+@keyframes screen{0%,50%{fill:#0b1220}56%,92%{fill:#1d4ed8}97%,100%{fill:#0b1220}}
+.flow .ring-bg{fill:none;stroke:var(--x-line);stroke-width:3}
+.flow .ring-fg{fill:none;stroke:var(--x-g3);stroke-width:3;stroke-linecap:round;stroke-dasharray:100 100;transform:rotate(-90deg);transform-origin:center;transform-box:fill-box;animation:count 8s linear infinite}
+@keyframes count{0%,30%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+.viz-flow .viz-cap{left:10px;text-align:right}
 
 /* coffee-log：沖煮紀錄＋咖啡產地點陣地圖 */
 .viz-coffee{padding:14px 14px 30px;display:grid;gap:12px}
@@ -312,7 +317,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .blk,.tick-track,.notif,.dot,.dot.gh::after,.devs .b.wake,.pkt,.unit .ports i.on,.leds i,.bays i::after,.om .ring{animation:none!important}
+  .blk,.tick-track,.notif,.dot,.dot.gh::after,.flow .scr,.flow .ring-fg,.unit .ports i.on,.leds i,.bays i::after,.om .ring{animation:none!important}
   .om .ring{opacity:0}
   .proj,.cta a,.cta button{transition:none}
 }

@@ -100,6 +100,9 @@
     resize(); start();
   }
 
+  // SVG 的 animateMotion 不吃 CSS 的 prefers-reduced-motion，要自己停
+  if (reduce) document.querySelectorAll("svg.flow").forEach((s) => { if (s.pauseAnimations) { s.pauseAnimations(); s.setCurrentTime && s.setCurrentTime(0); } });
+
   /* ---------- 4. 咪咪 ---------- */
   const catCv = $("cat-cv");
   const catCtx = catCv && catCv.getContext ? catCv.getContext("2d") : null;
