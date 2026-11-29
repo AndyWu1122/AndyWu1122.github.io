@@ -153,7 +153,7 @@
     skills: ["後端：Python（Flask、FastAPI）、Node.js（Express、Socket.IO）、SQLite",
              "系統與網路：Linux、Docker、Proxmox、systemd、Nginx、Tailscale、DNS",
              "前端：HTML、CSS、JavaScript、PWA、Leaflet", "硬體：C、Arduino、OpenCV"],
-    contact: ["GitHub  github.com/（帳號待填）", "Email   （待決定）"]
+    contact: ["GitHub  github.com/AndyWu1122"]
   };
   document.body.insertAdjacentHTML("beforeend",
     '<button class="fab" id="fab" aria-haspopup="dialog"><b>›_</b> 終端機</button>' +
