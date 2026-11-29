@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GPS 鬼抓人 · Andy</title>
+<meta name="description" content="在校園裡實地玩的多人手機網頁遊戲：GPS 定位、Socket.IO 即時同步、雷達、QR 抓人，伺服器端防作弊。">
+<meta name="theme-color" content="#0a101a">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">跳到內容</a>
+
+<nav class="nav" aria-label="頁面導覽">
+  <div class="wrap">
+    <a class="nav-brand" href="../index.html">andy@ncku:~$</a>
+    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#skills">~/skills</a><a href="../index.html#contact">~/contact</a></div>
+    <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
+  </div>
+  <span class="nav-bar" id="nav-bar"></span>
+</nav>
+
+<header class="d-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / gps-tag</p>
+    <h1>GPS 鬼抓人<small>$ cd ~/projects/gps-tag</small></h1>
+    <p class="one">在校園裡實地玩的多人手機網頁遊戲。</p>
+    <dl class="stats"><div><dt>GPS 回報</dt><dd>每 3 秒</dd></div><div><dt>雷達</dt><dd>每 2 分鐘</dd></div><div><dt>測試</dt><dd>140+ 個</dd></div><div><dt>狀態</dt><dd>開發中</dd></div></dl>
+    <ul class="tags"><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">Leaflet</li><li class="tag">PWA</li><li class="tag">Docker</li><li class="tag">nginx</li></ul>
+  </div>
+</header>
+
+<main class="d-main" id="main">
+  <div class="wrap">
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
+      <div class="prose">
+        <p>想跟朋友在校園裡玩真人版的鬼抓人，而且要比單純用跑的更有策略：鬼看不到人在哪裡，只能靠雷達每隔一段時間掃到的模糊範圍去猜；人要邊躲邊解任務、找撤離點。</p>
+        <p>做成網頁，大家打開網址就能加入，不用裝 App。抓人的方式是用手機掃對方螢幕上的 QR code，一定要真的追到面前才算。</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">架構</span></h2>
+      <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
+        <div class="arch">
+          <div class="row">
+            <div class="node">玩家的手機<small>GPS 每 3 秒回報</small></div>
+            <div class="node">鬼的手機<small>掃 QR 抓人</small></div>
+            <div class="node">主持人<small>看全場、可以暫停</small></div>
+          </div>
+          <div class="arr">↕ Socket.IO（WebSocket）</div>
+          <div class="node">nginx 容器<small>對外只開這一個</small></div>
+          <div class="arr">↕ 封閉的 Docker 網路</div>
+          <div class="box">
+            <div class="lbl">遊戲伺服器（Node.js）</div>
+            <div class="row">
+              <div class="node">遊戲規則<small>純函式，好測試</small></div>
+              <div class="node hot">可見性過濾<small>依角色決定每個人能看到什麼</small></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">有哪些玩法</span></h2>
+      <ul class="feat">
+        <li><b>雷達</b><span>每 2 分鐘給鬼看 10 秒模糊圓，鬼越多掃得越慢</span></li>
+        <li><b>接近警告</b><span>鬼在 50 公尺內，人的手機會震動、畫面變紅</span></li>
+        <li><b>QR 抓人</b><span>鬼掃人的 QR code，還會檢查兩個人的距離</span></li>
+        <li><b>縮圈</b><span>遊戲範圍會隨時間變小，出界的人位置會被公開</span></li>
+        <li><b>任務點、撤離點</b><span>人完成任務後撤離點才會出現，撤離成功就贏</span></li>
+        <li><b>道具、技能、叛徒</b><span>誘餌、地雷、隱身，還有混在人裡面的叛徒</span></li>
+        <li><b>主持人模式</b><span>房主不下場，可以看全場、暫停遊戲</span></li>
+        <li><b>賽後回放</b><span>遊戲結束才給所有人的軌跡，邊看邊檢討</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> grep -i "坑" DEVLOG.md</span><span class="t">遇到的問題</span></h2>
+      <div class="issues">
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #1</span></div><div class="win-body">
+          <h3>怎麼防止有人打開開發者工具偷看別人的位置</h3>
+          <dl>
+            <dt>問題</dt><dd>網頁遊戲的程式碼和網路訊息，玩家都看得到。只要伺服器把別人的座標送到手機上，就算畫面沒顯示，也能被翻出來。</dd>
+            <dt>做法</dt><dd>送給前端的遊戲資料，全部只從一個函式產生，依角色過濾：人收不到任何其他玩家的座標；鬼只收得到雷達的模糊圓和出界的人。新增欄位前先想「誰可以看到、什麼時候」。</dd>
+            <dt>驗證</dt><dd>寫了真的開連線的防作弊測試，檢查每個玩家收到的「所有」訊息裡有沒有不該有的東西。</dd>
+          </dl>
+        </div></article>
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #2</span></div><div class="win-body">
+          <h3>模糊圓看久了，可以推回真實位置</h3>
+          <dl>
+            <dt>問題</dt><dd>雷達給鬼看的是偏移過的圓，不是精確座標。但如果每秒都重新隨機偏移一次，鬼只要一直盯著，把圓心平均起來就能算出人的真實位置。</dd>
+            <dt>做法</dt><dd>偏移在判定的那一刻算一次就固定，之後不再重抽。圓上也不帶名字、順序打亂，對不上玩家列表。</dd>
+          </dl>
+        </div></article>
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #3</span></div><div class="win-body">
+          <h3>實地玩才發現：開局大家站在一起，警告一直響</h3>
+          <dl>
+            <dt>發生什麼</dt><dd>在校園試玩時，開局大家都站在同一個地方，所有人的「鬼在附近」警告響個不停。主持人也沒辦法提早結束遊戲。</dd>
+            <dt>怎麼解決</dt><dd>躲藏期間關掉接近警告，鬼這段時間也拿不到任何人的位置；主持人畫面加上「結束」按鈕。電腦上的模擬測不出這種問題，一定要真的出去玩。</dd>
+          </dl>
+        </div></article>
+
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat learned.md</span><span class="t">學到的事</span></h2>
+      <div class="prose">
+        <p>把遊戲規則寫成純函式（輸入狀態和時間、回傳結果），不直接碰網路連線，測試就很好寫，100 多個測試幾秒鐘就跑完。</p>
+        <p>部署時，遊戲伺服器的容器放在一個封閉的網路裡，連不到我家的其他機器。就算哪天被攻破，影響也只在這個遊戲裡。</p>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="其他專案">
+      <a href="task-dashboard.html">← 上一個：每日晨報</a>
+      <a href="../index.html#projects">回到所有專案 →</a>
+    </nav>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cat-track" id="cat-track">
+      <button class="cat" id="cat" type="button" aria-label="咪咪（點一下）"><canvas id="cat-cv" width="15" height="9"></canvas></button>
+      <div class="bubble" id="bubble" hidden></div>
+    </div>
+    <p>© 2026 Andy · 純 HTML／CSS 手刻 · 放在 GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

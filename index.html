@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Andy · 成大電機</title>
+<meta name="description" content="Andy，成大電機系學生。在家裡的舊筆電上架 homelab，做了每日晨報、GPS 鬼抓人等自己和家人會用的工具。">
+<meta property="og:title" content="Andy · 成大電機">
+<meta property="og:description" content="在家裡的舊筆電上架伺服器，寫給自己和家人用的工具。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a101a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="">
+<a class="skip" href="#main">跳到內容</a>
+
+<nav class="nav" aria-label="頁面導覽">
+  <div class="wrap">
+    <a class="nav-brand" href="#top">andy@ncku:~$</a>
+    <div class="nav-links"><a href="#about">~/about</a><a href="#projects">~/projects</a><a href="#skills">~/skills</a><a href="#contact">~/contact</a></div>
+    <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
+  </div>
+  <span class="nav-bar" id="nav-bar"></span>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="monitor" aria-hidden="true"></canvas>
+  <div class="legend" aria-hidden="true"><span><i style="background:var(--x-g1)"></i>cpu</span><span><i style="background:var(--x-g2)"></i>mem</span><span><i style="background:var(--x-g3)"></i>net</span></div>
+  <div class="wrap">
+    <p class="prompt">andy@ncku:~$ <span id="typed">whoami</span></p>
+    <h1 class="hero-name">Andy<span class="blk" aria-hidden="true"></span></h1>
+    <p class="hero-lead">成大電機系學生。在家裡一台沒電池的舊筆電上架伺服器，寫給自己和家人用的工具。</p>
+    <ul class="chips"><li>成大電機</li><li>Linux</li><li>後端</li><li>homelab</li></ul>
+    <div class="cta"><a class="pri" href="#projects">看作品 ↓</a><button class="sec" type="button" data-open-term>› 打開終端機</button></div>
+    <p class="hint" id="hint">↖ 滑鼠移過去，CPU 會飆高</p>
+  </div>
+</header>
+
+<div class="tick" aria-label="homelab 狀態">
+  <div class="tick-track">
+    <span>Proxmox VE 9.2<b>●</b></span><span>10+ 個 Docker 服務<b>●</b></span><span>每天 03:00 自動備份<b>●</b></span><span>restic 異地備份<b>●</b></span><span>每 5 分鐘心跳<b>●</b></span><span>晨報 06:30 準時送達<b>●</b></span><span>閒置 CPU ≈1.9 W<b>●</b></span><span>全家共用 AdGuard DNS<b>●</b></span><span>GPS 鬼抓人 ready<b>●</b></span>
+    <span aria-hidden="true">Proxmox VE 9.2<b>●</b></span><span aria-hidden="true">10+ 個 Docker 服務<b>●</b></span><span aria-hidden="true">每天 03:00 自動備份<b>●</b></span><span aria-hidden="true">restic 異地備份<b>●</b></span><span aria-hidden="true">每 5 分鐘心跳<b>●</b></span><span aria-hidden="true">晨報 06:30 準時送達<b>●</b></span><span aria-hidden="true">閒置 CPU ≈1.9 W<b>●</b></span><span aria-hidden="true">全家共用 AdGuard DNS<b>●</b></span><span aria-hidden="true">GPS 鬼抓人 ready<b>●</b></span>
+  </div>
+</div>
+
+<main class="main" id="main">
+  <div class="wrap">
+
+    <section class="sec" id="about">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat about.md</span><span class="t">關於我</span></h2>
+      <div class="about">
+        <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/about.md</span></div><div class="win-body">
+          <p class="big">我喜歡把每天會用到的東西自己做出來：早上的晨報、持股提醒、跟同學在校園玩的鬼抓人。這些都跑在我自己架的 homelab 上，從裝 Proxmox、設定 Docker 到異地備份，都是一邊踩坑一邊學起來的。現在在補 Linux 和後端的基本功。</p>
+        </div></div>
+        <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/now.txt</span></div><div class="win-body">
+          <ul class="now">
+            <li><span>正在學</span>Linux、後端、網路</li>
+            <li><span>正在做</span>這個網頁、GPS 鬼抓人第三批功能</li>
+            <li><span>想試試</span>用 Whisper 把上課錄音轉成文字</li>
+          </ul>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="projects">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls projects/</span><span class="t">做過的東西</span></h2>
+      <div class="grid">
+
+        <article class="win proj"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/homelab</span></div><div class="win-body">
+          <div class="viz" aria-hidden="true">
+            <div class="rack-h"><span>$ docker ps</span><b>● 10 running</b></div>
+            <ul class="rack">
+              <li class="ct"><i style="animation-delay:0s"></i><span>gitea</span></li>
+              <li class="ct"><i style="animation-delay:-.73s"></i><span>grafana</span></li>
+              <li class="ct"><i style="animation-delay:-1.46s"></i><span>prometheus</span></li>
+              <li class="ct"><i style="animation-delay:-2.19s"></i><span>node-exporter</span></li>
+              <li class="ct"><i style="animation-delay:-.32s"></i><span>uptime-kuma</span></li>
+              <li class="ct"><i style="animation-delay:-1.05s"></i><span>portainer</span></li>
+              <li class="ct"><i style="animation-delay:-1.78s"></i><span>nginx-proxy-mgr</span></li>
+              <li class="ct"><i style="animation-delay:-2.51s"></i><span>homepage</span></li>
+              <li class="ct"><i style="animation-delay:-.64s"></i><span>gps-tag-app</span></li>
+              <li class="ct"><i style="animation-delay:-1.37s"></i><span>gps-tag-nginx</span></li>
+            </ul>
+            <span class="viz-cap">Proxmox 上的 Ubuntu VM</span>
+          </div>
+          <div class="txt">
+            <h3>家裡的伺服器<small>homelab/</small></h3>
+            <p class="one">一台舊電競筆電，裝 Proxmox 變成全家的伺服器。</p>
+            <p class="desc">上面跑 Gitea、Grafana＋Prometheus 監控、Uptime Kuma、Nginx 反向代理，還有全家共用、擋廣告的 AdGuard DNS。每天 03:00 自動備份，再用 restic 加密推到另一台筆電做異地備份；每 5 分鐘送一次心跳，主機掛掉會寄信通知。</p>
+            <dl class="stats"><div><dt>服務</dt><dd>10+ 個</dd></div><div><dt>備份</dt><dd>每天 03:00</dd></div><div><dt>閒置 CPU</dt><dd>≈1.9 W</dd></div></dl>
+            <ul class="tags"><li class="tag">Proxmox</li><li class="tag">Docker</li><li class="tag">Linux</li><li class="tag">systemd</li><li class="tag">restic</li><li class="tag">Tailscale</li></ul>
+            <a class="go" href="projects/homelab.html">cd homelab →</a>
+          </div>
+        </div></article>
+
+        <article class="win proj"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/task-dashboard</span></div><div class="win-body">
+          <div class="viz viz-phone" aria-hidden="true">
+            <div class="phone">
+              <div class="ph-time">06:30</div>
+              <div class="notif"><header><b>晨報</b><span>現在</span></header>今天 18–24°C，下午可能下雨。電子學作業週五截止。</div>
+              <div class="notif n2"><header><b>咪咪</b><span>現在</span></header>記得帶傘。</div>
+            </div>
+            <span class="viz-cap">畫面示意</span>
+          </div>
+          <div class="txt">
+            <h3>每日晨報<small>task-dashboard/</small></h3>
+            <p class="one">每天早上 6:30 推到手機的個人晨報。</p>
+            <p class="desc">用 Python 抓氣象署天氣、Google 行事曆和 Moodle 作業，交給 Claude Haiku 寫成摘要；作業自動建成 Google Tasks。做成可以裝在手機桌面的 PWA，有推播、日記、持股，還有一隻會講話的桌寵咪咪。</p>
+            <dl class="stats"><div><dt>晨報</dt><dd>06:30</dd></div><div><dt>晚間信件</dt><dd>19:00</dd></div><div><dt>資料來源</dt><dd>氣象署・Google・Moodle</dd></div></dl>
+            <ul class="tags"><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">PWA</li><li class="tag">Web Push</li><li class="tag">Google API</li><li class="tag">LLM</li></ul>
+            <a class="go" href="projects/task-dashboard.html">cd task-dashboard →</a>
+          </div>
+        </div></article>
+
+        <article class="win proj"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/gps-tag</span></div><div class="win-body">
+          <div class="viz viz-map" aria-hidden="true">
+            <div class="map"></div>
+            <i class="dot p1"></i><i class="dot p2"></i><i class="dot p3"></i><i class="dot gh"></i>
+            <div class="map-legend"><span><i style="background:var(--x-g2)"></i>人 3</span><span><i style="background:var(--x-red)"></i>鬼 1</span></div>
+            <span class="viz-cap">畫面示意</span>
+          </div>
+          <div class="txt">
+            <h3>GPS 鬼抓人<small>gps-tag/</small></h3>
+            <p class="one">在校園裡實地玩的多人手機網頁遊戲。</p>
+            <p class="desc">每支手機用 GPS 回報位置，伺服器用 Socket.IO 即時同步，Leaflet 把地圖畫出來。鬼只看得到雷達掃到的模糊範圍，人要邊躲邊解任務。不用裝 App，打開網址就能加入。</p>
+            <dl class="stats"><div><dt>同步</dt><dd>Socket.IO 即時</dd></div><div><dt>地圖</dt><dd>Leaflet＋OSM</dd></div><div><dt>部署</dt><dd>Docker＋nginx</dd></div></dl>
+            <ul class="tags"><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">Leaflet</li><li class="tag">Docker</li></ul>
+            <a class="go" href="projects/gps-tag.html">cd gps-tag →</a>
+          </div>
+        </div></article>
+
+      </div>
+      <p class="more">還有：stock-checkup（持股檢查、Email 提醒）、pc-control（遠端開關機、Wake-on-LAN）、price-tracker（PChome 價格追蹤）</p>
+    </section>
+
+    <section class="sec" id="skills">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat skills.txt</span><span class="t">會用的工具</span></h2>
+      <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/skills.txt</span></div><div class="win-body">
+        <div class="skills">
+          <div><h3>後端</h3><ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">FastAPI</li><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Socket.IO</li><li class="tag">SQLite</li></ul></div>
+          <div><h3>系統與網路</h3><ul class="tags"><li class="tag">Linux</li><li class="tag">Docker</li><li class="tag">Proxmox</li><li class="tag">systemd</li><li class="tag">Nginx</li><li class="tag">Tailscale</li><li class="tag">DNS</li></ul></div>
+          <div><h3>前端</h3><ul class="tags"><li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li><li class="tag">PWA</li><li class="tag">Leaflet</li></ul></div>
+          <div><h3>硬體</h3><ul class="tags"><li class="tag">C</li><li class="tag">Arduino</li><li class="tag">OpenCV</li></ul></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="sec" id="contact">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat contact.txt</span><span class="t">聯絡我</span></h2>
+      <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/contact.txt</span></div><div class="win-body">
+        <div class="contact">
+          <p class="say">想一起做點東西嗎？</p>
+          <dl class="kv"><dt>GitHub</dt><dd>github.com/（帳號待填）</dd><dt>Email</dt><dd>（待決定）</dd></dl>
+        </div>
+      </div></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cat-track" id="cat-track">
+      <button class="cat" id="cat" type="button" aria-label="咪咪（點一下）"><canvas id="cat-cv" width="15" height="9"></canvas></button>
+      <div class="bubble" id="bubble" hidden></div>
+    </div>
+    <p>© 2026 Andy · 純 HTML／CSS 手刻 · 放在 GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

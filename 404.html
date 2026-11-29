@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>找不到頁面 · Andy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<!-- 404 頁可能出現在任何路徑底下，所以這裡用 / 開頭的絕對路徑 -->
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-root="/">
+<main class="nf">
+  <div class="wrap">
+    <p class="cmd"><b>andy@ncku:~$</b> cd <span id="path">這個頁面</span></p>
+    <h1>404</h1>
+    <p>bash: cd: 沒有這個檔案或目錄</p>
+    <p><a href="/">← cd ~ 回首頁</a></p>
+  </div>
+</main>
+<script>document.getElementById("path").textContent = location.pathname;</script>
+<script src="/assets/main.js"></script>
+</body>
+</html>
