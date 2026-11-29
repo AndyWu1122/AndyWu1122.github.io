@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>homelab 控制台 · Andy</title>
+<meta name="description" content="用手機遠端開關家裡的電腦：Flask 網頁、Wake-on-LAN、受限 SSH 金鑰的遠端關機、裝置在線狀態和攝影機畫面。">
+<meta name="theme-color" content="#0a101a">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">跳到內容</a>
+
+<nav class="nav" aria-label="頁面導覽">
+  <div class="wrap">
+    <a class="nav-brand" href="../index.html">andy@ncku:~$</a>
+    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#skills">~/skills</a><a href="../index.html#contact">~/contact</a></div>
+    <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
+  </div>
+  <span class="nav-bar" id="nav-bar"></span>
+</nav>
+
+<header class="d-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / pc-control</p>
+    <h1>homelab 控制台<small>$ cd ~/projects/pc-control</small></h1>
+    <p class="one">用手機遠端開關家裡的電腦。</p>
+    <dl class="stats"><div><dt>在線檢查</dt><dd>每 30 秒</dd></div><div><dt>關機倒數</dt><dd>60 秒，可取消</dd></div><div><dt>操作紀錄</dt><dd>最近 20 筆</dd></div></dl>
+    <ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">Wake-on-LAN</li><li class="tag">SSH</li><li class="tag">PowerShell</li><li class="tag">FFmpeg</li><li class="tag">systemd</li><li class="tag">Tailscale</li></ul>
+  </div>
+</header>
+
+<main class="d-main" id="main">
+  <div class="wrap">
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
+      <div class="prose">
+        <p>人在學校，想用家裡的桌機跑東西，可是它關著；或是出門忘了關筆電。我想要一個手機打開就能按的地方，不用請家人幫忙。</p>
+        <p>後來它成了家裡裝置的「控制台」：誰在線、伺服器狀態、攝影機畫面都在這一頁。</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">架構</span></h2>
+      <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
+        <div class="arch">
+          <div class="node">手機<small>在外面用 Tailscale 連回家</small></div>
+          <div class="arr">↓</div>
+          <div class="node hot">pc-control（Flask，跑在伺服器上）<small>systemd 開機自動啟動</small></div>
+          <div class="row">
+            <div class="col"><div class="arr">↓ Wake-on-LAN 廣播</div><div class="node">桌機<small>網卡收到 magic packet 就開機</small></div></div>
+            <div class="col"><div class="arr">↓ SSH，只能送兩個指令</div><div class="node">筆電（Windows）<small>白名單腳本：只准關機、取消</small></div></div>
+            <div class="col"><div class="arr">↓ FFmpeg 讀 USB 攝影機</div><div class="node">攝影機畫面<small>網頁上即時看</small></div></div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">有哪些功能</span></h2>
+      <ul class="feat">
+        <li><b>裝置在線狀態</b><span>每 30 秒檢查一次，每台一張卡片</span></li>
+        <li><b>Wake-on-LAN</b><span>送 magic packet 叫醒桌機</span></li>
+        <li><b>遠端關機</b><span>筆電倒數 60 秒才關，按錯了還能取消</span></li>
+        <li><b>操作紀錄</b><span>誰、什麼時候、按了什麼、成功沒，網頁上看最近 20 筆</span></li>
+        <li><b>伺服器狀態</b><span>CPU、記憶體、硬碟一眼看完</span></li>
+        <li><b>攝影機畫面</b><span>FFmpeg 讀 USB 攝影機，轉成網頁看得到的串流</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> grep -i "坑" DEVLOG.md</span><span class="t">遇到的問題</span></h2>
+      <div class="issues">
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #1</span></div><div class="win-body">
+          <h3>「遠端關機」怎麼做才不會變成「遠端控制」</h3>
+          <dl>
+            <dt>問題</dt><dd>要讓伺服器能關掉筆電，伺服器就要能登入筆電。如果那把金鑰外流，或網頁被塞進奇怪的參數，等於整台筆電都交出去了。</dd>
+            <dt>做法</dt><dd>三層限制：網頁只送程式裡寫死的兩個指令（<code>shutdown /s /t 60</code>、<code>shutdown /a</code>），用固定參數執行、不經過 shell；筆電那邊這把 SSH 金鑰被綁在一支 PowerShell 白名單腳本上，不能開 shell、不能轉送 port，也只接受從伺服器連過來；網頁的按鈕會檢查請求來源，擋掉別的網站在背景偷送。</dd>
+            <dt>結果</dt><dd>就算金鑰外流，別人最多也只能讓筆電關機。</dd>
+          </dl>
+        </div></article>
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #2</span></div><div class="win-body">
+          <h3>桌機明明開著，卡片一直顯示 Offline</h3>
+          <dl>
+            <dt>發生什麼</dt><dd>用 Wake-on-LAN 叫醒桌機之後，網頁還是顯示離線。</dd>
+            <dt>原因</dt><dd>兩件事疊在一起：路由器用 DHCP 幫桌機換了內網 IP，我記的舊 IP 已經沒人用；而且 Windows 預設不回 ping，就算 IP 對了也測不出來。</dd>
+            <dt>怎麼解決</dt><dd>不再用 ping 判斷。改成透過 Tailscale 直接連桌機上關機服務的 port，連得上就是開著。Tailscale 的位址不會因為 DHCP 改變。</dd>
+          </dl>
+        </div></article>
+
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>issue #3</span></div><div class="win-body">
+          <h3>桌機叫不醒：是設定壞了，還是電腦壞了？</h3>
+          <dl>
+            <dt>發生什麼</dt><dd>有一天 Wake-on-LAN 完全沒反應。請家人按電源，風扇會轉、燈會亮，但螢幕沒畫面。</dd>
+            <dt>怎麼查</dt><dd>把控制台的操作紀錄和 Tailscale 的連線紀錄對時間：最後一次喚醒是成功的，開機約 10 分鐘後桌機就從網路上消失，控制台也沒有送出過關機指令。</dd>
+            <dt>結論</dt><dd>不是伺服器或網路設定的問題，是桌機卡在開機自檢（POST），屬於硬體故障。所以不用改程式，控制台在桌機離線時也能正常回應。</dd>
+          </dl>
+        </div></article>
+
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat learned.md</span><span class="t">學到的事</span></h2>
+      <div class="prose">
+        <p>跟 Windows 打交道有很多眉角：第一次 SSH 進去，PowerShell 冷啟動就要 20 秒以上，逾時要設長一點；中文版 <code>shutdown.exe</code> 的輸出是 Big5 編碼，要用 cp950 解碼才不會變亂碼。</p>
+        <p>有紀錄才查得出問題。如果沒有操作紀錄，桌機壞掉那次我只能猜。</p>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="其他專案">
+      <a href="gps-tag.html">← 上一個：GPS 鬼抓人</a>
+      <a href="../index.html#projects">回到所有專案 →</a>
+    </nav>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cat-track" id="cat-track">
+      <button class="cat" id="cat" type="button" aria-label="咪咪（點一下）"><canvas id="cat-cv" width="15" height="9"></canvas></button>
+      <div class="bubble" id="bubble" hidden></div>
+    </div>
+    <p>© 2026 Andy · 純 HTML／CSS 手刻 · 放在 GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

@@ -70,7 +70,7 @@
       <h2 class="sec-h"><span class="cmd"><b>$</b> ls projects/</span><span class="t">做過的東西</span></h2>
       <div class="grid">
 
-        <article class="win proj"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/homelab</span></div><div class="win-body">
+        <article class="win proj wide"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/homelab</span></div><div class="win-body">
           <div class="viz" aria-hidden="true">
             <div class="rack-h"><span>$ docker ps</span><b>● 10 running</b></div>
             <ul class="rack">
@@ -133,8 +133,29 @@
           </div>
         </div></article>
 
+        <article class="win proj wide flip"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/projects/pc-control</span></div><div class="win-body">
+          <div class="viz" aria-hidden="true">
+            <div class="rack-h"><span>$ pc-control status</span><b>● 3 online</b></div>
+            <ul class="devs">
+              <li><i class="on"></i><span class="n">伺服器</span><span class="s">online</span><span class="b">狀態</span></li>
+              <li><i class="on"></i><span class="n">筆電</span><span class="s">online</span><span class="b">關機</span></li>
+              <li><i class="off"></i><span class="n">桌機</span><span class="s">offline</span><span class="b wake">Wake</span></li>
+              <li><i class="on"></i><span class="n">攝影機</span><span class="s">live</span><span class="b">看畫面</span></li>
+            </ul>
+            <p class="pkt">→ magic packet：FF×6 ＋ 桌機 MAC×16，廣播到 port 9</p>
+          </div>
+          <div class="txt">
+            <h3>homelab 控制台<small>pc-control/</small></h3>
+            <p class="one">用手機遠端開關家裡的電腦。</p>
+            <p class="desc">一個 Flask 網頁：看每台裝置在不在線、用 Wake-on-LAN 叫醒桌機、遠端關掉筆電（倒數 60 秒，期間可以取消），還能看攝影機畫面。關機指令全部寫死在程式裡，筆電那邊的 SSH 金鑰也被綁住，只能執行關機和取消。</p>
+            <dl class="stats"><div><dt>在線檢查</dt><dd>每 30 秒</dd></div><div><dt>關機倒數</dt><dd>60 秒</dd></div><div><dt>操作紀錄</dt><dd>最近 20 筆</dd></div></dl>
+            <ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">Wake-on-LAN</li><li class="tag">SSH</li><li class="tag">PowerShell</li><li class="tag">FFmpeg</li></ul>
+            <a class="go" href="projects/pc-control.html">cd pc-control →</a>
+          </div>
+        </div></article>
+
       </div>
-      <p class="more">還有：stock-checkup（持股檢查、Email 提醒）、pc-control（遠端開關機、Wake-on-LAN）、price-tracker（PChome 價格追蹤）</p>
+      <p class="more">還有：stock-checkup（持股檢查、Email 提醒）、price-tracker（PChome 價格追蹤）</p>
     </section>
 
     <section class="sec" id="skills">
