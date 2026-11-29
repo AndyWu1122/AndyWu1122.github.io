@@ -25,7 +25,7 @@
   ].map(([d, zh, en]) => "* " + d + "  " + (EN ? en : zh));
   const T = EN ? {
     hint: "Tap the screen above to spike the CPU",
-    cat: ["Meow~ did you read today's briefing?", "Have you tried GPS Tag?", "Press ~ to open the terminal", "The server idles at just 1.9 W", "Rumor says typing meow in the terminal does something", "Please don't touch my keyboard", "I live in the morning briefing too", "Never type sudo rm -rf /"],
+    cat: ["Meow~ did you read today's briefing?", "Have you tried GPS Tag?", "Press ~ to open the terminal", "The server idles at just 1.9 W", "Rumor says typing meow in the terminal does something", "Please don't touch my keyboard", "I live in the morning briefing too", "Never type sudo rm -rf /", "Bet you can't catch me. Try tag"],
     projects: { "homelab": "Self-hosted Homelab", "task-dashboard": "Morning Briefing", "gps-tag": "GPS Tag", "pc-control": "Remote Control Panel", "coffee-log": "Coffee Log" },
     files: {
       about: ["I'm Andy, an Electrical Engineering student at NCKU.", "I like turning small everyday annoyances into tools. Most of them run on a server I set up myself."],
@@ -43,7 +43,8 @@
     noProject: (a) => "Project not found: " + a + ". Try ls projects",
     sudo: "andy is not in the sudoers file. This incident will be reported.",
     notFound: (c) => c + ": command not found (type help to see available commands)",
-    secret: ["Shh, these aren't in help:", "  sudo rm -rf /   never do this", "  reboot          restart the server", "  meow            call Mimi's friends"],
+    secret: ["Shh, these aren't in help:", "  sudo rm -rf /   never do this", "  reboot          restart the server", "  meow            call Mimi's friends",
+             "  matrix          code rain", "  htop            see who's eating the CPU", "  tag             catch Mimi", "  brew            make a pour-over", "  hack            hack in (not really)"],
     rmDenied: (f) => "rm: cannot remove '" + f + "': Permission denied (try sudo?)",
     rmMissing: "rm: missing operand (e.g. sudo rm -rf /)",
     rm: { pw: "[sudo] password for andy: ", removed: (f) => "removed '" + f + "'",
@@ -56,10 +57,33 @@
       login: ["andy@ncku login: ", "andy"], done: "Welcome back. Last login: just now"
     },
     meow: { call: "Calling Mimi's friends…", say: "meow", done: "Meow. Those were all Mimi's friends." },
+    matrix: { start: "Connecting to the matrix…", msg: "Follow the cat.", done: "The code rain stopped." },
+    htop: {
+      procs: [[42, "Mimi (asleep on the keyboard)", 99, 3.1], [630, "Morning briefing", 6, 8.4], [1124, "GPS Tag server", 4, 5.2], [2718, "Remote control panel", 2, 2.8],
+              [1024, "Coffee machine", 1.5, 0.9], [300, "Backup", 0.8, 1.6], [4242, "htop", 0.6, 0.4], [9999, "Homework", 0, 0.1]],
+      tasks: (up) => "Tasks: 8, 1 running   Uptime: " + up, head: "  PID  CPU%  MEM%  COMMAND", quit: " quit (any key or tap works too)",
+      done: "htop exited. Mimi is still using 99% of the CPU."
+    },
+    tag: {
+      start: "Mimi is loose! Click or tap Mimi to catch", hud: (s) => "Catch Mimi! " + s + "s left", quit: "Give up", meow: "Meow!",
+      caught: (t) => "Caught in " + t + " s!", done: (t) => "You caught Mimi in " + t + " seconds.",
+      away: "Time's up, Mimi got away. Type tag to try again.", quitDone: "Game over. Mimi says come back soon."
+    },
+    brew: {
+      start: "Brewing a pour-over…",
+      steps: [["Grind", "18 g, medium-fine", 1200], ["Bloom", "30 s", 1500], ["Pour ", "250 ml at 92°C", 2200], ["Done ", "careful, it's hot"]],
+      done: "Coffee's ready. The real tasting notes are in the Coffee Log app (open coffee-log)."
+    },
+    hack: {
+      start: "Hacking in… (not really)", progress: "Hacking", retry: "Retrying…", cat: "Mimi: nothing actually happened.",
+      lines: ["Bypassing firewall layer 7", "Decrypting coffee.key", "Downloading more RAM", "Injecting meow.dll", "Cracking the treat cabinet",
+              "Compiling hollywood.exe", "Sweeping bugs under the rug", "Reversing the polarity"],
+      done: "Nothing was hacked. You just watched a cool animation."
+    },
     console: ["Hi, you found me.", "Press ~ on the page to open the terminal, then type ls -a.", "No framework here. The source is at github.com/AndyWu1122/AndyWu1122.github.io"]
   } : {
     hint: "點一下上面的畫面，CPU 會飆高",
-    cat: ["喵～今天的晨報看了嗎？", "要不要玩鬼抓人？", "按 ~ 可以打開終端機", "主人的伺服器閒置只吃 1.9 W", "聽說在終端機打 meow 會有驚喜", "不要摸我的鍵盤", "我也住在晨報裡", "千萬不要打 sudo rm -rf /"],
+    cat: ["喵～今天的晨報看了嗎？", "要不要玩鬼抓人？", "按 ~ 可以打開終端機", "主人的伺服器閒置只吃 1.9 W", "聽說在終端機打 meow 會有驚喜", "不要摸我的鍵盤", "我也住在晨報裡", "千萬不要打 sudo rm -rf /", "你抓得到我嗎？試試 tag"],
     projects: { "homelab": "自架 Homelab", "task-dashboard": "每日晨報", "gps-tag": "GPS 鬼抓人", "pc-control": "遠端控制台", "coffee-log": "咖啡紀錄" },
     files: {
       about: ["我是 Andy，成大電機學生。", "我喜歡把生活裡的小麻煩做成工具，大部分跑在自己架的伺服器上。"],
@@ -77,7 +101,8 @@
     noProject: (a) => "找不到專案 " + a + "，打 ls projects 看有哪些",
     sudo: "andy 不在 sudoers 名單裡，這件事會被回報。",
     notFound: (c) => c + ": command not found（打 help 看可以用的指令）",
-    secret: ["噓，這些 help 裡沒有：", "  sudo rm -rf /   千萬不要", "  reboot          重開機", "  meow            叫咪咪的朋友來"],
+    secret: ["噓，這些 help 裡沒有：", "  sudo rm -rf /   千萬不要", "  reboot          重開機", "  meow            叫咪咪的朋友來",
+             "  matrix          程式碼雨", "  htop            看誰在吃 CPU", "  tag             抓咪咪", "  brew            沖一杯手沖", "  hack            入侵（假的）"],
     rmDenied: (f) => "rm: 無法移除 '" + f + "'：權限不夠（要加 sudo？）",
     rmMissing: "rm: 少了要刪的東西（例如 sudo rm -rf /）",
     rm: { pw: "[sudo] andy 的密碼：", removed: (f) => "已刪除 '" + f + "'",
@@ -90,6 +115,28 @@
       login: ["andy@ncku login: ", "andy"], done: "歡迎回來。上次登入：剛剛"
     },
     meow: { call: "正在呼叫咪咪的朋友…", say: "喵", done: "喵。剛剛那些都是咪咪的朋友。" },
+    matrix: { start: "正在連線到 matrix…", msg: "跟著咪咪走。", done: "程式碼雨停了。" },
+    htop: {
+      procs: [[42, "咪咪（睡在鍵盤上）", 99, 3.1], [630, "每日晨報", 6, 8.4], [1124, "鬼抓人伺服器", 4, 5.2], [2718, "遠端控制台", 2, 2.8],
+              [1024, "咖啡機", 1.5, 0.9], [300, "備份", 0.8, 1.6], [4242, "htop", 0.6, 0.4], [9999, "作業", 0, 0.1]],
+      tasks: (up) => "工作 8 個，1 個執行中   運作時間 " + up, head: "  PID  CPU%  MEM%  指令", quit: " 離開（任意鍵或點一下也可以）",
+      done: "htop 結束。咪咪還是佔著 99% 的 CPU。"
+    },
+    tag: {
+      start: "咪咪跑出來了！用滑鼠或手指點到牠就算抓到", hud: (s) => "抓住咪咪！剩 " + s + " 秒", quit: "放棄", meow: "喵！",
+      caught: (t) => "抓到了！用了 " + t + " 秒", done: (t) => "抓到咪咪了，用了 " + t + " 秒。",
+      away: "時間到，咪咪跑掉了。再打 tag 挑戰一次。", quitDone: "不玩了。咪咪說下次再來。"
+    },
+    brew: {
+      start: "正在沖一杯手沖…",
+      steps: [["磨豆", "18g・中細研磨", 1200], ["悶蒸", "30 秒", 1500], ["注水", "250ml・92°C", 2200], ["完成", "小心燙"]],
+      done: "咖啡好了。真的喝過的紀錄在咖啡紀錄 App（open coffee-log）。"
+    },
+    hack: {
+      start: "正在入侵……（假的）", progress: "入侵中", retry: "再試一次…", cat: "咪咪：其實什麼都沒發生。",
+      lines: ["繞過防火牆第 7 層", "解密 coffee.key", "下載更多 RAM", "注入 meow.dll", "破解罐罐櫃的密碼", "編譯 hollywood.exe", "把 bug 掃到地毯下", "反轉電源極性"],
+      done: "什麼都沒被入侵，你只是看了一段很酷的動畫。"
+    },
     console: ["嗨，被你找到了。", "在頁面上按 ~ 打開終端機，再打 ls -a。", "這個網站沒有用框架，原始碼都在 github.com/AndyWu1122/AndyWu1122.github.io"]
   };
   // 咪咪的 15×9 像素圖（兩格走路動作）：O = 毛色、d = 深色（眼睛、條紋、腳）。頁尾、meow 指令、F12 主控台共用
@@ -287,7 +334,12 @@
       return [T.sudo];
     },
     reboot: () => startEgg(playReboot),
-    meow: () => startEgg(playMeow)
+    meow: () => startEgg(playMeow),
+    matrix: () => startEgg(playMatrix),
+    htop: () => startEgg(playHtop),
+    tag: () => startEgg(playTag, true),   // 要用點的抓咪咪，所以只有按鍵盤才算跳過
+    brew: () => startEgg(playBrew),
+    hack: () => startEgg(playHack)
   };
   CMDS.cd = CMDS.open;
   $("term-form").addEventListener("submit", (e) => {
@@ -327,7 +379,7 @@
   // 播完（或跳過）會把畫面恢復原狀，再打開終端機印一行結語。減少動態效果時只換畫面、不移動。
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   let egg = null;   // 正在播的動畫，同時只播一個
-  function startEgg(play) {
+  function startEgg(play, keysOnly) {
     if (egg) return [];
     const run = { off: false, undo: [], done: "" };
     egg = run;
@@ -350,7 +402,7 @@
       if (run.done) line(run.done, "dim");
       out.scrollTop = out.scrollHeight;
     }
-    setTimeout(() => { if (!run.off) { addEventListener("keydown", skip, true); addEventListener("pointerdown", skip, true); } }, 250);
+    setTimeout(() => { if (!run.off) { addEventListener("keydown", skip, true); if (!keysOnly) addEventListener("pointerdown", skip, true); } }, 250);
     play(run).then(finish, finish);
     return [];
   }
@@ -361,6 +413,44 @@
     return !run.off;
   }
   const box = (el) => el.getBoundingClientRect();
+  const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  // 蓋住整個畫面的 canvas，動畫結束自動移除；拿不到 context 就回傳 null（動畫直接結束）
+  function stage(run, cls) {
+    const cv = el("canvas", cls);
+    const ctx = cv.getContext ? cv.getContext("2d") : null;
+    if (!ctx) return null;
+    document.body.appendChild(cv);
+    run.undo.push(() => cv.remove());
+    const { width: W, height: H } = box(cv), dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    return { cv, ctx, W, H };
+  }
+  // 每種毛色（0 橘、1 灰、2 棕）× 兩格動作的 15×9 小圖，之後放大貼上去
+  function catSprites() {
+    return [["--cat", "--cat-dk"], ["--cat2", "--cat2-dk"], ["--cat3", "--cat3-dk"]].map(([o, d]) => CAT.map((rows) => {
+      const s = el("canvas"); s.width = 15; s.height = 9;
+      const c = s.getContext ? s.getContext("2d") : null;
+      if (!c) return s;
+      const col = { O: tok(o), d: tok(d) };
+      rows.forEach((row, r) => [...row].forEach((ch, x) => { if (col[ch]) { c.fillStyle = col[ch]; c.fillRect(x, r, 1, 1); } }));
+      return s;
+    }));
+  }
+  // canvas 上的圓角對話框；pal 先用 palette() 拿一次顏色，免得每一格都去讀 CSS
+  const palette = () => ({ win: tok("--win"), line: tok("--line"), fg: tok("--fg"), sans: tok("--sans") });
+  function bubble(ctx, pal, text, x, y, size) {
+    ctx.font = "500 " + size + "px " + pal.sans;
+    const w = ctx.measureText(text).width + size * 1.1, h = size * 1.8;
+    ctx.fillStyle = pal.win; ctx.strokeStyle = pal.line; ctx.lineWidth = 1;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y - h, w, h, h / 2); else ctx.rect(x, y - h, w, h);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = pal.fg; ctx.textBaseline = "middle";
+    ctx.fillText(text, x + size * 0.55, y - h / 2);
+  }
 
   // sudo rm -rf /：畫面一塊塊掉下去 → 空白頁上「開玩笑的」→ 從備份長回來
   async function playRm(run) {
@@ -480,39 +570,14 @@
     run.done = M.done;
     if (!(await say(run, M.call, 700))) return;
     term.hidden = true;
-    const cv = document.createElement("canvas");
-    const ctx = cv.getContext ? cv.getContext("2d") : null;
-    if (!ctx) return;
-    cv.className = "egg-cats";
-    document.body.appendChild(cv);
-    run.undo.push(() => cv.remove());
-    const { width: W, height: H } = box(cv), dpr = Math.min(2, devicePixelRatio || 1);
-    cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.imageSmoothingEnabled = false;
-    const css = getComputedStyle(document.documentElement), v = (n) => css.getPropertyValue(n).trim();
-    // 先把每種毛色、每格動作畫成 15×9 的小圖，之後放大貼上去
-    const sprites = [["--cat", "--cat-dk"], ["--cat2", "--cat2-dk"], ["--cat3", "--cat3-dk"]].map(([o, d]) => CAT.map((rows) => {
-      const s = document.createElement("canvas"); s.width = 15; s.height = 9;
-      const c = s.getContext("2d");
-      rows.forEach((row, r) => [...row].forEach((ch, x) => { if (ch !== ".") { c.fillStyle = v(ch === "O" ? o : d); c.fillRect(x, r, 1, 1); } }));
-      return s;
-    }));
-    const bubble = (x, y, size) => {
-      ctx.font = "500 " + size + "px " + v("--sans");
-      const w = ctx.measureText(M.say).width + size * 1.1, h = size * 1.8;
-      ctx.fillStyle = v("--win"); ctx.strokeStyle = v("--line"); ctx.lineWidth = 1;
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(x, y - h, w, h, h / 2); else ctx.rect(x, y - h, w, h);
-      ctx.fill(); ctx.stroke();
-      ctx.fillStyle = v("--fg"); ctx.textBaseline = "middle";
-      ctx.fillText(M.say, x + size * 0.55, y - h / 2);
-    };
+    const st = stage(run, "egg-cats");
+    if (!st) return;
+    const { ctx, W, H } = st, sprites = catSprites(), pal = palette();
     if (reduce) {
       const s = Math.max(6, Math.min(W, H) / 40);
       const x = (W - 15 * s) / 2, y = (H - 9 * s) / 2;
       ctx.drawImage(sprites[0][0], x, y, 15 * s, 9 * s);
-      bubble(x + 12 * s, y - 6, 16);
+      bubble(ctx, pal, M.say, x + 12 * s, y - 6, 16);
       await sleep(1800);
       return;
     }
@@ -541,13 +606,267 @@
           const x = -15 * c.s + (W + 15 * c.s) * p;
           const y = c.y - Math.abs(Math.sin(t * (c.big ? 6 : 11) + c.ph)) * c.s * (c.big ? 0.5 : 1.3);
           ctx.drawImage(sprites[c.coat][Math.floor(t * (c.big ? 5 : 9) + c.ph) % 2], x, y, 15 * c.s, 9 * c.s);
-          if (c.talk && p > 0.3 && p < 0.65) bubble(x + 12 * c.s, y - 4, c.big ? 20 : 13);
+          if (c.talk && p > 0.3 && p < 0.65) bubble(ctx, pal, M.say, x + 12 * c.s, y - 4, c.big ? 20 : 13);
         }
         if (!left) return done();
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
     });
+  }
+
+  // 打字機效果：一個字一個字放進 el（不等它打完）
+  async function typeInto(run, target, text, ms) {
+    target.textContent = "";
+    for (const ch of text) { if (run.off) return; target.textContent += ch; await sleep(ms); }
+  }
+
+  // matrix：整個畫面下起綠色字元雨，中間浮出一句話，再淡掉
+  async function playMatrix(run) {
+    const X = T.matrix;
+    run.done = X.done;
+    if (!(await say(run, X.start, 700))) return;
+    term.hidden = true;
+    const st = stage(run, "egg-rain");
+    if (!st) return;
+    const { cv, ctx, W, H } = st;
+    const bg = tok("--t-bg"), green = tok("--x-g1"), head = tok("--x-fg");
+    const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(bg);
+    const fade = "rgba(" + (m ? [1, 2, 3].map((i) => parseInt(m[i], 16)).join(",") : "12,15,19") + ",0.12)";
+    const fs = W < 600 ? 14 : 16, cols = Math.ceil(W / fs), rows = Math.ceil(H / fs);
+    const CH = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789ANDY";
+    const pick = () => CH[Math.floor(Math.random() * CH.length)];
+    ctx.font = fs + "px " + tok("--mono");
+    ctx.textBaseline = "top";
+    const msg = el("div", "egg-say");
+    msg.hidden = true;
+    document.body.appendChild(msg);
+    run.undo.push(() => msg.remove());
+    if (reduce) {
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = green;
+      for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) if (Math.random() < 0.3) ctx.fillText(pick(), c * fs, r * fs);
+      msg.hidden = false; msg.textContent = X.msg;
+      await sleep(2400);
+      return;
+    }
+    // 每一行字的「頭」在第幾格；負的代表還沒落下來
+    const drops = Array.from({ length: cols }, () => -Math.floor(Math.random() * rows));
+    const t0 = performance.now();
+    let last = 0, shown = false, fading = false;
+    await new Promise((done) => {
+      function frame(now) {
+        if (run.off) return done();
+        const t = (now - t0) / 1000;
+        if (now - last > 55) {
+          last = now;
+          ctx.fillStyle = fade; ctx.fillRect(0, 0, W, H);   // 半透明蓋一層 = 舊的字慢慢變暗
+          for (let i = 0; i < cols; i++) {
+            const y = drops[i] * fs;
+            if (y >= fs) { ctx.fillStyle = bg; ctx.fillRect(i * fs, y - fs, fs, fs); ctx.fillStyle = green; ctx.fillText(pick(), i * fs, y - fs); }
+            if (y >= 0) { ctx.fillStyle = head; ctx.fillText(pick(), i * fs, y); }
+            drops[i]++;
+            if (y > H && Math.random() > 0.95 && t < 4.4) drops[i] = 0;
+          }
+        }
+        if (!shown && t > 1.6) { shown = true; msg.hidden = false; typeInto(run, msg, X.msg, 110); }
+        if (!fading && t > 5.2) { fading = true; cv.style.transition = msg.style.transition = "opacity .8s"; cv.style.opacity = msg.style.opacity = "0"; }
+        if (t > 6.1) return done();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  // htop：終端機變成假的系統監控，咪咪吃掉 99% CPU；按任意鍵（q）或點一下離開，最多 28 秒
+  async function playHtop(run) {
+    const P = T.htop;
+    run.done = P.done;
+    const form = $("term-form"), scr = el("div", "egg-htop");
+    out.hidden = true; form.hidden = true;
+    out.after(scr);
+    run.undo.push(() => { scr.remove(); out.hidden = false; form.hidden = false; });
+    const procs = P.procs.map(([pid, name, cpu, mem]) => ({ pid, name, cpu, mem, base: cpu }));
+    const pad = (v, n) => String(v).padStart(n, " ");
+    // 「CPU [|||||||   ] 99.1%」：前半綠、中間黃、最後紅
+    const meter = (label, pct, cls) => {
+      const row = el("div"), n = Math.round(pct / 5), bar = el("span");
+      row.append(el("span", "b", label + " ["));
+      for (let i = 0; i < 20; i++) bar.append(el("span", i < n ? (cls || (i < 10 ? "g" : i < 16 ? "y" : "r")) : "", i < n ? "|" : " "));
+      row.append(bar, el("span", "b", "] "), pad(pct.toFixed(1), 5) + "%");
+      return row;
+    };
+    const t0 = performance.now();
+    for (let k = 0; k < 40; k++) {
+      if (run.off) return;
+      procs.forEach((p) => { p.cpu = p.base >= 90 ? 97.5 + Math.random() * 2.4 : Math.max(0, p.base * (0.6 + Math.random() * 0.8)); });
+      procs.sort((a, b) => b.cpu - a.cpu);
+      const cpu = Math.min(99.9, procs.reduce((s, p) => s + p.cpu, 0) / 1.12), up = Math.floor((performance.now() - t0) / 1000) + Math.floor(t0 / 1000);
+      const hms = [up / 3600, (up / 60) % 60, up % 60].map((v) => String(Math.floor(v)).padStart(2, "0")).join(":");
+      const rows = [meter("CPU", cpu), meter("MEM", 38 + Math.random() * 4, "c"), el("div", "", P.tasks(hms)), el("div", "", "\u00a0"), el("div", "hd", P.head)];
+      procs.forEach((p, i) => rows.push(el("div", i === 0 ? "sel" : "", pad(p.pid, 5) + " " + pad(p.cpu.toFixed(1), 5) + " " + pad(p.mem.toFixed(1), 5) + "  " + p.name)));
+      const foot = el("div");
+      foot.append(el("span", "k", "q"), P.quit);
+      rows.push(el("div", "", "\u00a0"), foot);
+      scr.replaceChildren(...rows);
+      await sleep(700);
+    }
+  }
+
+  // tag：咪咪在畫面上亂跑、會躲滑鼠或手指，30 秒內點到牠就算抓到
+  async function playTag(run) {
+    const G = T.tag, LIMIT = 30;
+    run.done = G.quitDone;
+    if (!(await say(run, G.start, 1000))) return;
+    term.hidden = true;
+    const st = stage(run, "egg-tag");
+    if (!st) return;
+    const { cv, ctx, W, H } = st, spr = catSprites()[0], pal = palette();
+    const hud = el("div", "egg-hud"), msg = el("span"), quit = el("button", "", G.quit);
+    quit.type = "button";
+    hud.append(msg, quit);
+    document.body.appendChild(hud);
+    run.undo.push(() => hud.remove());
+    const s = W < 600 ? 5 : 6, cw = 15 * s, ch = 9 * s;
+    const top = box(hud).bottom + 8, bottom = H - ch;
+    const cat = { x: (W - cw) / 2, y: (top + bottom) / 2, vx: 0, vy: 0, th: Math.random() * 6.3, dir: 1, ft: 0 };
+    const ptr = { x: -1e4, y: -1e4, at: -1e4 };
+    let result = "", energy = 1, caughtAt = 0, secs = "", jumpAt = 0;
+    const t0 = performance.now();
+    let last = t0;
+    const hop = () => { cat.x = Math.random() * (W - cw); cat.y = top + Math.random() * Math.max(1, bottom - top); };
+    const onMove = (e) => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.at = performance.now(); };
+    cv.addEventListener("pointermove", onMove);
+    cv.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      onMove(e);
+      if (result) return;
+      const pad = e.pointerType === "mouse" ? 10 : 26;   // 手指比較粗，判定放寬一點
+      if (e.clientX > cat.x - pad && e.clientX < cat.x + cw + pad && e.clientY > cat.y - pad && e.clientY < cat.y + ch + pad) {
+        result = "caught"; caughtAt = performance.now();
+        secs = ((caughtAt - t0) / 1000).toFixed(1);
+        msg.textContent = G.caught(secs);
+        run.done = G.done(secs);
+        return;
+      }
+      // 沒點到：咪咪嚇一跳，往反方向衝（減少動態效果時直接換位置）
+      if (reduce) return hop();
+      const dx = cat.x + cw / 2 - e.clientX, dy = cat.y + ch / 2 - e.clientY, d = Math.hypot(dx, dy) || 1;
+      if (d < 260) { cat.vx += dx / d * 900 * energy; cat.vy += dy / d * 900 * energy; }
+    });
+    quit.addEventListener("click", () => { if (!result) result = "quit"; });
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      const img = spr[result === "caught" ? 0 : Math.floor(cat.ft) % 2];
+      if (cat.dir < 0) { ctx.save(); ctx.translate(cat.x + cw, cat.y); ctx.scale(-1, 1); ctx.drawImage(img, 0, 0, cw, ch); ctx.restore(); }
+      else ctx.drawImage(img, cat.x, cat.y, cw, ch);
+      if (result === "caught") bubble(ctx, pal, G.meow, cat.dir > 0 ? cat.x + 11 * s : cat.x - 10, cat.y - 4, 15);
+    }
+    await new Promise((done) => {
+      function frame(now) {
+        if (run.off || result === "quit") return done();
+        if (result === "caught") { draw(); return now - caughtAt > 1600 ? done() : requestAnimationFrame(frame); }
+        const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        if (t > LIMIT) { run.done = G.away; return done(); }
+        msg.textContent = G.hud(Math.ceil(LIMIT - t));
+        energy = Math.max(0.4, 1 - t / 25);   // 越跑越累，後面比較好抓
+        const dx = cat.x + cw / 2 - ptr.x, dy = cat.y + ch / 2 - ptr.y, d = Math.hypot(dx, dy) || 1;
+        const near = now - ptr.at < 1500 && d < 240;
+        if (reduce) {
+          if ((near && d < 150) || now - jumpAt > 1800) { hop(); jumpAt = now; }
+        } else {
+          // 平常：朝一個慢慢轉彎的方向散步；滑鼠或手指靠近就往反方向跑
+          cat.th += (Math.random() - 0.5) * 4 * dt;
+          let ax = (Math.cos(cat.th) * 120 - cat.vx) * 2, ay = (Math.sin(cat.th) * 120 - cat.vy) * 2;
+          if (near) { const k = (240 - d) / 240 * 4000 * energy; ax += dx / d * k; ay += dy / d * k; }
+          cat.vx += ax * dt; cat.vy += ay * dt;
+          const sp = Math.hypot(cat.vx, cat.vy), max = 650 * energy + 100;
+          if (sp > max) { cat.vx *= max / sp; cat.vy *= max / sp; }
+          cat.x += cat.vx * dt; cat.y += cat.vy * dt;
+          // 撞牆會停下來轉頭，被逼到角落就抓得到
+          if (cat.x < 0 || cat.x > W - cw) { cat.x = Math.min(W - cw, Math.max(0, cat.x)); cat.vx *= -0.3; cat.th = Math.PI - cat.th; }
+          if (cat.y < top || cat.y > bottom) { cat.y = Math.min(bottom, Math.max(top, cat.y)); cat.vy *= -0.3; cat.th = -cat.th; }
+          if (Math.abs(cat.vx) > 5) cat.dir = cat.vx > 0 ? 1 : -1;
+          cat.ft += dt * (2 + Math.hypot(cat.vx, cat.vy) / 40);
+        }
+        draw();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  // brew：在終端機裡沖一杯手沖：磨豆 → 悶蒸 → 注水（杯子慢慢滿）→ 冒煙
+  async function playBrew(run) {
+    const B = T.brew;
+    run.done = B.done;
+    if (!(await say(run, B.start, 500))) return;
+    const steam = line(" \n \n ", "egg-steam"), cup = line("", "egg-cup");   // 蒸氣先佔三行，冒煙時杯子才不會跳
+    const CUP = ["   .-----------.", "   |           |--.", "   |           |  |", "   |           |--'", "   \\___________/"];
+    const STEAM = [["      (   )  (", "       ) (   )", "      (   )  ("], ["       ) (   )", "      (   )  (", "       ) (   )"]];
+    // level 0～3：從杯底往上裝幾層
+    const fill = (level) => { cup.textContent = CUP.map((r, i) => (i >= 1 && i <= 3 && 4 - i <= level) ? "   |~~~~~~~~~~~" + r.slice(15) : r).join("\n"); };
+    fill(0);
+    const steps = B.steps, last = steps.length - 1;
+    for (let i = 0; i < last; i++) {
+      const [name, detail, ms] = steps[i], tag = "[" + (i + 1) + "/" + steps.length + "] " + name + " ";
+      const row = line("");
+      for (let p = 0; p <= 10; p++) {
+        row.textContent = tag + "[" + "█".repeat(p) + "░".repeat(10 - p) + "] " + p * 10 + "%";
+        if (i === last - 1) fill(Math.round(p * 3 / 10));
+        out.scrollTop = out.scrollHeight;
+        await sleep(ms / 10); if (run.off) return;
+      }
+      row.textContent = tag + "… " + detail;
+    }
+    line("[" + steps.length + "/" + steps.length + "] " + steps[last][0] + " … " + steps[last][1]);
+    for (let k = 0; k < (reduce ? 1 : 7); k++) {
+      steam.textContent = STEAM[k % 2].join("\n");
+      out.scrollTop = out.scrollHeight;
+      await sleep(reduce ? 1200 : 330); if (run.off) return;
+    }
+  }
+
+  // hack：好萊塢式駭客畫面 → ACCESS DENIED → 再試一次 → ACCESS GRANTED → 咪咪說其實什麼都沒發生
+  async function playHack(run) {
+    const K = T.hack;
+    run.done = K.done;
+    if (!(await say(run, K.start, 600))) return;
+    term.hidden = true;
+    const scr = el("div", "egg-hack"), feed = el("div", "egg-feed"), box2 = el("div", "egg-say");
+    scr.append(feed, box2);
+    document.body.appendChild(scr);
+    run.undo.push(() => scr.remove());
+    const hex = (n) => Array.from({ length: n }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join("");
+    const fake = () => Math.random() < 0.3
+      ? "> " + K.lines[Math.floor(Math.random() * K.lines.length)] + " … " + (Math.random() < 0.85 ? "OK" : "RETRY")
+      : "0x" + hex(8) + "  " + [hex(4), hex(4), hex(4), hex(4)].join(" ") + "  " + hex(12);
+    const push = (n) => { for (let i = 0; i < n; i++) feed.append(el("div", "", fake())); while (feed.childElementCount > 90) feed.firstChild.remove(); };
+    const bar = (p) => K.progress + " [" + "█".repeat(p) + "░".repeat(10 - p) + "] " + String(p * 10).padStart(3, " ") + "%";
+    const show = (text, cls) => { box2.className = "egg-say" + (cls ? " " + cls : ""); box2.textContent = text; };
+    if (reduce) {
+      push(60);
+      show("ACCESS GRANTED", "big");
+      await sleep(1600); if (run.off) return;
+    } else {
+      // 跑進度條，同時程式碼一直往上捲
+      const climb = async (ms) => { for (let p = 0; p <= 10; p++) { show(bar(p)); for (let k = 0; k < 3; k++) { push(2); await sleep(ms / 30); if (run.off) return false; } } return true; };
+      if (!(await climb(2400))) return;
+      show("ACCESS DENIED", "big bad");
+      for (let k = 0; k < 10; k++) { push(1); await sleep(90); if (run.off) return; }
+      show(K.retry);
+      await sleep(600); if (run.off) return;
+      if (!(await climb(900))) return;
+      show("ACCESS GRANTED", "big");
+      for (let k = 0; k < 14; k++) { push(1); await sleep(90); if (run.off) return; }
+    }
+    // 咪咪出來講真話
+    const pix = catSprites()[0][0];
+    pix.className = "egg-pix";
+    box2.className = "egg-say";
+    box2.replaceChildren(pix, el("div", "", K.cat));
+    await sleep(2000);
   }
 
   /* ---------- 7. F12 主控台的招呼 ---------- */
