@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pour-over Judging · Andy</title>
+<meta name="description" content="A judging site for my coffee club's pour-over competition: judges score on their phones, the ranking updates live, and no score is lost when the Wi-Fi drops.">
+<meta name="theme-color" content="#0a101a">
+<link rel="alternate" hreflang="zh-Hant" href="https://andywu1122.github.io/projects/pourover-judge.html">
+<link rel="alternate" hreflang="en" href="https://andywu1122.github.io/en/projects/pourover-judge.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=20261204a">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Site navigation">
+  <div class="wrap">
+    <a class="nav-brand" href="../index.html">andy@ncku:~$</a>
+    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#contact">~/contact</a></div>
+    <a class="nav-lang" href="../../projects/pourover-judge.html" hreflang="zh-Hant" lang="zh-Hant">中文</a>
+    <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
+  </div>
+  <span class="nav-bar" id="nav-bar"></span>
+</nav>
+
+<header class="d-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / pourover-judge</p>
+    <h1>Pour-over Judging<small>$ cd ~/projects/pourover-judge</small></h1>
+    <p class="one">A judging site for my coffee club's pour-over competition. Judges score on their phones and the ranking updates live; a flaky venue network doesn't lose any scores.</p>
+    <dl class="stats"><div><dt>Judges</dt><dd>about 15</dd></div><div><dt>Scores</dt><dd>0–10 per item, in steps of 0.5</dd></div><div><dt>Competition</dt><dd>2026-12-23</dd></div><div><dt>Status</dt><dd>Before the event</dd></div></dl>
+    <ul class="tags"><li class="tag">JavaScript</li><li class="tag">ES Modules</li><li class="tag">Firebase Authentication</li><li class="tag">Cloud Firestore</li><li class="tag">GitHub Pages</li></ul>
+    <div class="cta"><a class="pri" href="https://github.com/AndyWu1122/pourover-judge">View source ↗</a></div>
+  </div>
+</header>
+
+<main class="d-main" id="main">
+  <div class="wrap">
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">Why I built it</span></h2>
+      <div class="prose">
+        <p>The beginner class of my coffee club is holding a pour-over competition, with about 15 club officers as judges. I wanted the judges to score straight from their phones so we'd know the ranking the moment the last cup was tasted, instead of collecting paper sheets and adding them up one by one.</p>
+        <p>The site is used for a single day, but it can't go wrong on that day. So I cared less about looks and more about two things: getting the math right, and never losing a judge's score, however bad the network gets.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat flow.md</span><span class="t">How the competition runs</span></h2>
+      <ol class="steps">
+        <li><b>Setup</b><span>Create judge accounts, enter the contestants and draw groups. Prelims have 3 people per group.</span></li>
+        <li><b>Prelims</b><span>The admin page opens scoring and moves through the groups one by one. Judges' phones scroll to the current group, and the scoring screen shows a note when the group changes.</span></li>
+        <li><b>Scoring</b><span>Each judge's item scores are weighted and added up. For each contestant, the top 2 and bottom 2 totals are dropped and the rest averaged, to two decimal places. Equal results share a place.</span></li>
+        <li><b>Advancing</b><span>Once prelims are locked, the top 5 are ticked by default (everyone tied for 5th goes through). The list can be adjusted by hand before it's announced. Prelim scores stay private.</span></li>
+        <li><b>Final</b><span>One extra item, stage presence. Afterwards the places, scores and item averages are announced.</span></li>
+        <li><b>Afterwards</b><span>Export the results and comments and pass them on to the contestants.</span></li>
+      </ol>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">Features</span></h2>
+      <ul class="feat">
+        <li><b>Judge page</b><span>Score with a slider plus − and + buttons; every item must be filled before submitting, and scores can be changed until the round is locked</span></li>
+        <li><b>Survives bad Wi-Fi</b><span>Scores are kept on the phone and marked "waiting for network", then sent automatically; reloading the page doesn't log you out</span></li>
+        <li><b>Admin page</b><span>A live ranking, progress for each group and each judge, and which cups someone has missed</span></li>
+        <li><b>Adjustable rules</b><span>Items, weights, how many top and bottom scores to drop and the number of finalists are all set on the page, no code changes</span></li>
+        <li><b>Log in with your name</b><span>A judge's account is their own Chinese name, so there's no string of letters to remember</span></li>
+        <li><b>Export</b><span>The ranking plus every judge's raw scores and comments, ready to open in Excel</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">How it works</span></h2>
+      <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
+        <div class="arch">
+          <div class="row">
+            <div class="node">Judges' phones<small>score, submit, edit</small></div>
+            <div class="node">Admin page<small>open, lock, switch groups, announce</small></div>
+          </div>
+          <div class="arr">↕ Pages load from GitHub Pages; data syncs live with Firebase</div>
+          <div class="box">
+            <div class="lbl">Firebase</div>
+            <div class="row">
+              <div class="node">Sign-in<small>judge and admin accounts</small></div>
+              <div class="node hot">Access rules<small>checked on the server: who can read and write what</small></div>
+              <div class="node">Database<small>contestants, scores, settings</small></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="prose">
+        <p>The site itself is a set of static pages on GitHub Pages, with no server of my own; sign-in and data are handled by Firebase. As soon as a score is submitted, the ranking on the admin page updates.</p>
+        <p>Anyone can read a web page's code, so access can't be enforced by hiding things on screen. It's written as Firebase rules and checked on the server: judges can only change their own scores, and can't see anyone else's scores or the ranking. The scoring is a small standalone function, and the admin ranking, the exports and the announced results all use the same one.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat stuck.md</span><span class="t">Where I got stuck</span></h2>
+      <div class="issues">
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
+          <h3>Passwords can't live in the page</h3>
+          <p>My first idea was to store the judges' usernames and passwords in the database and have the page check them. But the site is public, and anyone pressing F12 can read everything the page receives, including other people's passwords and scores. I switched to Firebase sign-in and left every read and write decision to rules on the server; the page only displays things.</p>
+        </div></article>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
+          <h3>Chinese input wouldn't work</h3>
+          <p>The admin page has a few boxes where you type a word to confirm. With a Chinese input method on a computer, only Latin letters ended up in the box. I was redrawing the whole page on every keystroke, so the box got replaced halfway through picking a character. Now typing doesn't redraw the page, and while a character is being picked, even redraws from incoming data wait.</p>
+        </div></article>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #3</span></div><div class="win-body">
+          <h3>Judges didn't notice the group had changed</h3>
+          <p>During a trial run, a judge sitting on the scoring screen saw nothing at all when the admin moved on to the next group. The list used to move the current group to the top, but then the order kept changing and judges couldn't find people. Now the order stays fixed, the list scrolls to the new group, and the scoring screen shows "Group N is up now".</p>
+        </div></article>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat next.md</span><span class="t">What's next</span></h2>
+      <ul class="feat">
+        <li><b>Rehearsal</b><span>Run the whole thing once with a few officers, on real phones and the venue's Wi-Fi</span></li>
+        <li><b>Competition day</b><span>It goes live on December 23; I'll come back and write up how it went</span></li>
+        <li><b>Considered, not now</b><span>A public ranking page for the audience</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">Afterthoughts</span></h2>
+      <div class="prose">
+        <p>Scoring is the one part that can't be wrong, so I wrote it as a function that takes all the scores and returns the places, without touching the screen or the database. Dropping scores, ties and advancing can each be tested on their own. The math uses whole numbers, so rounding errors can't make two equal results come out different.</p>
+        <p>The hardest thing to control at a venue is the network, so from the start scores were going to be saved on the phone first.</p>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Other projects">
+      <a href="coffee-log.html">← Previous: Coffee Log</a>
+      <a href="../index.html#projects">All projects →</a>
+    </nav>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cat-track" id="cat-track">
+      <button class="cat" id="cat" type="button" aria-label="Mimi the cat (click)"><canvas id="cat-cv" width="15" height="9"></canvas></button>
+      <div class="bubble" id="bubble" hidden></div>
+    </div>
+    <p>© 2026 Andy · GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="../../assets/main.js?v=20261204a"></script>
+</body>
+</html>

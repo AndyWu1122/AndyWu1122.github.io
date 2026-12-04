@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>手沖大賽評分 · Andy</title>
+<meta name="description" content="咖啡社手沖比賽用的評分網站：評審用手機打分，排名即時算出來，場地斷網也不會掉分數。">
+<meta name="theme-color" content="#0a101a">
+<link rel="alternate" hreflang="zh-Hant" href="https://andywu1122.github.io/projects/pourover-judge.html">
+<link rel="alternate" hreflang="en" href="https://andywu1122.github.io/en/projects/pourover-judge.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">跳到內容</a>
+
+<nav class="nav" aria-label="頁面導覽">
+  <div class="wrap">
+    <a class="nav-brand" href="../index.html">andy@ncku:~$</a>
+    <div class="nav-links"><a href="../index.html#about">~/about</a><a href="../index.html#projects">~/projects</a><a href="../index.html#timeline">~/timeline</a><a href="../index.html#contact">~/contact</a></div>
+    <a class="nav-lang" href="../en/projects/pourover-judge.html" hreflang="en" lang="en">EN</a>
+    <span class="nav-prog" id="nav-prog" aria-hidden="true"></span>
+  </div>
+  <span class="nav-bar" id="nav-bar"></span>
+</nav>
+
+<header class="d-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">~</a> / <a href="../index.html#projects">projects</a> / pourover-judge</p>
+    <h1>手沖大賽評分<small>$ cd ~/projects/pourover-judge</small></h1>
+    <p class="one">咖啡社手沖比賽用的評分網站。評審用手機打分，排名即時算出來；場地網路不穩，分數也不會掉。</p>
+    <dl class="stats"><div><dt>評審</dt><dd>約 15 位</dd></div><div><dt>分數</dt><dd>每項 0–10，0.5 一格</dd></div><div><dt>比賽</dt><dd>2026-12-23</dd></div><div><dt>狀態</dt><dd>比賽前</dd></div></dl>
+    <ul class="tags"><li class="tag">JavaScript</li><li class="tag">ES Modules</li><li class="tag">Firebase Authentication</li><li class="tag">Cloud Firestore</li><li class="tag">GitHub Pages</li></ul>
+    <div class="cta"><a class="pri" href="https://github.com/AndyWu1122/pourover-judge">查看原始碼 ↗</a></div>
+  </div>
+</header>
+
+<main class="d-main" id="main">
+  <div class="wrap">
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat why.md</span><span class="t">為什麼做</span></h2>
+      <div class="prose">
+        <p>咖啡社初階班要辦手沖比賽，大約 15 位幹部當評審。我想讓評審直接用手機打分，比完馬上知道排名，不用再收紙本、一張張加總。</p>
+        <p>這個網站只用一天，但那天不能出錯。所以比起好看，我更在意兩件事：分數算對，還有不管網路多爛，評審打的分數都不會不見。</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat flow.md</span><span class="t">比賽怎麼進行</span></h2>
+      <ol class="steps">
+        <li><b>準備</b><span>建評審帳號、輸入選手名單、抽籤分組，初賽每組 3 人。</span></li>
+        <li><b>初賽</b><span>管理頁按「開放評分」，再一組一組切換。評審的手機會自動捲到現在這組，打分頁上方也會提示換組了。</span></li>
+        <li><b>計分</b><span>每位評審給的各項分數乘上權重加總，同一位選手的總分去掉最高、最低各 2 個再平均，算到小數點後兩位，一樣就並列。</span></li>
+        <li><b>晉級</b><span>初賽鎖定後，預設勾前 5 名（第 5 名並列就全部晉級），可以手動調整，確認後公布名單。初賽的分數不公開。</span></li>
+        <li><b>決賽</b><span>評分項目多一項「台風」，評完公布名次、分數和各項平均。</span></li>
+        <li><b>賽後</b><span>匯出成績和評語，整理好給選手。</span></li>
+      </ol>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> ls features/</span><span class="t">功能</span></h2>
+      <ul class="feat">
+        <li><b>評審頁</b><span>滑桿加上 − ＋ 按鈕打分，每項都填完才能送出；送出後到鎖定前都能回來改</span></li>
+        <li><b>網路不穩也不怕</b><span>分數先存在手機，畫面標「等待網路」，連上網自動送出；重新整理也不會被登出</span></li>
+        <li><b>管理頁</b><span>即時排行榜、各組進度、每位評審評到哪裡，還有誰漏評了哪一杯</span></li>
+        <li><b>規則都能調</b><span>評分項目、權重、去掉幾個最高最低分、晉級人數，都在網頁上設定，不用改程式</span></li>
+        <li><b>中文名字登入</b><span>評審的帳號就是自己的名字，不用記一串英文</span></li>
+        <li><b>匯出</b><span>排名，還有每位評審的原始分數和評語，可以直接用 Excel 打開</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat architecture.txt</span><span class="t">怎麼運作的</span></h2>
+      <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/architecture.txt</span></div><div class="win-body">
+        <div class="arch">
+          <div class="row">
+            <div class="node">評審的手機<small>打分、送出、修改</small></div>
+            <div class="node">管理頁<small>開放、鎖定、換組、公布</small></div>
+          </div>
+          <div class="arr">↕ 網頁從 GitHub Pages 載入，資料直接跟 Firebase 即時同步</div>
+          <div class="box">
+            <div class="lbl">Firebase</div>
+            <div class="row">
+              <div class="node">登入<small>評審、管理員的帳號</small></div>
+              <div class="node hot">權限規則<small>在伺服器上檢查誰能讀、誰能寫</small></div>
+              <div class="node">資料庫<small>選手、分數、評分設定</small></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="prose">
+        <p>網站本身是放在 GitHub Pages 的靜態網頁，沒有自己的伺服器；登入和資料交給 Firebase。分數一送出，管理頁的排行榜就跟著更新。</p>
+        <p>網頁的程式碼誰都看得到，所以權限不能靠畫面來擋，而是寫成 Firebase 的規則，在伺服器上檢查：評審只能改自己的分數、看不到別人打幾分，也看不到排名。計分寫成獨立的小函式，管理頁的排行榜、匯出的檔案、公布的名次都用同一套算法。</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat stuck.md</span><span class="t">卡關的地方</span></h2>
+      <div class="issues">
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #1</span></div><div class="win-body">
+          <h3>密碼不能放在網頁裡</h3>
+          <p>一開始的想法是把評審的帳號密碼存在資料庫，由網頁來比對。但網站是公開的，任何人按 F12 就讀得到網頁拿到的所有東西，包括別人的密碼和分數。後來改用 Firebase 的登入，誰能讀、誰能寫都交給伺服器上的規則決定，網頁只負責顯示。</p>
+        </div></article>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #2</span></div><div class="win-body">
+          <h3>中文打不出來</h3>
+          <p>管理頁有幾個要打字確認的框，用電腦的中文輸入法打，框框裡卻只剩英文字母。原因是我每打一個字就把整頁重畫一次，輸入法選字到一半，框框就被換掉了。後來改成打字時不重畫，正在選字的時候，連資料更新造成的重畫也先等一下。</p>
+        </div></article>
+        <article class="win issue"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>stuck #3</span></div><div class="win-body">
+          <h3>評審不知道換組了</h3>
+          <p>試用時發現，評審停在打分頁的時候，管理員切到下一組，手機上完全沒有變化。原本的列表會把現在這組搬到最上面，但這樣組別順序一直在變，評審反而找不到人。後來順序維持不變，換組時自動捲過去，打分頁上方再加一行「現在輪到第 N 組」。</p>
+        </div></article>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat next.md</span><span class="t">接下來</span></h2>
+      <ul class="feat">
+        <li><b>彩排</b><span>比賽前找幾位幹部，用真的手機和場地的 Wi-Fi 跑一次完整流程</span></li>
+        <li><b>比賽當天</b><span>12/23 實際上場，比完再回來補心得</span></li>
+        <li><b>想過、先不做</b><span>給觀眾看的公開排行榜頁面</span></li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h"><span class="cmd"><b>$</b> cat notes.md</span><span class="t">做完的感想</span></h2>
+      <div class="prose">
+        <p>計分是整個網站最不能錯的地方，所以我把它寫成「給它所有分數，算出名次」的函式，不碰畫面也不碰資料庫，去頭尾、並列、晉級這些規則都能單獨測。分數用整數來算，避免小數點的誤差讓兩個一樣的成績變成不一樣。</p>
+        <p>比賽現場最難掌握的是網路，所以一開始就決定分數一定先存在手機上。</p>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="其他專案">
+      <a href="coffee-log.html">← 上一個：咖啡紀錄</a>
+      <a href="../index.html#projects">回到所有專案 →</a>
+    </nav>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cat-track" id="cat-track">
+      <button class="cat" id="cat" type="button" aria-label="咪咪（點一下）"><canvas id="cat-cv" width="15" height="9"></canvas></button>
+      <div class="bubble" id="bubble" hidden></div>
+    </div>
+    <p>© 2026 Andy · GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="../assets/main.js?v=20261204a"></script>
+</body>
+</html>

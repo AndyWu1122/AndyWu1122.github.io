@@ -9,6 +9,7 @@
   // 頁面語言：<html lang="en"> 是英文版（/en/），其他都是中文
   const EN = /^en/i.test(document.documentElement.lang || "");
   const TIMELINE = [
+    ["2026-12-03", "手沖大賽評分", "Pour-over competition judging"],
     ["2026-11-29", "個人網頁上線", "Launched this site"],
     ["2026-11-27", "異地加密備份", "Encrypted offsite backups"],
     ["2026-11-24", "校園鬼抓人", "GPS Tag"],
@@ -26,7 +27,7 @@
   const T = EN ? {
     hint: "Tap the screen above to spike the CPU",
     cat: ["Meow~ did you read today's briefing?", "Have you tried GPS Tag?", "Press ~ to open the terminal", "The server idles at just 1.9 W", "Rumor says typing meow in the terminal does something", "Please don't touch my keyboard", "I live in the morning briefing too", "Never type sudo rm -rf /", "Bet you can't catch me. Try tag"],
-    projects: { "homelab": "Self-hosted Homelab", "task-dashboard": "Morning Briefing", "gps-tag": "GPS Tag", "pc-control": "Remote Control Panel", "coffee-log": "Coffee Log" },
+    projects: { "homelab": "Self-hosted Homelab", "task-dashboard": "Morning Briefing", "gps-tag": "GPS Tag", "pc-control": "Remote Control Panel", "coffee-log": "Coffee Log", "pourover-judge": "Pour-over Judging" },
     files: {
       about: ["I'm Andy, an Electrical Engineering student at NCKU.", "I like turning small everyday annoyances into tools. Most of them run on a server I set up myself."],
       contact: ["GitHub  github.com/AndyWu1122"],
@@ -53,7 +54,7 @@
       bcast: "Broadcast message from andy@ncku: The system is going down for reboot NOW!",
       boot: ["ANDY BIOS v2026.11   Press DEL to enter setup (there is no setup)", "Memory check ................ OK", "Loading andy@ncku …", "",
              ["OK", "Started coffee.service"], ["OK", "Started the morning briefing (06:30 sharp)"], ["OK", "Started Mimi, the desk pet"],
-             ["OK", "Mounted /projects (5 projects)"], ["WARN", "Homework not finished, skipping"], ["OK", "Reached target: personal site"], ""],
+             ["OK", "Mounted /projects (6 projects)"], ["WARN", "Homework not finished, skipping"], ["OK", "Reached target: personal site"], ""],
       login: ["andy@ncku login: ", "andy"], done: "Welcome back. Last login: just now"
     },
     meow: { call: "Calling Mimi's friends…", say: "meow", done: "Meow. Those were all Mimi's friends." },
@@ -84,7 +85,7 @@
   } : {
     hint: "點一下上面的畫面，CPU 會飆高",
     cat: ["喵～今天的晨報看了嗎？", "要不要玩鬼抓人？", "按 ~ 可以打開終端機", "主人的伺服器閒置只吃 1.9 W", "聽說在終端機打 meow 會有驚喜", "不要摸我的鍵盤", "我也住在晨報裡", "千萬不要打 sudo rm -rf /", "你抓得到我嗎？試試 tag"],
-    projects: { "homelab": "自架 Homelab", "task-dashboard": "每日晨報", "gps-tag": "GPS 鬼抓人", "pc-control": "遠端控制台", "coffee-log": "咖啡紀錄" },
+    projects: { "homelab": "自架 Homelab", "task-dashboard": "每日晨報", "gps-tag": "GPS 鬼抓人", "pc-control": "遠端控制台", "coffee-log": "咖啡紀錄", "pourover-judge": "手沖大賽評分" },
     files: {
       about: ["我是 Andy，成大電機學生。", "我喜歡把生活裡的小麻煩做成工具，大部分跑在自己架的伺服器上。"],
       contact: ["GitHub  github.com/AndyWu1122"],
@@ -111,7 +112,7 @@
       bcast: "Broadcast message from andy@ncku：系統要重新開機了！",
       boot: ["ANDY BIOS v2026.11   按 DEL 進入設定（其實沒有設定）", "記憶體檢查 ................ OK", "正在載入 andy@ncku …", "",
              ["OK", "啟動 coffee.service（咖啡機）"], ["OK", "啟動 每日晨報（06:30 準時送達）"], ["OK", "啟動 咪咪（桌寵）"],
-             ["OK", "掛載 /projects（5 個專案）"], ["WARN", "作業還沒寫完，先跳過"], ["OK", "抵達目標：個人網頁"], ""],
+             ["OK", "掛載 /projects（6 個專案）"], ["WARN", "作業還沒寫完，先跳過"], ["OK", "抵達目標：個人網頁"], ""],
       login: ["andy@ncku login: ", "andy"], done: "歡迎回來。上次登入：剛剛"
     },
     meow: { call: "正在呼叫咪咪的朋友…", say: "喵", done: "喵。剛剛那些都是咪咪的朋友。" },
